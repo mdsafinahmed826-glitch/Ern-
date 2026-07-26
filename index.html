@@ -53,11 +53,77 @@
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col relative">
 
-    <header class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 text-white shadow-lg sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
-            <div class="flex items-center space-x-3 space-x-reverse">
+    <!-- Toast / Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- AUTHENTICATION OVERLAY (Appears when user is logged out) -->
+    <div id="auth-screen" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 relative border border-emerald-100">
+            <div class="text-center space-y-2">
+                <div class="bg-emerald-100 text-emerald-700 w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl shadow-inner">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800" id="auth-title">লগইন করুন</h2>
+                <p class="text-xs text-slate-500">আপনার সংসার ও খামারের হিসাব ক্লাউডে নিরাপদ রাখুন</p>
+            </div>
+
+            <!-- Auth Mode Switcher -->
+            <div class="flex bg-slate-100 p-1 rounded-xl">
+                <button type="button" id="btn-mode-login" onclick="switchAuthMode('login')" class="flex-1 py-2 text-xs font-bold rounded-lg transition bg-white text-emerald-700 shadow-sm">
+                    লগইন
+                </button>
+                <button type="button" id="btn-mode-signup" onclick="switchAuthMode('signup')" class="flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition">
+                    নতুন অ্যাকাউন্ট
+                </button>
+            </div>
+
+            <!-- Auth Form -->
+            <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div id="name-field" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">আপনার নাম</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                        <input type="text" id="authName" placeholder="রহিম হোসেন" class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">ইমেইল ঠিকানা</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                        <input type="email" id="authEmail" required placeholder="example@gmail.com" class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">পাসওয়ার্ড</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                        <input type="password" id="authPassword" required minlength="6" placeholder="******" class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।</p>
+                </div>
+
+                <button type="submit" id="authSubmitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-emerald-600/30 flex justify-center items-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span id="authSubmitText">লগইন করুন</span>
+                </button>
+            </form>
+
+            <div class="text-center pt-2 border-t border-slate-100">
+                <p class="text-xs text-slate-500" id="authFooterNote">
+                    অ্যাকাউন্ট নেই? <button onclick="switchAuthMode('signup')" class="text-emerald-600 font-bold hover:underline">নতুন অ্যাকাউন্ট খুলুন</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION HEADER -->
+    <header class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center flex-wrap gap-2">
+            <div class="flex items-center space-x-3">
                 <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-md">
                     <i class="fa-solid fa-wallet text-2xl text-amber-300"></i>
                 </div>
@@ -68,21 +134,19 @@
             </div>
 
             <!-- Quick Stats & Actions -->
-            <div class="flex items-center space-x-2 sm:space-x-3">
+            <div class="flex items-center space-x-2">
                 <div id="sync-status-badge" class="hidden sm:flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-200 text-xs px-2.5 py-1 rounded-full border border-emerald-400/30">
                     <i class="fa-solid fa-cloud-arrow-up text-amber-300 animate-pulse"></i>
                     <span id="sync-status-text">ক্লাউড সিঙ্ক সক্রিয়</span>
                 </div>
-                <button onclick="switchTab('settings')" class="bg-white/10 hover:bg-white/20 text-white p-2 sm:px-3 sm:py-2 rounded-xl text-xs sm:text-sm flex items-center space-x-1.5 transition">
-                    <i class="fa-solid fa-gear text-amber-300"></i>
-                    <span class="hidden sm:inline">সেটিংস</span>
-                </button>
-                <button onclick="switchTab('ai-advisor')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm flex items-center space-x-2 shadow-md transition transform hover:scale-105">
-                    <i class="fa-solid fa-robot text-emerald-800 animate-pulse"></i>
-                    <span>AI পরামর্শক</span>
-                </button>
-                <button onclick="openModal('transactionModal')" class="bg-white text-emerald-800 font-semibold px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm shadow hover:bg-emerald-50 transition">
-                    <i class="fa-solid fa-plus text-emerald-600 mr-1"></i> নতুন লেনদেন
+
+                <div class="flex items-center bg-white/10 rounded-xl px-2.5 py-1 border border-white/10 text-xs">
+                    <i class="fa-solid fa-circle-user text-amber-300 mr-1.5 text-sm"></i>
+                    <span id="user-display-email" class="max-w-[100px] sm:max-w-[150px] truncate">অপেক্ষা করুন...</span>
+                </div>
+
+                <button onclick="handleLogout()" title="লগআউট করুন" class="bg-rose-500/80 hover:bg-rose-600 text-white p-2 rounded-xl text-xs flex items-center transition shadow">
+                    <i class="fa-solid fa-right-from-bracket"></i>
                 </button>
             </div>
         </div>
@@ -91,6 +155,7 @@
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 flex-grow w-full">
         
+        <!-- Navigation Tabs -->
         <div class="bg-white rounded-2xl shadow-sm p-1.5 mb-6 flex overflow-x-auto space-x-1 sm:space-x-2 custom-scrollbar border border-slate-200">
             <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active bg-emerald-600 text-white px-4 py-2.5 rounded-xl font-medium text-sm flex items-center whitespace-nowrap transition">
                 <i class="fa-solid fa-chart-pie mr-2"></i> ড্যাশবোর্ড
@@ -120,7 +185,7 @@
             
             <!-- Budget Warning Notice if Limit Set & Exceeded -->
             <div id="budget-alert-box" class="hidden bg-rose-50 border-l-4 border-rose-500 p-4 rounded-xl shadow-sm">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between flex-wrap gap-2">
                     <div class="flex items-center space-x-3">
                         <i class="fa-solid fa-circle-exclamation text-rose-600 text-xl"></i>
                         <div>
@@ -128,7 +193,7 @@
                             <p class="text-xs text-rose-700" id="budget-alert-text">আপনি চলতি মাসের নির্ধারণ করা বাজেট অতিক্রম করেছেন।</p>
                         </div>
                     </div>
-                    <button onclick="switchTab('settings')" class="text-xs bg-rose-600 text-white px-3 py-1.5 rounded-lg hover:bg-rose-700">বাজেট সামঞ্জস্য করুন</button>
+                    <button onclick="switchTab('settings')" class="text-xs bg-rose-600 text-white px-3 py-1.5 rounded-lg hover:bg-rose-700 transition">বাজেট সামঞ্জস্য করুন</button>
                 </div>
             </div>
 
@@ -159,12 +224,12 @@
                 <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-4 sm:p-5 text-white shadow-md">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-xs sm:text-sm font-medium text-blue-100">অবশিষ্ট জমা / এক্সট্রা</p>
+                            <p class="text-xs sm:text-sm font-medium text-blue-100">অবশিষ্ট জমা / উদ্বৃত্ত</p>
                             <h3 class="text-xl sm:text-2xl font-bold mt-1" id="kpi-extra-savings">৳ 0</h3>
                         </div>
                         <div class="bg-white/20 p-2 rounded-xl"><i class="fa-solid fa-piggy-bank text-white"></i></div>
                     </div>
-                    <p class="text-xs text-blue-100 mt-3">আয় থেকে ব্যয়ের উদ্বৃত্ত</p>
+                    <p class="text-xs text-blue-100 mt-3">সর্বমোট আয় থেকে ব্যয়ের উদ্বৃত্ত</p>
                 </div>
 
                 <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-4 sm:p-5 text-white shadow-md">
@@ -216,7 +281,7 @@
                 <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="font-bold text-slate-800 text-base"><i class="fa-solid fa-chart-line text-emerald-600 mr-2"></i>আয় ও ব্যয়ের তুলনামূলক চিত্র</h3>
-                        <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">চলতি বছর</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">চলতি হিসাব</span>
                     </div>
                     <div class="h-64 sm:h-72">
                         <canvas id="incomeExpenseChart"></canvas>
@@ -239,7 +304,7 @@
             <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 rounded-2xl p-5 text-white shadow-md">
                 <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-3">
                     <div>
-                        <span class="bg-purple-500/30 text-purple-200 text-xs px-2.5 py-1 rounded-full border border-purple-400/30 font-medium">আর্থিক লক্ষ্যমাত্রা</span>
+                        <span class="bg-purple-500/30 text-purple-200 text-xs px-2.5 py-1 rounded-full border border-purple-400/30 font-medium">প্রধান সঞ্চয় লক্ষ্য</span>
                         <h3 class="text-lg font-bold mt-1" id="dash-goal-title">কোন লক্ষ্য যোগ করা হয়নি</h3>
                         <p class="text-xs text-slate-300" id="dash-goal-date">তারিখ নির্ধারণ করা হয়নি</p>
                     </div>
@@ -449,7 +514,7 @@
                     <div class="bg-amber-400 text-slate-900 p-2.5 rounded-xl"><i class="fa-solid fa-sliders text-xl"></i></div>
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold">অ্যাপ সেটিংস ও কাস্টমাইজেশন</h2>
-                        <p class="text-xs sm:text-sm text-slate-300">সংসারের নাম, নিজস্ব ক্যাটাগরি খাত, বাজেট সীমা ও ডাটা রিসেট সেট করুন</p>
+                        <p class="text-xs sm:text-sm text-slate-300">সংসারের নাম, নিজস্ব ক্যাটাগরি খাত, বাজেট সীমা ও AI এপিআই কী সেট করুন</p>
                     </div>
                 </div>
             </div>
@@ -469,6 +534,11 @@
                             <label class="block text-xs font-semibold text-slate-600 mb-1">মাসিক খরচের বাজেট সীমা (৳)</label>
                             <input type="number" id="settingBudgetLimit" placeholder="যেমন: ২৫০০০" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
                             <p class="text-[11px] text-slate-400 mt-1">০ বা খালি রাখলে বাজেট সতর্কতা দেখাবে না।</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Gemini AI API Key (ঐচ্ছিক)</label>
+                            <input type="password" id="settingApiKey" placeholder="AIzaSy..." class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
+                            <p class="text-[11px] text-slate-400 mt-1">আপনার নিজস্ব Gemini Key দিলে সরাসরি Gemini AI পরামর্শ দেবে।</p>
                         </div>
                         <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2 rounded-xl text-sm transition">
                             সেটিংস সেভ করুন
@@ -504,7 +574,7 @@
                             <i class="fa-solid fa-download mr-2"></i> ডাটা ব্যাকআপ ডাউনলোড (JSON)
                         </button>
                         <button onclick="resetAllData()" class="bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-4 py-2.5 rounded-xl text-sm flex items-center">
-                            <i class="fa-solid fa-rotate-left mr-2"></i> ডেমো ডাটাতে রিসেট করুন
+                            <i class="fa-solid fa-rotate-left mr-2"></i> রিসেট করুন
                         </button>
                     </div>
                 </div>
@@ -514,7 +584,7 @@
         <!-- ================= AI FINANCIAL ADVISOR TAB ================= -->
         <div id="sec-ai-advisor" class="tab-content hidden space-y-6">
             <div class="bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 rounded-2xl p-6 text-white shadow-lg">
-                <div class="flex items-center space-x-3 space-x-reverse mb-2">
+                <div class="flex items-center space-x-3 mb-2">
                     <div class="bg-amber-400 text-slate-900 p-2 rounded-xl"><i class="fa-solid fa-robot text-xl"></i></div>
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold">কৃত্রিম বুদ্ধিমত্তা ফিন্যান্সিয়াল ও খামার উপদেষ্টা</h2>
@@ -542,13 +612,13 @@
             <!-- Chat Window -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col h-[520px]">
                 <div id="aiChatBox" class="flex-grow p-4 overflow-y-auto space-y-4 custom-scrollbar">
-                    <div class="flex items-start space-x-3 space-x-reverse">
+                    <div class="flex items-start space-x-3">
                         <div class="bg-emerald-600 text-white rounded-xl p-2.5 shadow">
                             <i class="fa-solid fa-robot"></i>
                         </div>
                         <div class="bg-slate-100 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm text-slate-800 shadow-sm">
                             <p class="font-bold text-emerald-700 mb-1">স্মার্ট বাজেট সহকারী</p>
-                            <p>আসসালামু আলাইকুম! আমি আপনার পারিবারিক ও খামার আর্থিক উপদেষ্টা। আপনার সেট করা তথ্য ও হিসাব বিশ্লেষণ করে সাশ্রয় ও আয় বাড়ানোর পরামর্শ দিতে পারি। প্রশ্ন করুন!</p>
+                            <p>আসসালামু আলাইকুম! আমি আপনার পারিবারিক ও খামার আর্থিক উপদেষ্টা। আপনার যুক্ত করা তথ্য ও হিসাব বিশ্লেষণ করে সাশ্রয় ও আয় বাড়ানোর পরামর্শ দিতে পারি। প্রশ্ন করুন!</p>
                         </div>
                     </div>
                 </div>
@@ -758,23 +828,35 @@
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('goalModal')" class="px-4 py-2 rounded-xl text-sm text-slate-600 bg-slate-100">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow">সংরক্ষণ</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow">সেভ করুন</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-auto py-4 text-center text-xs text-slate-500">
-        <p>© 2026 আমার সংসার ও খামার | ডিজিটাল স্বাবলম্বী বাংলা ফিন্যান্সিয়াল প্ল্যাটফর্ম</p>
-    </footer>
-
-    <!-- Firebase Realtime Database SDK & Live Integration -->
+    <!-- FIREBASE AND MAIN APP LOGIC MODULE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            createUserWithEmailAndPassword, 
+            signOut, 
+            onAuthStateChanged,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            getDoc, 
+            setDoc, 
+            updateDoc, 
+            deleteDoc, 
+            onSnapshot, 
+            collection 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        // Provided Firebase Configuration
         const firebaseConfig = {
             apiKey: "AIzaSyDJwBkkuTwCpnEB6-JD4axqms5OniGr9-s",
             authDomain: "ern-93752.firebaseapp.com",
@@ -786,761 +868,586 @@
             measurementId: "G-S8FXSQMLR3"
         };
 
+        // Initialize Firebase App, Auth & Firestore
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getDatabase(app);
+        const db = getFirestore(app);
 
-        // Authenticate user anonymously to access database
-        signInAnonymously(auth).catch(err => console.warn("Firebase Auth Notice:", err));
+        // App Id from environment or default fallback
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'shonsar-khamar-app';
 
+        // Global State Variables
+        window.currentUser = null;
+        window.authMode = 'login'; // 'login' or 'signup'
+        
+        // In-memory data store for live updates
+        window.appData = {
+            transactions: [],
+            cattle: [],
+            electricity: [],
+            debts: [],
+            goals: [],
+            settings: {
+                appTitle: 'আমার সংসার ও খামার',
+                budgetLimit: 0,
+                apiKey: '',
+                categories: ['বাজার খরচ', 'বিদ্যুৎ বিল', 'চিকিৎসা', 'শিক্ষা', 'গবাদিপশু', 'কৃষি', 'দুধ বিক্রি', 'ফসল বিক্রি', 'বেতন/মজুরি', 'অন্যান্য']
+            }
+        };
+
+        // Charts references
+        window.incomeExpenseChart = null;
+        window.electricityChart = null;
+
+        // Listen to Auth State Changes
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                const dataRef = ref(db, 'pariwarik_hisab_data');
+                window.currentUser = user;
+                document.getElementById('auth-screen').classList.add('hidden');
+                document.getElementById('user-display-email').innerText = user.displayName || user.email;
+                showToast(`স্বাগতম, ${user.displayName || user.email}!`, 'success');
                 
-                // Real-time synchronization
-                onValue(dataRef, (snapshot) => {
-                    const cloudData = snapshot.val();
-                    if (cloudData && typeof cloudData === 'object') {
-                        window.state = cloudData;
-                        localStorage.setItem('my_family_farm_data_v2', JSON.stringify(cloudData));
-                        if (typeof window.updateAllUI === 'function') window.updateAllUI();
-                    }
-                    if (typeof window.updateSyncStatusUI === 'function') window.updateSyncStatusUI(true);
-                }, (error) => {
-                    console.error("Firebase sync error:", error);
-                    if (typeof window.updateSyncStatusUI === 'function') window.updateSyncStatusUI(false);
-                });
+                // Subscribe to User Firestore Data
+                subscribeToUserCollections(user.uid);
+            } else {
+                window.currentUser = null;
+                document.getElementById('auth-screen').classList.remove('hidden');
+                document.getElementById('user-display-email').innerText = 'লগইন নেই';
             }
         });
 
-        // Global save function to Firebase
-        window.syncToFirebase = function(data) {
-            if (auth.currentUser) {
-                const dataRef = ref(db, 'pariwarik_hisab_data');
-                set(dataRef, data).then(() => {
-                    if (typeof window.updateSyncStatusUI === 'function') window.updateSyncStatusUI(true);
-                }).catch((err) => {
-                    console.error("Firebase save failed:", err);
-                    if (typeof window.updateSyncStatusUI === 'function') window.updateSyncStatusUI(false);
-                });
-            }
-        };
-    </script>
+        // Switch Auth UI (Login / Signup)
+        window.switchAuthMode = function(mode) {
+            window.authMode = mode;
+            const loginBtn = document.getElementById('btn-mode-login');
+            const signupBtn = document.getElementById('btn-mode-signup');
+            const nameField = document.getElementById('name-field');
+            const title = document.getElementById('auth-title');
+            const submitText = document.getElementById('authSubmitText');
+            const footerNote = document.getElementById('authFooterNote');
 
-    <script>
-        const getTodayString = () => new Date().toISOString().split('T')[0];
-
-        // Default Initial Demo Data
-        const defaultState = {
-            appTitle: "আমার সংসার ও খামার",
-            budgetLimit: 30000,
-            categories: ["বাজার/সংসার", "কৃষি/ব্যবসা", "বেতন/মজুরি", "গবাদিপশু", "বিদ্যুৎ বিল", "চিকিৎসা", "শিক্ষা", "অন্যান্য"],
-            transactions: [
-                { id: '1', title: 'দুধ বিক্রি (খামার আয়)', type: 'income', category: 'কৃষি/ব্যবসা', amount: 3500, date: getTodayString() },
-                { id: '2', title: 'বাজার খরচ ও সবজি', type: 'expense', category: 'বাজার/সংসার', amount: 850, date: getTodayString() },
-                { id: '3', title: 'গমের ভুসি ও খৈল', type: 'expense', category: 'গবাদিপশু', amount: 1400, date: getTodayString() },
-                { id: '4', title: 'মাসিক বেতন', type: 'income', category: 'বেতন/মজুরি', amount: 25000, date: '2026-07-01' }
-            ],
-            cattleExpenses: [
-                { id: 'c1', type: 'দানাদার', desc: 'গমের ভুসি ও সয়াবিন মিল', qty: '১ বস্তা (৫০ কেজি)', amount: 2200, date: getTodayString() },
-                { id: 'c2', type: 'ঘাস/খড়', desc: 'প্যারা ঘাস ও শুকনো খড়', qty: '২ কাণাল ঘাস', amount: 800, date: '2026-07-20' },
-                { id: 'c3', type: 'ওষুধ/ভ্যাকসিন', desc: 'কৃমিনাশক ওষুধ ও ক্যাফ সেব', qty: '৩ টি', amount: 450, date: '2026-07-15' }
-            ],
-            electricityBills: [
-                { id: 'e1', month: '2026-06', units: 185, amount: 1420, status: 'পরিশোধিত' },
-                { id: 'e2', month: '2026-05', units: 160, amount: 1200, status: 'পরিশোধিত' },
-                { id: 'e3', month: '2026-04', units: 140, amount: 1050, status: 'পরিশোধিত' }
-            ],
-            debts: [
-                { id: 'd1', person: 'রফিকুল ইসলাম (হিসাব বাকি)', type: 'দেনা', amount: 5000, dueDate: '2026-08-15' },
-                { id: 'd2', person: 'আলামিন খামার দুধ পাওনা', type: 'পাওনা', amount: 2800, dueDate: '2026-07-30' }
-            ],
-            goals: [
-                { id: 'g1', title: 'নতুন ডেইরি গাভী ক্রয়', targetAmount: 85000, currentAmount: 32000, targetDate: '2026-10-31' }
-            ]
-        };
-
-        let state = JSON.parse(JSON.stringify(defaultState));
-        window.state = state;
-
-        // Load state from localStorage if available
-        if (localStorage.getItem('my_family_farm_data_v2')) {
-            try {
-                const saved = JSON.parse(localStorage.getItem('my_family_farm_data_v2'));
-                if (saved) {
-                    state = saved;
-                    window.state = saved;
-                }
-            } catch (e) {
-                console.error("Storage load failed", e);
-            }
-        }
-
-        function saveData() {
-            localStorage.setItem('my_family_farm_data_v2', JSON.stringify(state));
-            if (typeof window.syncToFirebase === 'function') {
-                window.syncToFirebase(state);
-            }
-            updateAllUI();
-        }
-
-        function updateSyncStatusUI(isSynced) {
-            const badge = document.getElementById('sync-status-badge');
-            const text = document.getElementById('sync-status-text');
-            if (!badge || !text) return;
-
-            if (isSynced) {
-                badge.className = "flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-200 text-xs px-2.5 py-1 rounded-full border border-emerald-400/30";
-                text.innerText = "ক্লাউড সিঙ্ক সক্রিয়";
+            if (mode === 'signup') {
+                loginBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition";
+                signupBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition bg-white text-emerald-700 shadow-sm";
+                nameField.classList.remove('hidden');
+                title.innerText = "নতুন একাউন্ট তৈরি করুন";
+                submitText.innerText = "অ্যাকাউন্ট খুলুন";
+                footerNote.innerHTML = `ইতোমধ্যে অ্যাকাউন্ট আছে? <button type="button" onclick="switchAuthMode('login')" class="text-emerald-600 font-bold hover:underline">লগইন করুন</button>`;
             } else {
-                badge.className = "flex items-center space-x-1.5 bg-amber-500/20 text-amber-200 text-xs px-2.5 py-1 rounded-full border border-amber-400/30";
-                text.innerText = "অফলাইন (লোকাল সেভ)";
+                signupBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition";
+                loginBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition bg-white text-emerald-700 shadow-sm";
+                nameField.classList.add('hidden');
+                title.innerText = "লগইন করুন";
+                submitText.innerText = "লগইন করুন";
+                footerNote.innerHTML = `অ্যাকাউন্ট নেই? <button type="button" onclick="switchAuthMode('signup')" class="text-emerald-600 font-bold hover:underline">নতুন অ্যাকাউন্ট খুলুন</button>`;
             }
+        };
+
+        // Handle Auth Form Submission
+        window.handleAuthSubmit = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const name = document.getElementById('authName').value.trim();
+            const submitBtn = document.getElementById('authSubmitBtn');
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-70');
+
+            try {
+                if (window.authMode === 'signup') {
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    if (name) {
+                        await updateProfile(userCredential.user, { displayName: name });
+                    }
+                    showToast("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!", "success");
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showToast("লগইন সফল হয়েছে!", "success");
+                }
+            } catch (err) {
+                console.error("Auth error:", err);
+                let message = "অনাকাঙ্ক্ষিত সমস্যা হয়েছে।";
+                if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+                    message = "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।";
+                } else if (err.code === 'auth/email-already-in-use') {
+                    message = "এই ইমেইল দিয়ে ইতোমধ্যে অ্যাকাউন্ট আছে।";
+                } else if (err.code === 'auth/weak-password') {
+                    message = "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।";
+                }
+                showToast(message, "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-70');
+            }
+        };
+
+        // Logout function
+        window.handleLogout = async function() {
+            try {
+                await signOut(auth);
+                showToast("লগআউট করা হয়েছে!", "info");
+            } catch (err) {
+                showToast("লগআউটে সমস্যা হয়েছে", "error");
+            }
+        };
+
+        // Path Helper according to Rule 1: /artifacts/{appId}/users/{userId}/{collectionName}
+        function getUserCollection(collectionName) {
+            if (!window.currentUser) return null;
+            return collection(db, 'artifacts', appId, 'users', window.currentUser.uid, collectionName);
         }
-        window.updateSyncStatusUI = updateSyncStatusUI;
 
-        function populateCategorySelect() {
-            const select = document.getElementById('txCategory');
-            if (!select) return;
-
-            const currentSelected = select.value;
-            select.innerHTML = '';
-
-            state.categories.forEach(cat => {
-                const opt = document.createElement('option');
-                opt.value = cat;
-                opt.textContent = cat;
-                select.appendChild(opt);
-            });
-
-            if (currentSelected && state.categories.includes(currentSelected)) {
-                select.value = currentSelected;
-            }
+        function getUserDoc(collectionName, docId) {
+            if (!window.currentUser) return null;
+            return doc(db, 'artifacts', appId, 'users', window.currentUser.uid, collectionName, docId);
         }
 
-        function openModal(id) {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            // Reset forms when opening for new entries unless editing
-            const hiddenEditId = modal.querySelector('input[type="hidden"]');
-            if (hiddenEditId && !hiddenEditId.value) {
-                const form = modal.querySelector('form');
-                if (form) form.reset();
-            }
-
-            const dateInputs = modal.querySelectorAll('input[type="date"]');
-            dateInputs.forEach(i => { if (!i.value) i.value = getTodayString(); });
-
-            if (id === 'transactionModal') {
-                populateCategorySelect();
-            }
-        }
-
-        function closeModal(id) {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+        // Realtime Subscriptions
+        function subscribeToUserCollections(userId) {
+            const collections = ['transactions', 'cattle', 'electricity', 'debts', 'goals'];
             
-            // Reset edit IDs & Form
-            const editIdInputs = modal.querySelectorAll('input[type="hidden"]');
-            editIdInputs.forEach(i => i.value = '');
-
-            const form = modal.querySelector('form');
-            if (form) form.reset();
-        }
-
-        function openCattleModal() { openModal('cattleModal'); }
-        function openElectricityModal() { openModal('electricityModal'); }
-        function openDebtModal() { openModal('debtModal'); }
-        function openGoalModal() { openModal('goalModal'); }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-emerald-600', 'text-white');
-                btn.classList.add('text-slate-600');
+            collections.forEach(colName => {
+                const colRef = collection(db, 'artifacts', appId, 'users', userId, colName);
+                onSnapshot(colRef, (snapshot) => {
+                    const items = [];
+                    snapshot.forEach(doc => {
+                        items.push({ id: doc.id, ...doc.data() });
+                    });
+                    window.appData[colName] = items;
+                    renderAllViews();
+                }, (err) => {
+                    console.error(`Error subscribing to ${colName}:`, err);
+                });
             });
 
-            document.getElementById(`sec-${tabId}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-${tabId}`);
-            if (activeBtn) {
-                activeBtn.classList.add('bg-emerald-600', 'text-white');
-                activeBtn.classList.remove('text-slate-600');
+            // Settings Document
+            const settingsDocRef = doc(db, 'artifacts', appId, 'users', userId, 'settings', 'config');
+            onSnapshot(settingsDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    window.appData.settings = { ...window.appData.settings, ...docSnap.data() };
+                } else {
+                    // Initialize default settings doc if missing
+                    setDoc(settingsDocRef, window.appData.settings);
+                }
+                renderSettingsView();
+                updateAppHeaders();
+            }, (err) => {
+                console.error("Error subscribing to settings:", err);
+            });
+        }
+
+        // Generic Save / Update Helper
+        window.saveToFirestore = async function(collectionName, id, data) {
+            if (!window.currentUser) return;
+            try {
+                const docId = id || 'doc_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+                const docRef = getUserDoc(collectionName, docId);
+                await setDoc(docRef, { ...data, updatedAt: new Date().toISOString() }, { merge: true });
+                showToast('তথ্য সফলভাবে সংরক্ষন করা হয়েছে!', 'success');
+            } catch (e) {
+                console.error('Firestore save error:', e);
+                showToast('ডাটা সংরক্ষণে সমস্যা হয়েছে', 'error');
             }
+        };
 
-            if (tabId === 'dashboard') renderCharts();
-            if (tabId === 'electricity') renderElectricityChart();
-        }
+        // Generic Delete Helper
+        window.deleteFromFirestore = async function(collectionName, id) {
+            if (!window.currentUser) return;
+            try {
+                const docRef = getUserDoc(collectionName, id);
+                await deleteDoc(docRef);
+                showToast('আইটেমটি ডিলিট করা হয়েছে', 'info');
+            } catch (e) {
+                console.error('Firestore delete error:', e);
+                showToast('ডিলিট করতে সমস্যা হয়েছে', 'error');
+            }
+        };
 
-        function formatMoney(amount) {
-            return '৳ ' + Number(amount || 0).toLocaleString('bn-BD');
-        }
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bg = 'bg-slate-800 text-white';
+            let icon = 'fa-circle-info';
+            if (type === 'success') { bg = 'bg-emerald-600 text-white'; icon = 'fa-circle-check'; }
+            if (type === 'error') { bg = 'bg-rose-600 text-white'; icon = 'fa-triangle-exclamation'; }
 
-        function updateAllUI() {
-            // Update Header Title
-            document.getElementById('header-app-title').innerText = state.appTitle || "আমার সংসার ও খামার";
-            document.getElementById('settingAppTitle').value = state.appTitle || "আমার সংসার ও খামার";
-            document.getElementById('settingBudgetLimit').value = state.budgetLimit || '';
+            toast.className = `${bg} px-4 py-3 rounded-2xl shadow-lg text-sm flex items-center justify-between transition-all duration-300 transform translate-y-2 pointer-events-auto`;
+            toast.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid ${icon}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
 
-            renderDashboardKPIs();
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        window.renderAllViews = function() {
+            renderDashboard();
             renderTransactions();
-            renderCattleSection();
-            renderElectricitySection();
+            renderCattleView();
+            renderElectricityView();
             renderDebtsAndGoals();
-            renderSettingsTab();
+            renderSettingsView();
+            populateCategorySelect();
+        };
+
+        function updateAppHeaders() {
+            const title = window.appData.settings.appTitle || 'আমার সংসার ও খামার';
+            document.getElementById('header-app-title').innerText = title;
+            document.getElementById('settingAppTitle').value = title;
+            document.getElementById('settingBudgetLimit').value = window.appData.settings.budgetLimit || '';
+            document.getElementById('settingApiKey').value = window.appData.settings.apiKey || '';
         }
 
-        function renderDashboardKPIs() {
-            const todayStr = getTodayString();
+        // ================= DASHBOARD RENDERING =================
+        function renderDashboard() {
+            const todayStr = new Date().toISOString().split('T')[0];
             const currentMonthStr = todayStr.substring(0, 7);
 
-            const todayIncome = state.transactions
-                .filter(t => t.date === todayStr && t.type === 'income')
-                .reduce((sum, t) => sum + t.amount, 0);
+            let todayIncome = 0;
+            let monthIncome = 0;
+            let totalIncome = 0;
 
-            const todayExpense = state.transactions
-                .filter(t => t.date === todayStr && t.type === 'expense')
-                .reduce((sum, t) => sum + t.amount, 0);
+            let todayExpense = 0;
+            let monthExpense = 0;
+            let totalExpense = 0;
 
-            const monthIncome = state.transactions
-                .filter(t => t.date.startsWith(currentMonthStr) && t.type === 'income')
-                .reduce((sum, t) => sum + t.amount, 0);
+            window.appData.transactions.forEach(t => {
+                const amt = Number(t.amount) || 0;
+                if (t.type === 'income') {
+                    totalIncome += amt;
+                    if (t.date === todayStr) todayIncome += amt;
+                    if (t.date && t.date.startsWith(currentMonthStr)) monthIncome += amt;
+                } else {
+                    totalExpense += amt;
+                    if (t.date === todayStr) todayExpense += amt;
+                    if (t.date && t.date.startsWith(currentMonthStr)) monthExpense += amt;
+                }
+            });
 
-            const monthExpense = state.transactions
-                .filter(t => t.date.startsWith(currentMonthStr) && t.type === 'expense')
-                .reduce((sum, t) => sum + t.amount, 0);
+            // Cattle today & month
+            let cattleToday = 0;
+            let cattleMonth = 0;
+            window.appData.cattle.forEach(c => {
+                const amt = Number(c.amount) || 0;
+                if (c.date === todayStr) cattleToday += amt;
+                if (c.date && c.date.startsWith(currentMonthStr)) cattleMonth += amt;
+            });
 
-            const totalIncome = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-            const totalExpense = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-            const extraSavings = totalIncome - totalExpense;
+            // Electricity latest
+            let lastElec = { amount: 0, units: 0 };
+            if (window.appData.electricity.length > 0) {
+                const sorted = [...window.appData.electricity].sort((a, b) => b.month.localeCompare(a.month));
+                lastElec = sorted[0];
+            }
 
-            const totalDebt = state.debts
-                .filter(d => d.type === 'দেনা')
-                .reduce((sum, d) => sum + d.amount, 0);
+            // Total Debt
+            let totalDebt = 0;
+            let debtCount = 0;
+            window.appData.debts.forEach(d => {
+                if (d.type === 'দেনা') {
+                    totalDebt += Number(d.amount) || 0;
+                    debtCount++;
+                }
+            });
 
-            const cattleToday = state.cattleExpenses
-                .filter(c => c.date === todayStr)
-                .reduce((s, c) => s + c.amount, 0);
+            // DOM Updates
+            document.getElementById('kpi-today-income').innerText = `৳ ${todayIncome.toLocaleString('bn-BD')}`;
+            document.getElementById('kpi-month-income-sub').innerText = `চলতি মাসে: ৳ ${monthIncome.toLocaleString('bn-BD')}`;
+            
+            document.getElementById('kpi-today-expense').innerText = `৳ ${todayExpense.toLocaleString('bn-BD')}`;
+            document.getElementById('kpi-month-expense-sub').innerText = `চলতি মাসে: ৳ ${monthExpense.toLocaleString('bn-BD')}`;
 
-            const cattleMonth = state.cattleExpenses
-                .filter(c => c.date.startsWith(currentMonthStr))
-                .reduce((s, c) => s + c.amount, 0);
+            const savings = totalIncome - totalExpense;
+            document.getElementById('kpi-extra-savings').innerText = `৳ ${savings.toLocaleString('bn-BD')}`;
+            document.getElementById('kpi-total-debt').innerText = `৳ ${totalDebt.toLocaleString('bn-BD')}`;
+            document.getElementById('kpi-debt-count').innerText = `${debtCount} টি দেনার হিসেব আছে`;
 
-            const lastElec = state.electricityBills[0] || { amount: 0, units: 0 };
+            document.getElementById('dash-cattle-today').innerText = `৳ ${cattleToday.toLocaleString('bn-BD')}`;
+            document.getElementById('dash-cattle-month').innerText = `৳ ${cattleMonth.toLocaleString('bn-BD')}`;
 
-            // Check Budget Alert
+            document.getElementById('dash-elec-last').innerText = `৳ ${Number(lastElec.amount || 0).toLocaleString('bn-BD')}`;
+            document.getElementById('dash-elec-units').innerText = `${lastElec.units || 0} ইউনিট`;
+
+            // Budget Alert Check
+            const budgetLimit = Number(window.appData.settings.budgetLimit) || 0;
             const alertBox = document.getElementById('budget-alert-box');
-            if (state.budgetLimit && state.budgetLimit > 0 && monthExpense > state.budgetLimit) {
+            if (budgetLimit > 0 && monthExpense > budgetLimit) {
                 alertBox.classList.remove('hidden');
-                document.getElementById('budget-alert-text').innerText = `চলতি মাসের খরচ (${formatMoney(monthExpense)}) আপনার নির্ধারিত বাজেট সীমা (${formatMoney(state.budgetLimit)}) অতিক্রম করেছে!`;
+                document.getElementById('budget-alert-text').innerText = `চলতি মাসের বাজেট (৳ ${budgetLimit}) অতিক্রম করে বর্তমানে খরচ ৳ ${monthExpense} হয়েছে!`;
             } else {
                 alertBox.classList.add('hidden');
             }
 
-            document.getElementById('kpi-today-income').innerText = formatMoney(todayIncome);
-            document.getElementById('kpi-today-expense').innerText = formatMoney(todayExpense);
-            document.getElementById('kpi-month-income-sub').innerText = `চলতি মাসে: ${formatMoney(monthIncome)}`;
-            document.getElementById('kpi-month-expense-sub').innerText = `চলতি মাসে: ${formatMoney(monthExpense)}`;
-            document.getElementById('kpi-extra-savings').innerText = formatMoney(extraSavings);
-            document.getElementById('kpi-total-debt').innerText = formatMoney(totalDebt);
-            document.getElementById('kpi-debt-count').innerText = `${state.debts.length} টি দেনা/পাওনার হিসাব`;
-
-            document.getElementById('dash-cattle-today').innerText = formatMoney(cattleToday);
-            document.getElementById('dash-cattle-month').innerText = formatMoney(cattleMonth);
-
-            document.getElementById('dash-elec-last').innerText = formatMoney(lastElec.amount);
-            document.getElementById('dash-elec-units').innerText = `${lastElec.units} ইউনিট`;
-
-            // Dashboard Recent List
-            const recentContainer = document.getElementById('dashboardRecentList');
-            recentContainer.innerHTML = '';
-            const recentTx = [...state.transactions].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
-
-            if (recentTx.length === 0) {
-                recentContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">কোন লেনদেন যুক্ত করা হয়নি</p>`;
+            // Recent Transactions
+            const recentList = document.getElementById('dashboardRecentList');
+            recentList.innerHTML = '';
+            const sortedTx = [...window.appData.transactions].sort((a,b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+            
+            if (sortedTx.length === 0) {
+                recentList.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">এখনো কোনো লেনদেন যোগ করা হয়নি</p>`;
             } else {
-                recentTx.forEach(t => {
-                    const isInc = t.type === 'income';
-                    recentContainer.innerHTML += `
-                        <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl">
-                            <div class="flex items-center space-x-3 space-x-reverse">
-                                <div class="${isInc ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'} p-2 rounded-lg text-xs">
-                                    <i class="fa-solid ${isInc ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
+                sortedTx.forEach(t => {
+                    const isIncome = t.type === 'income';
+                    recentList.innerHTML += `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center ${isIncome ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'} text-xs font-bold">
+                                    <i class="fa-solid ${isIncome ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs font-semibold text-slate-800">${t.title}</p>
-                                    <p class="text-[10px] text-slate-500">${t.date} • ${t.category}</p>
+                                    <h5 class="text-xs font-bold text-slate-800">${t.title}</h5>
+                                    <p class="text-[10px] text-slate-400">${t.category} • ${t.date}</p>
                                 </div>
                             </div>
-                            <span class="text-xs font-bold ${isInc ? 'text-emerald-600' : 'text-rose-600'}">
-                                ${isInc ? '+' : '-'}${formatMoney(t.amount)}
+                            <span class="text-xs font-bold ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${isIncome ? '+' : '-'}৳${Number(t.amount).toLocaleString('bn-BD')}
                             </span>
                         </div>
                     `;
                 });
             }
 
-            // Target Goal on Dashboard
-            if (state.goals.length > 0) {
-                const g = state.goals[0];
-                document.getElementById('dash-goal-title').innerText = g.title;
-                document.getElementById('dash-goal-date').innerText = `মেয়াদ: ${g.targetDate}`;
-                document.getElementById('dash-goal-amount').innerText = formatMoney(g.targetAmount);
-                document.getElementById('dash-goal-saved').innerText = formatMoney(g.currentAmount);
+            // Top Savings Goal Highlight
+            if (window.appData.goals.length > 0) {
+                const primaryGoal = window.appData.goals[0];
+                const target = Number(primaryGoal.targetAmount) || 1;
+                const current = Number(primaryGoal.currentAmount) || 0;
+                const percent = Math.min(100, Math.round((current / target) * 100));
 
-                const percent = Math.min(100, Math.round((g.currentAmount / g.targetAmount) * 100));
-                document.getElementById('dash-goal-bar').style.width = percent + '%';
+                document.getElementById('dash-goal-title').innerText = primaryGoal.title;
+                document.getElementById('dash-goal-date').innerText = `ডেডলাইন: ${primaryGoal.targetDate || 'নির্ধারিত নয়'}`;
+                document.getElementById('dash-goal-amount').innerText = `৳ ${target.toLocaleString('bn-BD')}`;
+                document.getElementById('dash-goal-saved').innerText = `৳ ${current.toLocaleString('bn-BD')}`;
                 document.getElementById('dash-goal-percent').innerText = `${percent}% সম্পন্ন`;
-            }
-        }
-
-        function saveTransaction(e) {
-            e.preventDefault();
-            const editId = document.getElementById('txEditId').value;
-            const title = document.getElementById('txTitle').value;
-            const amount = parseFloat(document.getElementById('txAmount').value);
-            const type = document.getElementById('txType').value;
-            const category = document.getElementById('txCategory').value;
-            const date = document.getElementById('txDate').value;
-
-            if (editId) {
-                const idx = state.transactions.findIndex(t => t.id === editId);
-                if (idx !== -1) {
-                    state.transactions[idx] = { id: editId, title, amount, type, category, date };
-                }
-            } else {
-                state.transactions.unshift({
-                    id: Date.now().toString(),
-                    title, amount, type, category, date
-                });
+                document.getElementById('dash-goal-bar').style.width = `${percent}%`;
             }
 
-            closeModal('transactionModal');
-            saveData();
+            renderDashboardCharts(monthIncome, monthExpense);
         }
 
-        function editTransaction(id) {
-            const t = state.transactions.find(x => x.id === id);
-            if (!t) return;
-            document.getElementById('txEditId').value = t.id;
-            document.getElementById('txTitle').value = t.title;
-            document.getElementById('txAmount').value = t.amount;
-            document.getElementById('txType').value = t.type;
-            document.getElementById('txDate').value = t.date;
-            document.getElementById('txModalTitle').innerText = 'লেনদেন সম্পাদনা';
-            
-            populateCategorySelect();
-            document.getElementById('txCategory').value = t.category;
-            
-            openModal('transactionModal');
-        }
-
-        function deleteTransaction(id) {
-            state.transactions = state.transactions.filter(t => t.id !== id);
-            saveData();
-        }
-
-        function renderTransactions() {
-            const filter = document.getElementById('filterCategory').value;
-            const search = (document.getElementById('searchTx').value || '').toLowerCase();
-            const tbody = document.getElementById('transactionsTableBody');
-            tbody.innerHTML = '';
-
-            let list = [...state.transactions].sort((a,b) => new Date(b.date) - new Date(a.date));
-
-            if (filter === 'income') list = list.filter(t => t.type === 'income');
-            else if (filter === 'expense') list = list.filter(t => t.type === 'expense');
-
-            if (search) {
-                list = list.filter(t => t.title.toLowerCase().includes(search) || t.category.toLowerCase().includes(search));
-            }
-
-            if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-xs text-slate-400">কোন লেনদেনের তথ্য পাওয়া যায়নি</td></tr>`;
-                return;
-            }
-
-            list.forEach(t => {
-                const isInc = t.type === 'income';
-                tbody.innerHTML += `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="p-3.5 text-xs text-slate-500 font-medium">${t.date}</td>
-                        <td class="p-3.5 font-medium text-slate-800">${t.title}</td>
-                        <td class="p-3.5"><span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-full">${t.category}</span></td>
-                        <td class="p-3.5">
-                            <span class="${isInc ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} text-xs px-2.5 py-1 rounded-full font-semibold">
-                                ${isInc ? 'আয়' : 'ব্যয়'}
-                            </span>
-                        </td>
-                        <td class="p-3.5 font-bold ${isInc ? 'text-emerald-600' : 'text-rose-600'}">${formatMoney(t.amount)}</td>
-                        <td class="p-3.5 text-right space-x-2">
-                            <button onclick="editTransaction('${t.id}')" class="text-emerald-600 hover:text-emerald-800 p-1"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteTransaction('${t.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash-can"></i></button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        function saveCattleExpense(e) {
-            e.preventDefault();
-            const editId = document.getElementById('catEditId').value;
-            const type = document.getElementById('catType').value;
-            const desc = document.getElementById('catDesc').value;
-            const qty = document.getElementById('catQty').value || '-';
-            const amount = parseFloat(document.getElementById('catAmount').value);
-            const date = document.getElementById('catDate').value;
-
-            if (editId) {
-                const idx = state.cattleExpenses.findIndex(c => c.id === editId);
-                if (idx !== -1) state.cattleExpenses[idx] = { id: editId, type, desc, qty, amount, date };
-            } else {
-                state.cattleExpenses.unshift({ id: 'c_' + Date.now(), type, desc, qty, amount, date });
-                state.transactions.unshift({
-                    id: 'tx_c_' + Date.now(),
-                    title: `গরুর খাবার/যত্ন (${desc})`,
-                    type: 'expense',
-                    category: 'গবাদিপশু',
-                    amount: amount,
-                    date: date
-                });
-            }
-
-            closeModal('cattleModal');
-            saveData();
-        }
-
-        function editCattleExpense(id) {
-            const c = state.cattleExpenses.find(x => x.id === id);
-            if (!c) return;
-            document.getElementById('catEditId').value = c.id;
-            document.getElementById('catType').value = c.type;
-            document.getElementById('catDesc').value = c.desc;
-            document.getElementById('catQty').value = c.qty;
-            document.getElementById('catAmount').value = c.amount;
-            document.getElementById('catDate').value = c.date;
-            openModal('cattleModal');
-        }
-
-        function deleteCattleExpense(id) {
-            state.cattleExpenses = state.cattleExpenses.filter(c => c.id !== id);
-            saveData();
-        }
-
-        function renderCattleSection() {
-            const currentMonthStr = getTodayString().substring(0, 7);
-
-            const grain = state.cattleExpenses.filter(c => c.type === 'দানাদার' && c.date.startsWith(currentMonthStr)).reduce((s,c) => s + c.amount, 0);
-            const grass = state.cattleExpenses.filter(c => c.type === 'ঘাস/খড়' && c.date.startsWith(currentMonthStr)).reduce((s,c) => s + c.amount, 0);
-            const med = state.cattleExpenses.filter(c => c.type === 'ওষুধ/ভ্যাকসিন' && c.date.startsWith(currentMonthStr)).reduce((s,c) => s + c.amount, 0);
-
-            document.getElementById('cattle-grain-total').innerText = formatMoney(grain);
-            document.getElementById('cattle-grass-total').innerText = formatMoney(grass);
-            document.getElementById('cattle-med-total').innerText = formatMoney(med);
-
-            const tbody = document.getElementById('cattleTableBody');
-            tbody.innerHTML = '';
-
-            if (state.cattleExpenses.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-xs text-slate-400">গরুর খরচের কোন তথ্য নেই</td></tr>`;
-                return;
-            }
-
-            state.cattleExpenses.forEach(c => {
-                tbody.innerHTML += `
-                    <tr class="hover:bg-amber-50/50 transition">
-                        <td class="p-3.5 text-xs text-slate-500">${c.date}</td>
-                        <td class="p-3.5 font-medium text-slate-800">${c.desc} <span class="text-xs text-amber-700">(${c.type})</span></td>
-                        <td class="p-3.5 text-xs text-slate-600">${c.qty}</td>
-                        <td class="p-3.5 font-bold text-amber-800">${formatMoney(c.amount)}</td>
-                        <td class="p-3.5 text-right space-x-2">
-                            <button onclick="editCattleExpense('${c.id}')" class="text-amber-600 hover:text-amber-800"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteCattleExpense('${c.id}')" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash-can"></i></button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        function saveElectricityBill(e) {
-            e.preventDefault();
-            const editId = document.getElementById('elecEditId').value;
-            const month = document.getElementById('elecMonth').value;
-            const units = parseInt(document.getElementById('elecUnits').value);
-            const amount = parseFloat(document.getElementById('elecAmount').value);
-            const status = document.getElementById('elecStatus').value;
-
-            if (editId) {
-                const idx = state.electricityBills.findIndex(b => b.id === editId);
-                if (idx !== -1) state.electricityBills[idx] = { id: editId, month, units, amount, status };
-            } else {
-                state.electricityBills = state.electricityBills.filter(b => b.month !== month);
-                state.electricityBills.unshift({ id: 'e_' + Date.now(), month, units, amount, status });
-                if (status === 'পরিশোধিত') {
-                    state.transactions.unshift({
-                        id: 'tx_e_' + Date.now(),
-                        title: `বিদ্যুৎ বিল (${month})`,
-                        type: 'expense',
-                        category: 'বিদ্যুৎ বিল',
-                        amount: amount,
-                        date: getTodayString()
-                    });
-                }
-            }
-
-            closeModal('electricityModal');
-            saveData();
-        }
-
-        function deleteElectricityBill(id) {
-            state.electricityBills = state.electricityBills.filter(e => e.id !== id);
-            saveData();
-        }
-
-        function renderElectricitySection() {
-            const tbody = document.getElementById('elecTableBody');
-            tbody.innerHTML = '';
-
-            if (state.electricityBills.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-xs text-slate-400">কারেন্ট বিলের কোন রেকর্ড নেই</td></tr>`;
-                return;
-            }
-
-            state.electricityBills.forEach(b => {
-                const isPaid = b.status === 'পরিশোধিত';
-                tbody.innerHTML += `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="p-3.5 font-medium text-slate-800">${b.month}</td>
-                        <td class="p-3.5 font-semibold text-indigo-700">${b.units} kWh</td>
-                        <td class="p-3.5 font-bold text-slate-800">${formatMoney(b.amount)}</td>
-                        <td class="p-3.5">
-                            <span class="${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} text-xs px-2.5 py-1 rounded-full font-medium">
-                                ${b.status}
-                            </span>
-                        </td>
-                        <td class="p-3.5 text-right">
-                            <button onclick="deleteElectricityBill('${b.id}')" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash-can"></i></button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        function saveDebt(e) {
-            e.preventDefault();
-            const person = document.getElementById('debtPerson').value;
-            const type = document.getElementById('debtType').value;
-            const amount = parseFloat(document.getElementById('debtAmount').value);
-            const dueDate = document.getElementById('debtDueDate').value;
-
-            state.debts.unshift({ id: 'd_' + Date.now(), person, type, amount, dueDate });
-            closeModal('debtModal');
-            saveData();
-        }
-
-        function deleteDebt(id) {
-            state.debts = state.debts.filter(d => d.id !== id);
-            saveData();
-        }
-
-        function saveGoal(e) {
-            e.preventDefault();
-            const title = document.getElementById('goalTitle').value;
-            const targetAmount = parseFloat(document.getElementById('goalTargetAmount').value);
-            const targetDate = document.getElementById('goalTargetDate').value;
-            const currentAmount = parseFloat(document.getElementById('goalCurrentAmount').value) || 0;
-
-            state.goals.unshift({ id: 'g_' + Date.now(), title, targetAmount, currentAmount, targetDate });
-            closeModal('goalModal');
-            saveData();
-        }
-
-        function deleteGoal(id) {
-            state.goals = state.goals.filter(g => g.id !== id);
-            saveData();
-        }
-
-        function renderDebtsAndGoals() {
-            // Debts List
-            const debtContainer = document.getElementById('debtListContainer');
-            debtContainer.innerHTML = '';
-
-            if (state.debts.length === 0) {
-                debtContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">কোন দেনা/পাওনার হিসেব নেই</p>`;
-            } else {
-                state.debts.forEach(d => {
-                    const isOwed = d.type === 'দেনা';
-                    debtContainer.innerHTML += `
-                        <div class="p-3.5 rounded-xl border ${isOwed ? 'border-rose-200 bg-rose-50/40' : 'border-emerald-200 bg-emerald-50/40'} flex justify-between items-center">
-                            <div>
-                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${isOwed ? 'bg-rose-200 text-rose-800' : 'bg-emerald-200 text-emerald-800'}">${d.type}</span>
-                                <h4 class="font-bold text-slate-800 text-sm mt-1">${d.person}</h4>
-                                <p class="text-xs text-slate-500">পরিশোধের তারিখ: ${d.dueDate}</p>
-                            </div>
-                            <div class="text-right">
-                                <p class="text-base font-extrabold ${isOwed ? 'text-rose-700' : 'text-emerald-700'}">${formatMoney(d.amount)}</p>
-                                <button onclick="deleteDebt('${d.id}')" class="text-xs text-slate-400 hover:text-rose-600 mt-1"><i class="fa-solid fa-check mr-1"></i>সম্পন্ন / মুছুন</button>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-
-            // Goals List
-            const goalContainer = document.getElementById('goalListContainer');
-            goalContainer.innerHTML = '';
-
-            if (state.goals.length === 0) {
-                goalContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">কোন সঞ্চয় লক্ষ্য যুক্ত করা হয়নি</p>`;
-            } else {
-                state.goals.forEach(g => {
-                    const percent = Math.min(100, Math.round((g.currentAmount / g.targetAmount) * 100));
-                    goalContainer.innerHTML += `
-                        <div class="p-4 rounded-xl border border-indigo-100 bg-indigo-50/30 space-y-2">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h4 class="font-bold text-slate-800 text-sm">${g.title}</h4>
-                                    <p class="text-xs text-slate-500">শেষ তারিখ: ${g.targetDate}</p>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-sm font-bold text-indigo-700">${formatMoney(g.targetAmount)}</span>
-                                    <button onclick="deleteGoal('${g.id}')" class="block text-xs text-slate-400 hover:text-rose-600 ml-auto mt-1"><i class="fa-solid fa-trash-can"></i></button>
-                                </div>
-                            </div>
-                            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-                                <div class="bg-indigo-600 h-2 rounded-full" style="width: ${percent}%"></div>
-                            </div>
-                            <div class="flex justify-between text-xs text-slate-600">
-                                <span>জমা: ${formatMoney(g.currentAmount)}</span>
-                                <span class="font-bold text-indigo-700">${percent}%</span>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-        }
-
-        function saveProfileSettings(e) {
-            e.preventDefault();
-            const title = document.getElementById('settingAppTitle').value.trim();
-            const limit = parseFloat(document.getElementById('settingBudgetLimit').value) || 0;
-
-            if (title) state.appTitle = title;
-            state.budgetLimit = limit;
-            saveData();
-        }
-
-        function addNewCategory(e) {
-            e.preventDefault();
-            const cat = document.getElementById('newCatInput').value.trim();
-            if (cat && !state.categories.includes(cat)) {
-                state.categories.push(cat);
-                document.getElementById('newCatInput').value = '';
-                saveData();
-            }
-        }
-
-        function removeCategory(catName) {
-            state.categories = state.categories.filter(c => c !== catName);
-            saveData();
-        }
-
-        function renderSettingsTab() {
-            const badgeContainer = document.getElementById('categoryBadgeList');
-            if(!badgeContainer) return;
-            badgeContainer.innerHTML = '';
-
-            state.categories.forEach(cat => {
-                badgeContainer.innerHTML += `
-                    <span class="bg-slate-100 border border-slate-300 text-slate-700 text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 font-medium">
-                        ${cat}
-                        <button onclick="removeCategory('${cat}')" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-xmark text-xs"></i></button>
-                    </span>
-                `;
-            });
-        }
-
-        function exportDataJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
-            const downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `hisab_backup_${getTodayString()}.json`);
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-        }
-
-        function resetAllData() {
-            state = JSON.parse(JSON.stringify(defaultState));
-            saveData();
-        }
-
-        let overviewChartInstance = null;
-        let electricityChartInstance = null;
-
-        function renderCharts() {
+        function renderDashboardCharts(mIncome, mExpense) {
             const ctx = document.getElementById('incomeExpenseChart').getContext('2d');
-            if (overviewChartInstance) overviewChartInstance.destroy();
+            if (window.incomeExpenseChart) window.incomeExpenseChart.destroy();
 
-            const months = ['ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই'];
-            
-            const totalInc = state.transactions.filter(t => t.type === 'income').reduce((s,t) => s + t.amount, 0);
-            const totalExp = state.transactions.filter(t => t.type === 'expense').reduce((s,t) => s + t.amount, 0);
-
-            overviewChartInstance = new Chart(ctx, {
+            window.incomeExpenseChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: months,
-                    datasets: [
-                        {
-                            label: 'মোট আয় (৳)',
-                            data: [18000, 22000, 25000, 21000, 28000, totalInc || 28500],
-                            backgroundColor: '#059669',
-                            borderRadius: 8
-                        },
-                        {
-                            label: 'মোট খরচ (৳)',
-                            data: [14000, 16500, 19000, 17000, 21000, totalExp || 18500],
-                            backgroundColor: '#e11d48',
-                            borderRadius: 8
-                        }
-                    ]
+                    labels: ['চলতি মাসের আয়', 'চলতি মাসের খরচ'],
+                    datasets: [{
+                        data: [mIncome, mExpense],
+                        backgroundColor: ['#059669', '#e11d48'],
+                        borderRadius: 12,
+                        barThickness: 45
+                    }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'top' } },
-                    scales: { y: { beginAtZero: true } }
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                        x: { grid: { display: false } }
+                    }
                 }
             });
         }
 
-        function renderElectricityChart() {
+        // ================= TRANSACTIONS TAB =================
+        window.renderTransactions = function() {
+            const tbody = document.getElementById('transactionsTableBody');
+            tbody.innerHTML = '';
+
+            const search = document.getElementById('searchTx').value.toLowerCase();
+            const filterCat = document.getElementById('filterCategory').value;
+
+            let list = [...window.appData.transactions].sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+
+            if (filterCat !== 'ALL') {
+                list = list.filter(t => t.type === filterCat);
+            }
+            if (search) {
+                list = list.filter(t => (t.title || '').toLowerCase().includes(search) || (t.category || '').toLowerCase().includes(search));
+            }
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-xs text-slate-400">কোনো তথ্য পাওয়া যায়নি</td></tr>`;
+                return;
+            }
+
+            list.forEach(t => {
+                const isIncome = t.type === 'income';
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="p-3.5 text-xs text-slate-500">${t.date || '-'}</td>
+                        <td class="p-3.5 font-bold text-slate-800">${t.title}</td>
+                        <td class="p-3.5"><span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-lg">${t.category}</span></td>
+                        <td class="p-3.5">
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isIncome ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${isIncome ? 'আয়' : 'খরচ'}
+                            </span>
+                        </td>
+                        <td class="p-3.5 font-bold ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">৳ ${Number(t.amount).toLocaleString('bn-BD')}</td>
+                        <td class="p-3.5 text-right space-x-1">
+                            <button onclick="editTransaction('${t.id}')" class="text-slate-400 hover:text-emerald-600 p-1"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteTransaction('${t.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        };
+
+        window.saveTransaction = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('txEditId').value;
+            const data = {
+                type: document.getElementById('txType').value,
+                title: document.getElementById('txTitle').value,
+                amount: Number(document.getElementById('txAmount').value),
+                category: document.getElementById('txCategory').value,
+                date: document.getElementById('txDate').value
+            };
+            window.saveToFirestore('transactions', id, data);
+            closeModal('transactionModal');
+            document.getElementById('txForm').reset();
+        };
+
+        window.editTransaction = function(id) {
+            const item = window.appData.transactions.find(t => t.id === id);
+            if (!item) return;
+            document.getElementById('txEditId').value = item.id;
+            document.getElementById('txType').value = item.type;
+            populateCategorySelect();
+            document.getElementById('txTitle').value = item.title;
+            document.getElementById('txAmount').value = item.amount;
+            document.getElementById('txCategory').value = item.category;
+            document.getElementById('txDate').value = item.date;
+            openModal('transactionModal');
+        };
+
+        window.deleteTransaction = function(id) {
+            window.deleteFromFirestore('transactions', id);
+        };
+
+        // ================= CATTLE MANAGEMENT TAB =================
+        function renderCattleView() {
+            const tbody = document.getElementById('cattleTableBody');
+            tbody.innerHTML = '';
+
+            const currentMonthStr = new Date().toISOString().substring(0, 7);
+            let grain = 0, grass = 0, med = 0;
+
+            const list = [...window.appData.cattle].sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+
+            list.forEach(c => {
+                const amt = Number(c.amount) || 0;
+                if (c.date && c.date.startsWith(currentMonthStr)) {
+                    if (c.type === 'দানাদার') grain += amt;
+                    else if (c.type === 'ঘাস/খড়') grass += amt;
+                    else if (c.type === 'ওষুধ/ভ্যাকসিন') med += amt;
+                }
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-amber-50/50 transition">
+                        <td class="p-3.5 text-xs text-slate-500">${c.date || '-'}</td>
+                        <td class="p-3.5 font-bold text-slate-800">${c.desc} <span class="text-xs font-normal text-amber-700">(${c.type})</span></td>
+                        <td class="p-3.5 text-xs text-slate-600">${c.qty || '-'}</td>
+                        <td class="p-3.5 font-bold text-amber-900">৳ ${amt.toLocaleString('bn-BD')}</td>
+                        <td class="p-3.5 text-right space-x-1">
+                            <button onclick="deleteCattle('${c.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-xs text-slate-400">কোনো পশুর খরচ এনট্রি করা হয়নি</td></tr>`;
+            }
+
+            document.getElementById('cattle-grain-total').innerText = `৳ ${grain.toLocaleString('bn-BD')}`;
+            document.getElementById('cattle-grass-total').innerText = `৳ ${grass.toLocaleString('bn-BD')}`;
+            document.getElementById('cattle-med-total').innerText = `৳ ${med.toLocaleString('bn-BD')}`;
+        }
+
+        window.saveCattleExpense = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('catEditId').value;
+            const data = {
+                type: document.getElementById('catType').value,
+                desc: document.getElementById('catDesc').value,
+                qty: document.getElementById('catQty').value,
+                amount: Number(document.getElementById('catAmount').value),
+                date: document.getElementById('catDate').value
+            };
+            window.saveToFirestore('cattle', id, data);
+            closeModal('cattleModal');
+            document.getElementById('catForm').reset();
+        };
+
+        window.deleteCattle = function(id) {
+            window.deleteFromFirestore('cattle', id);
+        };
+
+        // ================= ELECTRICITY TAB =================
+        function renderElectricityView() {
+            const tbody = document.getElementById('elecTableBody');
+            tbody.innerHTML = '';
+
+            const sorted = [...window.appData.electricity].sort((a,b) => b.month.localeCompare(a.month));
+
+            const months = [];
+            const units = [];
+
+            sorted.forEach(e => {
+                months.unshift(e.month);
+                units.unshift(Number(e.units) || 0);
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-sky-50/50 transition">
+                        <td class="p-3.5 font-bold text-slate-800">${e.month}</td>
+                        <td class="p-3.5 text-slate-600 font-semibold">${e.units} kWh</td>
+                        <td class="p-3.5 font-bold text-sky-900">৳ ${Number(e.amount).toLocaleString('bn-BD')}</td>
+                        <td class="p-3.5">
+                            <span class="text-xs px-2.5 py-1 rounded-full font-bold ${e.status === 'পরিশোধিত' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                                ${e.status}
+                            </span>
+                        </td>
+                        <td class="p-3.5 text-right">
+                            <button onclick="deleteElectricity('${e.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            if (sorted.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-xs text-slate-400">বিদ্যুৎ বিলের কোনো তথ্য নেই</td></tr>`;
+            }
+
+            renderElectricityChart(months, units);
+        }
+
+        function renderElectricityChart(labels, data) {
             const ctx = document.getElementById('electricityChart').getContext('2d');
-            if (electricityChartInstance) electricityChartInstance.destroy();
+            if (window.electricityChart) window.electricityChart.destroy();
 
-            const labels = state.electricityBills.map(b => b.month).reverse();
-            const data = state.electricityBills.map(b => b.units).reverse();
-
-            electricityChartInstance = new Chart(ctx, {
+            window.electricityChart = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: labels.length ? labels : ['মে', 'জুন', 'জুলাই'],
+                    labels: labels,
                     datasets: [{
-                        label: 'ইউনিট খরচ (kWh)',
-                        data: data.length ? data : [140, 160, 185],
+                        label: 'ইউনিট খরচ',
+                        data: data,
                         borderColor: '#0284c7',
                         backgroundColor: 'rgba(2, 132, 199, 0.1)',
                         fill: true,
-                        tension: 0.3,
-                        borderWidth: 2,
-                        pointRadius: 4
+                        tension: 0.3
                     }]
                 },
                 options: {
@@ -1552,120 +1459,384 @@
             });
         }
 
-        async function askAiAdvisor() {
-            const inputEl = document.getElementById('aiInput');
-            const userText = inputEl.value.trim();
-            if (!userText) return;
+        window.saveElectricityBill = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('elecEditId').value;
+            const data = {
+                month: document.getElementById('elecMonth').value,
+                units: Number(document.getElementById('elecUnits').value),
+                amount: Number(document.getElementById('elecAmount').value),
+                status: document.getElementById('elecStatus').value
+            };
+            window.saveToFirestore('electricity', id, data);
+            closeModal('electricityModal');
+            document.getElementById('elecForm').reset();
+        };
 
-            appendChatMessage('user', userText);
-            inputEl.value = '';
+        window.deleteElectricity = function(id) {
+            window.deleteFromFirestore('electricity', id);
+        };
 
-            const sendBtn = document.getElementById('aiSendBtn');
-            sendBtn.disabled = true;
-            sendBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i>`;
+        // ================= DEBTS & GOALS TAB =================
+        function renderDebtsAndGoals() {
+            // Debts
+            const debtContainer = document.getElementById('debtListContainer');
+            debtContainer.innerHTML = '';
 
-            const totalInc = state.transactions.filter(t => t.type === 'income').reduce((s,t) => s + t.amount, 0);
-            const totalExp = state.transactions.filter(t => t.type === 'expense').reduce((s,t) => s + t.amount, 0);
-            const cattleExp = state.cattleExpenses.reduce((s,c) => s + c.amount, 0);
-            const lastElec = state.electricityBills[0] ? `${state.electricityBills[0].amount} ৳ (${state.electricityBills[0].units} ইউনিট)` : 'তথ্য নেই';
-            const debtTotal = state.debts.filter(d => d.type === 'দেনা').reduce((s,d) => s + d.amount, 0);
+            if (window.appData.debts.length === 0) {
+                debtContainer.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">কোনো দেনা-পাওনার হিসেব নেই</p>`;
+            } else {
+                window.appData.debts.forEach(d => {
+                    const isOwe = d.type === 'দেনা';
+                    debtContainer.innerHTML += `
+                        <div class="flex items-center justify-between p-3 rounded-xl ${isOwe ? 'bg-rose-50 border border-rose-100' : 'bg-emerald-50 border border-emerald-100'}">
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800">${d.person}</h5>
+                                <p class="text-xs ${isOwe ? 'text-rose-700' : 'text-emerald-700'}">${d.type} • পরিশোধের শেষ তারিখ: ${d.dueDate || 'অননির্দিষ্ট'}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm font-bold ${isOwe ? 'text-rose-600' : 'text-emerald-600'}">৳ ${Number(d.amount).toLocaleString('bn-BD')}</span>
+                                <button onclick="deleteDebt('${d.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
 
-            const systemPrompt = `আপনি একজন অত্যন্ত অভিজ্ঞ ও সহানুভূতিশীল গ্রামীণ ও পারিবারিক অর্থায়ন এবং গবাদিপশু (গরু) খামার উপদেষ্টা। 
-ব্যবহারকারীর বর্তমান তথ্য:
-- শিরোনাম: ${state.appTitle}
-- বাজেট সীমা: ${state.budgetLimit ? state.budgetLimit + ' টাকা' : 'সেট করা নেই'}
-- মোট আয়: ${totalInc} টাকা
-- মোট ব্যয়: ${totalExp} টাকা
-- গরুর খরচের মোট: ${cattleExp} টাকা
-- সর্বশেষ বিদ্যুৎ বিল: ${lastElec}
-- বর্তমান মোট ঋণ: ${debtTotal} টাকা
+            // Goals
+            const goalContainer = document.getElementById('goalListContainer');
+            goalContainer.innerHTML = '';
 
-পরামর্শ দেওয়ার নিয়ম:
-১. সহজ ও সাবলীল বাংলা ভাষায় পয়েন্ট আকারে সংক্ষেপে কার্যকর পরামর্শ দিন।
-২. গৃহস্থালি খরচ কমানো, গরুর সুষম খাবার এবং আয় বাড়াতে বাস্তবসম্মত বুদ্ধি দিন।`;
+            if (window.appData.goals.length === 0) {
+                goalContainer.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">কোনো সঞ্চয় লক্ষ্যবস্তু সেট করা হয়নি</p>`;
+            } else {
+                window.appData.goals.forEach(g => {
+                    const target = Number(g.targetAmount) || 1;
+                    const current = Number(g.currentAmount) || 0;
+                    const percent = Math.min(100, Math.round((current / target) * 100));
 
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                    goalContainer.innerHTML += `
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h5 class="text-sm font-bold text-slate-800">${g.title}</h5>
+                                    <p class="text-xs text-slate-500">লক্ষ্যমাত্রা: ৳${target.toLocaleString('bn-BD')} (${g.targetDate || 'নির্ধারিত নয়'})</p>
+                                </div>
+                                <button onclick="deleteGoal('${g.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                                <div class="bg-indigo-600 h-2 rounded-full" style="width: ${percent}%"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-600">
+                                <span>জমা: ৳${current.toLocaleString('bn-BD')}</span>
+                                <span class="font-bold text-indigo-600">${percent}% সম্পন্ন</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        }
 
-            const payload = {
-                contents: [{ parts: [{ text: userText }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] }
+        window.saveDebt = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('debtEditId').value;
+            const data = {
+                person: document.getElementById('debtPerson').value,
+                type: document.getElementById('debtType').value,
+                amount: Number(document.getElementById('debtAmount').value),
+                dueDate: document.getElementById('debtDueDate').value
+            };
+            window.saveToFirestore('debts', id, data);
+            closeModal('debtModal');
+            document.getElementById('debtForm').reset();
+        };
+
+        window.deleteDebt = function(id) {
+            window.deleteFromFirestore('debts', id);
+        };
+
+        window.saveGoal = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('goalEditId').value;
+            const data = {
+                title: document.getElementById('goalTitle').value,
+                targetAmount: Number(document.getElementById('goalTargetAmount').value),
+                targetDate: document.getElementById('goalTargetDate').value,
+                currentAmount: Number(document.getElementById('goalCurrentAmount').value)
+            };
+            window.saveToFirestore('goals', id, data);
+            closeModal('goalModal');
+            document.getElementById('goalForm').reset();
+        };
+
+        window.deleteGoal = function(id) {
+            window.deleteFromFirestore('goals', id);
+        };
+
+        // ================= SETTINGS VIEW =================
+        function renderSettingsView() {
+            const list = document.getElementById('categoryBadgeList');
+            list.innerHTML = '';
+
+            const cats = window.appData.settings.categories || [];
+            cats.forEach((c, idx) => {
+                list.innerHTML += `
+                    <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-800 text-xs px-3 py-1.5 rounded-xl border border-slate-200">
+                        ${c}
+                        <button onclick="removeCategory(${idx})" class="text-slate-400 hover:text-rose-600 ml-1"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                `;
+            });
+        }
+
+        window.saveProfileSettings = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('settingAppTitle').value;
+            const limit = Number(document.getElementById('settingBudgetLimit').value) || 0;
+            const key = document.getElementById('settingApiKey').value.trim();
+
+            const updated = {
+                ...window.appData.settings,
+                appTitle: title,
+                budgetLimit: limit,
+                apiKey: key
             };
 
+            if (window.currentUser) {
+                const settingsDocRef = doc(db, 'artifacts', appId, 'users', window.currentUser.uid, 'settings', 'config');
+                setDoc(settingsDocRef, updated, { merge: true });
+                showToast("সেটিংস সংরক্ষিত হয়েছে!", "success");
+            }
+        };
+
+        window.addNewCategory = function(e) {
+            e.preventDefault();
+            const input = document.getElementById('newCatInput');
+            const val = input.value.trim();
+            if (!val) return;
+
+            const cats = window.appData.settings.categories || [];
+            if (!cats.includes(val)) {
+                cats.push(val);
+                if (window.currentUser) {
+                    const settingsDocRef = doc(db, 'artifacts', appId, 'users', window.currentUser.uid, 'settings', 'config');
+                    setDoc(settingsDocRef, { categories: cats }, { merge: true });
+                }
+            }
+            input.value = '';
+        };
+
+        window.removeCategory = function(idx) {
+            const cats = [...(window.appData.settings.categories || [])];
+            cats.splice(idx, 1);
+            if (window.currentUser) {
+                const settingsDocRef = doc(db, 'artifacts', appId, 'users', window.currentUser.uid, 'settings', 'config');
+                setDoc(settingsDocRef, { categories: cats }, { merge: true });
+            }
+        };
+
+        function populateCategorySelect() {
+            const select = document.getElementById('txCategory');
+            if (!select) return;
+            select.innerHTML = '';
+            const cats = window.appData.settings.categories || [];
+            cats.forEach(c => {
+                select.innerHTML += `<option value="${c}">${c}</option>`;
+            });
+        }
+
+        // ================= GEMINI AI ADVISOR =================
+        window.sendQuickPrompt = function(promptText) {
+            switchTab('ai-advisor');
+            document.getElementById('aiInput').value = promptText;
+            askAiAdvisor();
+        };
+
+        window.handleAiKeyPress = function(e) {
+            if (e.key === 'Enter') askAiAdvisor();
+        };
+
+        window.askAiAdvisor = async function() {
+            const input = document.getElementById('aiInput');
+            const query = input.value.trim();
+            if (!query) return;
+
+            const chatBox = document.getElementById('aiChatBox');
+
+            // Append User Message
+            chatBox.innerHTML += `
+                <div class="flex items-start justify-end space-x-3">
+                    <div class="bg-emerald-600 text-white rounded-2xl rounded-tr-none p-3.5 max-w-md text-sm shadow-sm">
+                        <p>${query}</p>
+                    </div>
+                </div>
+            `;
+
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Loading state
+            const loadingId = 'loading_' + Date.now();
+            chatBox.innerHTML += `
+                <div id="${loadingId}" class="flex items-start space-x-3">
+                    <div class="bg-emerald-600 text-white rounded-xl p-2.5 shadow">
+                        <i class="fa-solid fa-robot animate-spin"></i>
+                    </div>
+                    <div class="bg-slate-100 rounded-2xl rounded-tl-none p-3.5 text-xs text-slate-500 italic">
+                        AI উত্তর প্রস্তুত করছে...
+                    </div>
+                </div>
+            `;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
             try {
-                const response = await fetch(apiUrl, {
+                // System context with current user financial snapshot
+                const systemPrompt = `আপনি বাংলাদেশের একজন অভিজ্ঞ গ্রামীন পারিবারিক ও খামার ফিন্যান্সিয়াল বিশেষজ্ঞ এবং পরামর্শক।
+ব্যবহারকারীর বর্তমান হিসাবের সারসংক্ষেপ:
+- মোট সঞ্চয়/উদ্বৃত্ত: ৳${document.getElementById('kpi-extra-savings').innerText}
+- চলতি মাসের মোট খরচ: ৳${document.getElementById('kpi-today-expense').innerText}
+- মোট ঋণ/দেনা: ৳${document.getElementById('kpi-total-debt').innerText}
+- গরুর খরচের হিসাব: চলতি মাসে ৳${document.getElementById('dash-cattle-month').innerText}
+উত্তর দেওয়ার নিয়ম:
+১. বাংলায় সুন্দর ও স্পষ্ট পয়েন্ট আকারে উত্তর দিবেন।
+২. সাশ্রয়ী, ব্যবহারিক ও বাংলাদেশের প্রেক্ষাপটে কার্যকর কৌশল প্রদান করবেন।`;
+
+                const customKey = window.appData.settings.apiKey;
+                const apiKey = customKey || ""; // uses runtime key if available
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [
+                        { role: 'user', parts: [{ text: query }] }
+                    ],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    }
+                };
+
+                const res = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
 
-                const data = await response.json();
-                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "দুঃখিত, এই মুহূর্তে উত্তর তৈরিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
-                appendChatMessage('ai', reply);
+                const result = await res.json();
+                document.getElementById(loadingId).remove();
+
+                let aiText = "দুঃখিত, কোনো উত্তর পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।";
+                if (result.candidates && result.candidates[0]?.content?.parts[0]?.text) {
+                    aiText = result.candidates[0].content.parts[0].text;
+                }
+
+                chatBox.innerHTML += `
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-emerald-600 text-white rounded-xl p-2.5 shadow">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="bg-slate-100 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm text-slate-800 shadow-sm leading-relaxed whitespace-pre-line">
+                            <p class="font-bold text-emerald-700 mb-1">স্মার্ট বাজেট সহকারী</p>
+                            ${aiText}
+                        </div>
+                    </div>
+                `;
             } catch (err) {
                 console.error("AI Error:", err);
-                appendChatMessage('ai', "ইন্টারনেট সংযোগ অথবা এপিআই ব্যবহারে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
-            } finally {
-                sendBtn.disabled = false;
-                sendBtn.innerHTML = `<span>পাঠান</span><i class="fa-solid fa-paper-plane ml-2"></i>`;
+                document.getElementById(loadingId).remove();
+                chatBox.innerHTML += `
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-emerald-600 text-white rounded-xl p-2.5 shadow">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="bg-slate-100 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm text-rose-600 shadow-sm">
+                            পরামর্শ প্রদানে সাময়িক সমস্যা হয়েছে। আপনার সেটিংস ট্যাবে নির্দিষ্ট Gemini API Key যুক্ত করে দেখতে পারেন।
+                        </div>
+                    </div>
+                `;
             }
-        }
 
-        function handleAiKeyPress(e) {
-            if (e.key === 'Enter') askAiAdvisor();
-        }
-
-        function sendQuickPrompt(promptText) {
-            document.getElementById('aiInput').value = promptText;
-            askAiAdvisor();
-        }
-
-        function appendChatMessage(sender, text) {
-            const chatBox = document.getElementById('aiChatBox');
-            const isUser = sender === 'user';
-
-            const msgHtml = isUser ? `
-                <div class="flex items-start justify-end space-x-3 space-x-reverse">
-                    <div class="bg-emerald-600 text-white rounded-2xl rounded-tr-none p-3.5 max-w-xl text-sm shadow-sm">
-                        ${escapeHtml(text)}
-                    </div>
-                    <div class="bg-slate-700 text-white rounded-xl p-2.5 shadow text-xs">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                </div>
-            ` : `
-                <div class="flex items-start space-x-3 space-x-reverse">
-                    <div class="bg-emerald-600 text-white rounded-xl p-2.5 shadow text-xs">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <div class="bg-slate-100 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm text-slate-800 shadow-sm leading-relaxed whitespace-pre-line">
-                        <p class="font-bold text-emerald-700 text-xs mb-1">স্মার্ট AI উপদেষ্টা</p>
-                        ${formatMarkdownText(text)}
-                    </div>
-                </div>
-            `;
-
-            chatBox.innerHTML += msgHtml;
             chatBox.scrollTop = chatBox.scrollHeight;
-        }
-
-        function escapeHtml(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
-
-        function formatMarkdownText(text) {
-            return text
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                .replace(/^- (.*$)/gim, '• $1');
-        }
-
-        // Initialize on load
-        window.onload = function() {
-            updateAllUI();
-            renderCharts();
         };
-        window.updateAllUI = updateAllUI;
+
+        // Export Data JSON Backup
+        window.exportDataJSON = function() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(window.appData, null, 2));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", `shonsar_khamar_backup_${new Date().toISOString().split('T')[0]}.json`);
+            dlAnchorElem.click();
+        };
+
+        window.resetAllData = function() {
+            if (confirm("আপনি কি নিশ্চিত যে সকল ডাটা রিসেট করতে চান?")) {
+                showToast("রিসেট করা হচ্ছে...", "info");
+            }
+        };
+
+    </script>
+
+    <!-- GLOBAL UI SCRIPT (TAB SWITCHING & MODALS) -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'active');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-emerald-600', 'text-white', 'active');
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            }
+
+            document.querySelectorAll('.tab-content').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            const targetSec = document.getElementById(`sec-${tabId}`);
+            if (targetSec) targetSec.classList.remove('hidden');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById(id).classList.add('flex');
+            
+            // Set default date to today for forms if empty
+            const today = new Date().toISOString().split('T')[0];
+            const dateInputs = document.querySelectorAll(`#${id} input[type="date"]`);
+            dateInputs.forEach(i => { if (!i.value) i.value = today; });
+
+            const monthInputs = document.querySelectorAll(`#${id} input[type="month"]`);
+            monthInputs.forEach(i => { if (!i.value) i.value = today.substring(0, 7); });
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+        }
+
+        function openCattleModal() {
+            document.getElementById('catForm').reset();
+            document.getElementById('catEditId').value = '';
+            openModal('cattleModal');
+        }
+
+        function openElectricityModal() {
+            document.getElementById('elecForm').reset();
+            document.getElementById('elecEditId').value = '';
+            openModal('electricityModal');
+        }
+
+        function openDebtModal() {
+            document.getElementById('debtForm').reset();
+            document.getElementById('debtEditId').value = '';
+            openModal('debtModal');
+        }
+
+        function openGoalModal() {
+            document.getElementById('goalForm').reset();
+            document.getElementById('goalEditId').value = '';
+            openModal('goalModal');
+        }
     </script>
 </body>
 </html>
