@@ -1,1786 +1,1161 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আমার সংসার ও খামার হিসেব - স্মার্ট আয়-ব্যয় ও AI সহকারী</title>
-    
+    <title>অল-ইন-ওয়ান স্পোর্টস টুর্নামেন্ট মাস্টার Pro</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- Google Fonts Bengali -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        emeraldBrand: '#059669',
-                        tealBrand: '#0d9488',
-                        warmBg: '#f8fafc',
+                        pitch: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        stadium: '#0f172a'
                     },
                     fontFamily: {
-                        sans: ['Hind Siliguri', 'sans-serif'],
+                        sans: ['Inter', 'Hind Siliguri', 'sans-serif']
                     }
                 }
             }
         }
     </script>
+    <!-- Google Font for Bengali -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background-color: #f1f5f9;
+        body { font-family: 'Hind Siliguri', sans-serif; }
+        .bg-pattern {
+            background-image: radial-gradient(rgba(34, 197, 94, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
         }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #22c55e; }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col relative">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col bg-pattern">
 
-    <!-- Toast / Notification Container -->
-    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
-
-    <!-- AUTHENTICATION OVERLAY (Appears when user is logged out) -->
-    <div id="auth-screen" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 relative border border-emerald-100">
-            <div class="text-center space-y-2">
-                <div class="bg-emerald-100 text-emerald-700 w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl shadow-inner">
-                    <i class="fa-solid fa-wallet"></i>
-                </div>
-                <h2 class="text-2xl font-bold text-slate-800" id="auth-title">লগইন করুন</h2>
-                <p class="text-xs text-slate-500">আপনার সংসার ও খামারের হিসাব ক্লাউডে নিরাপদ রাখুন</p>
-            </div>
-
-            <!-- Auth Mode Switcher -->
-            <div class="flex bg-slate-100 p-1 rounded-xl">
-                <button type="button" id="btn-mode-login" onclick="switchAuthMode('login')" class="flex-1 py-2 text-xs font-bold rounded-lg transition bg-white text-emerald-700 shadow-sm">
-                    লগইন
-                </button>
-                <button type="button" id="btn-mode-signup" onclick="switchAuthMode('signup')" class="flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition">
-                    নতুন অ্যাকাউন্ট
-                </button>
-            </div>
-
-            <!-- Auth Form -->
-            <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-                <div id="name-field" class="hidden">
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">আপনার নাম</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-user absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-                        <input type="text" id="authName" placeholder="রহিম হোসেন" class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-900/90 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div id="header-sport-icon" class="bg-gradient-to-tr from-emerald-600 to-green-400 p-2.5 rounded-xl shadow-md text-slate-950 font-bold text-lg">
+                        🏆
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-green-400 to-emerald-200 bg-clip-text text-transparent">
+                            অল-স্পোর্টস টুর্নামেন্ট মাস্টার Pro
+                        </h1>
+                        <p class="text-xs text-slate-400">ক্রিকেট, ফুটবল ও বহুমুখী ক্রীড়া টুর্নামেন্ট অর্গানাইজার</p>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">ইমেইল ঠিকানা</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-envelope absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-                        <input type="email" id="authEmail" required placeholder="example@gmail.com" class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
-                    </div>
+                <!-- Navigation Tabs -->
+                <nav class="hidden md:flex space-x-1 bg-slate-800/60 p-1.5 rounded-xl border border-slate-700/50">
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-emerald-600 text-white shadow">
+                        📊 টুর্নামেন্ট
+                    </button>
+                    <button onclick="switchTab('fixtures')" id="tab-fixtures" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white">
+                        📅 ফিক্সচার ও ফলাফল
+                    </button>
+                    <button onclick="switchTab('players')" id="tab-players" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white">
+                        ⭐ খেলোয়াড় ডাটাবেস
+                    </button>
+                    <button onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white">
+                        📝 অফিশিয়াল ম্যাচ শিট
+                    </button>
+                </nav>
+
+                <!-- Status Badge & Selector -->
+                <div class="flex items-center space-x-2">
+                    <select id="header-tournament-selector" onchange="switchActiveTournament(this.value)" class="bg-slate-800 text-emerald-400 font-semibold border border-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-emerald-500">
+                        <option value="">-- টুর্নামেন্ট সিলেক্ট করুন --</option>
+                    </select>
+                    <span id="sync-status" class="hidden sm:flex items-center text-xs px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-2"></span>
+                        ক্লাউড সিঙ্কড
+                    </span>
                 </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">পাসওয়ার্ড</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-lock absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-                        <input type="password" id="authPassword" required minlength="6" placeholder="******" class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
-                    </div>
-                    <p class="text-[11px] text-slate-400 mt-1">পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।</p>
-                </div>
-
-                <button type="submit" id="authSubmitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-emerald-600/30 flex justify-center items-center gap-2">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    <span id="authSubmitText">লগইন করুন</span>
-                </button>
-            </form>
-
-            <div class="text-center pt-2 border-t border-slate-100">
-                <p class="text-xs text-slate-500" id="authFooterNote">
-                    অ্যাকাউন্ট নেই? <button onclick="switchAuthMode('signup')" class="text-emerald-600 font-bold hover:underline">নতুন অ্যাকাউন্ট খুলুন</button>
-                </p>
             </div>
         </div>
-    </div>
 
-    <!-- MAIN APPLICATION HEADER -->
-    <header class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center flex-wrap gap-2">
-            <div class="flex items-center space-x-3">
-                <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-md">
-                    <i class="fa-solid fa-wallet text-2xl text-amber-300"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight" id="header-app-title">আমার সংসার ও খামার</h1>
-                    <p class="text-xs text-emerald-100 hidden sm:block">স্মার্ট পারিবারিক আয়-ব্যয়, বিদ্যুৎ বিল ও গবাদিপশু ডিজিটাল হিসেব</p>
-                </div>
-            </div>
-
-            <!-- Quick Stats & Actions -->
-            <div class="flex items-center space-x-2">
-                <div id="sync-status-badge" class="hidden sm:flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-200 text-xs px-2.5 py-1 rounded-full border border-emerald-400/30">
-                    <i class="fa-solid fa-cloud-arrow-up text-amber-300 animate-pulse"></i>
-                    <span id="sync-status-text">ক্লাউড সিঙ্ক সক্রিয়</span>
-                </div>
-
-                <div class="flex items-center bg-white/10 rounded-xl px-2.5 py-1 border border-white/10 text-xs">
-                    <i class="fa-solid fa-circle-user text-amber-300 mr-1.5 text-sm"></i>
-                    <span id="user-display-email" class="max-w-[100px] sm:max-w-[150px] truncate">অপেক্ষা করুন...</span>
-                </div>
-
-                <button onclick="handleLogout()" title="লগআউট করুন" class="bg-rose-500/80 hover:bg-rose-600 text-white p-2 rounded-xl text-xs flex items-center transition shadow">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </button>
-            </div>
+        <!-- Mobile Nav Bar -->
+        <div class="md:hidden flex border-t border-slate-800 justify-around bg-slate-900/95 py-2 px-2 text-xs">
+            <button onclick="switchTab('dashboard')" id="mob-tab-dashboard" class="text-emerald-400 font-semibold flex flex-col items-center">
+                <span>📊</span> টুর্নামেন্ট
+            </button>
+            <button onclick="switchTab('fixtures')" id="mob-tab-fixtures" class="text-slate-400 flex flex-col items-center">
+                <span>📅</span> ফিক্সচার
+            </button>
+            <button onclick="switchTab('players')" id="mob-tab-players" class="text-slate-400 flex flex-col items-center">
+                <span>⭐</span> খেলোয়াড়
+            </button>
+            <button onclick="switchTab('stats')" id="mob-tab-stats" class="text-slate-400 flex flex-col items-center">
+                <span>📝</span> ম্যাচ শিট
+            </button>
         </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 flex-grow w-full">
-        
-        <!-- Navigation Tabs -->
-        <div class="bg-white rounded-2xl shadow-sm p-1.5 mb-6 flex overflow-x-auto space-x-1 sm:space-x-2 custom-scrollbar border border-slate-200">
-            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active bg-emerald-600 text-white px-4 py-2.5 rounded-xl font-medium text-sm flex items-center whitespace-nowrap transition">
-                <i class="fa-solid fa-chart-pie mr-2"></i> ড্যাশবোর্ড
-            </button>
-            <button onclick="switchTab('transactions')" id="tab-transactions" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center whitespace-nowrap transition">
-                <i class="fa-solid fa-list-check mr-2"></i> আয়-ব্যয় হিসেব
-            </button>
-            <button onclick="switchTab('cattle')" id="tab-cattle" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center whitespace-nowrap transition">
-                <i class="fa-solid fa-cow mr-2"></i> গবাদিপশু/গরুর খরচ
-            </button>
-            <button onclick="switchTab('electricity')" id="tab-electricity" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center whitespace-nowrap transition">
-                <i class="fa-solid fa-bolt mr-2"></i> বিদ্যুৎ বিল ও ইউনিট
-            </button>
-            <button onclick="switchTab('debts-goals')" id="tab-debts-goals" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center whitespace-nowrap transition">
-                <i class="fa-solid fa-hand-holding-dollar mr-2"></i> ঋণ ও সঞ্চয় লক্ষ্য
-            </button>
-            <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center whitespace-nowrap transition">
-                <i class="fa-solid fa-sliders text-teal-600 mr-2"></i> সেটিংস ও কাস্টমাইজ
-            </button>
-            <button onclick="switchTab('ai-advisor')" id="tab-ai-advisor" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center whitespace-nowrap transition">
-                <i class="fa-solid fa-brain text-amber-500 mr-2"></i> AI গাইড
-            </button>
-        </div>
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
 
-        <!-- ================= DASHBOARD TAB ================= -->
-        <div id="sec-dashboard" class="tab-content space-y-6">
-            
-            <!-- Budget Warning Notice if Limit Set & Exceeded -->
-            <div id="budget-alert-box" class="hidden bg-rose-50 border-l-4 border-rose-500 p-4 rounded-xl shadow-sm">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                    <div class="flex items-center space-x-3">
-                        <i class="fa-solid fa-circle-exclamation text-rose-600 text-xl"></i>
-                        <div>
-                            <h4 class="font-bold text-rose-800 text-sm">মাসিক বাজেটের সতর্কতা!</h4>
-                            <p class="text-xs text-rose-700" id="budget-alert-text">আপনি চলতি মাসের নির্ধারণ করা বাজেট অতিক্রম করেছেন।</p>
-                        </div>
-                    </div>
-                    <button onclick="switchTab('settings')" class="text-xs bg-rose-600 text-white px-3 py-1.5 rounded-lg hover:bg-rose-700 transition">বাজেট সামঞ্জস্য করুন</button>
-                </div>
-            </div>
+        <!-- TAB 1: TOURNAMENT SETUP & CONTROL -->
+        <section id="sec-dashboard" class="tab-content space-y-6">
+            <!-- Setup Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-            <!-- Key Metric Cards -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-4 sm:p-5 text-white shadow-md">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs sm:text-sm font-medium text-emerald-100">আজকের ইনকাম</p>
-                            <h3 class="text-xl sm:text-2xl font-bold mt-1" id="kpi-today-income">৳ 0</h3>
-                        </div>
-                        <div class="bg-white/20 p-2 rounded-xl"><i class="fa-solid fa-arrow-down-left text-white"></i></div>
-                    </div>
-                    <p class="text-xs text-emerald-100 mt-3" id="kpi-month-income-sub">চলতি মাসে: ৳ 0</p>
-                </div>
-
-                <div class="bg-gradient-to-br from-rose-500 to-red-600 rounded-2xl p-4 sm:p-5 text-white shadow-md">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs sm:text-sm font-medium text-rose-100">আজকের মোট খরচ</p>
-                            <h3 class="text-xl sm:text-2xl font-bold mt-1" id="kpi-today-expense">৳ 0</h3>
-                        </div>
-                        <div class="bg-white/20 p-2 rounded-xl"><i class="fa-solid fa-arrow-up-right text-white"></i></div>
-                    </div>
-                    <p class="text-xs text-rose-100 mt-3" id="kpi-month-expense-sub">চলতি মাসে: ৳ 0</p>
-                </div>
-
-                <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-4 sm:p-5 text-white shadow-md">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs sm:text-sm font-medium text-blue-100">অবশিষ্ট জমা / উদ্বৃত্ত</p>
-                            <h3 class="text-xl sm:text-2xl font-bold mt-1" id="kpi-extra-savings">৳ 0</h3>
-                        </div>
-                        <div class="bg-white/20 p-2 rounded-xl"><i class="fa-solid fa-piggy-bank text-white"></i></div>
-                    </div>
-                    <p class="text-xs text-blue-100 mt-3">সর্বমোট আয় থেকে ব্যয়ের উদ্বৃত্ত</p>
-                </div>
-
-                <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-4 sm:p-5 text-white shadow-md">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs sm:text-sm font-medium text-amber-100">মোট বর্তমান ঋণ/দেনা</p>
-                            <h3 class="text-xl sm:text-2xl font-bold mt-1" id="kpi-total-debt">৳ 0</h3>
-                        </div>
-                        <div class="bg-white/20 p-2 rounded-xl"><i class="fa-solid fa-scale-unbalanced-flip text-white"></i></div>
-                    </div>
-                    <p class="text-xs text-amber-100 mt-3" id="kpi-debt-count">০ টি দেনার হিসেব আছে</p>
-                </div>
-            </div>
-
-            <!-- Cattle & Electricity Quick Highlight Bar -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex justify-between items-center">
-                    <div class="flex items-center space-x-3">
-                        <div class="bg-amber-500 text-white p-3 rounded-xl"><i class="fa-solid fa-wheat-awn text-xl"></i></div>
-                        <div>
-                            <p class="text-xs text-amber-800 font-medium">আজকের গরুর খাবারের খরচ</p>
-                            <h4 class="text-lg font-bold text-amber-900" id="dash-cattle-today">৳ 0</h4>
-                        </div>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-amber-700">এই মাসে গরুর পেছনে:</p>
-                        <p class="text-sm font-bold text-amber-900" id="dash-cattle-month">৳ 0</p>
-                    </div>
-                </div>
-
-                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex justify-between items-center">
-                    <div class="flex items-center space-x-3">
-                        <div class="bg-sky-600 text-white p-3 rounded-xl"><i class="fa-solid fa-lightbulb text-xl"></i></div>
-                        <div>
-                            <p class="text-xs text-sky-800 font-medium">সর্বশেষ কারেন্ট বিল</p>
-                            <h4 class="text-lg font-bold text-sky-900" id="dash-elec-last">৳ 0</h4>
-                        </div>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-sky-700">ব্যবহৃত ইউনিট:</p>
-                        <p class="text-sm font-bold text-sky-900" id="dash-elec-units">0 ইউনিট</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dashboard Charts & Recent Activity -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Monthly Overview Chart -->
-                <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-bold text-slate-800 text-base"><i class="fa-solid fa-chart-line text-emerald-600 mr-2"></i>আয় ও ব্যয়ের তুলনামূলক চিত্র</h3>
-                        <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">চলতি হিসাব</span>
-                    </div>
-                    <div class="h-64 sm:h-72">
-                        <canvas id="incomeExpenseChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Recent Activity Feed -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-bold text-slate-800 text-base"><i class="fa-solid fa-clock-rotate-left text-teal-600 mr-2"></i>সাম্প্রতিক লেনদেন</h3>
-                        <button onclick="switchTab('transactions')" class="text-xs text-emerald-600 font-semibold hover:underline">সব দেখুন</button>
-                    </div>
-                    <div id="dashboardRecentList" class="space-y-3 overflow-y-auto max-h-[280px] custom-scrollbar flex-grow">
-                        <!-- JS Inserted -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Target Goal Progress Bar -->
-            <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 rounded-2xl p-5 text-white shadow-md">
-                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-3">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
                     <div>
-                        <span class="bg-purple-500/30 text-purple-200 text-xs px-2.5 py-1 rounded-full border border-purple-400/30 font-medium">প্রধান সঞ্চয় লক্ষ্য</span>
-                        <h3 class="text-lg font-bold mt-1" id="dash-goal-title">কোন লক্ষ্য যোগ করা হয়নি</h3>
-                        <p class="text-xs text-slate-300" id="dash-goal-date">তারিখ নির্ধারণ করা হয়নি</p>
+                        <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                            🏆 নতুন ক্রীড়া টুর্নামেন্ট তৈরি করুন
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-1">ক্রিকেট, ফুটবল বা যেকোনো খেলা সিলেক্ট করুন, অ্যাপস অটোমেটিক র্যান্ডম ড্র ও পয়েন্ট টেবিল বানিয়ে দেবে</p>
                     </div>
-                    <div class="text-left sm:text-right">
-                        <p class="text-xs text-slate-300">প্রয়োজনীয় টাকা</p>
-                        <p class="text-xl font-bold text-amber-400" id="dash-goal-amount">৳ 0</p>
-                    </div>
-                </div>
-                <div class="w-full bg-slate-700/60 rounded-full h-3 overflow-hidden">
-                    <div id="dash-goal-bar" class="bg-gradient-to-r from-amber-400 to-emerald-400 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
-                <div class="flex justify-between text-xs text-slate-300 mt-2">
-                    <span>বর্তমানে জমানো: <strong class="text-white" id="dash-goal-saved">৳ 0</strong></span>
-                    <span id="dash-goal-percent">0% সম্পন্ন</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= TRANSACTIONS TAB ================= -->
-        <div id="sec-transactions" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-800">দৈনিক আয় ও খরচ খাতা</h2>
-                        <p class="text-xs text-slate-500">আপনার সংসারের প্রতিটি টাকা সঠিক নিয়মে জমা ও খরচ ট্র্যাক করুন</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                        <input type="text" id="searchTx" oninput="renderTransactions()" placeholder="খুঁজুন..." class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
-                        <select id="filterCategory" onchange="renderTransactions()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
-                            <option value="ALL">সকল ক্যাটাগরি</option>
-                            <option value="income">শুধুমাত্র আয়</option>
-                            <option value="expense">শুধুমাত্র খরচ</option>
-                        </select>
-                        <button onclick="openModal('transactionModal')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center shadow">
-                            <i class="fa-solid fa-plus mr-1"></i> নতুন যোগ করুন
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Transactions Table -->
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-600">
-                        <thead class="bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs uppercase">
-                            <tr>
-                                <th class="p-3.5 rounded-l-xl">তারিখ</th>
-                                <th class="p-3.5">বিবরণ / খাত</th>
-                                <th class="p-3.5">ক্যাটাগরি</th>
-                                <th class="p-3.5">টাইপ</th>
-                                <th class="p-3.5">পরিমাণ</th>
-                                <th class="p-3.5 text-right rounded-r-xl">অ্যাকশন</th>
-                            </tr>
-                        </thead>
-                        <tbody id="transactionsTableBody" class="divide-y divide-slate-100">
-                            <!-- JS Generated -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= CATTLE MANAGEMENT TAB ================= -->
-        <div id="sec-cattle" class="tab-content hidden space-y-6">
-            <div class="bg-gradient-to-r from-amber-600 via-amber-700 to-orange-700 rounded-2xl p-6 text-white shadow-md">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div>
-                        <span class="bg-white/20 text-xs px-3 py-1 rounded-full font-medium">খামার ও গবাদিপশু ট্র্যাকার</span>
-                        <h2 class="text-2xl font-bold mt-1">গরুর খাদ্য ও ওষুধ খরচের ডিজিটাল হিসাব</h2>
-                        <p class="text-xs sm:text-sm text-amber-100 mt-1">ভুসি, খড়, কাঁচা ঘাস, খৈল ও ভ্যাকসিনের খরচ আলাদাভাবে হিসেব রাখুন</p>
-                    </div>
-                    <button onclick="openCattleModal()" class="bg-white text-amber-900 font-bold px-4 py-2.5 rounded-xl text-sm shadow hover:bg-amber-50 transition">
-                        <i class="fa-solid fa-plus text-amber-700 mr-1"></i> পশুর খরচ যোগ করুন
+                    <button onclick="resetTournament()" class="text-xs px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition">
+                        🔄 কারেন্ট টুর্নামেন্ট মুছে ফেলুন
                     </button>
                 </div>
+
+                <form id="tournament-form" onsubmit="handleCreateTournament(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <!-- Tournament Name -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">টুর্নামেন্টের নাম</label>
+                            <input type="text" id="t-name" required value="প্রিমিয়ার প্রিমিয়ার কাপ ২০২৬" 
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500 transition">
+                        </div>
+
+                        <!-- Sport Selector -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">খেলার ধরন (Sports Category)</label>
+                            <select id="t-sport" onchange="updateSportPreset()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-emerald-400 font-semibold focus:outline-none focus:border-emerald-500 transition">
+                                <option value="cricket">🏏 ক্রিকেট (Cricket)</option>
+                                <option value="football">⚽ ফুটবল (Football)</option>
+                                <option value="badminton">🏸 ব্যাডমিন্টন (Badminton)</option>
+                                <option value="volleyball">🏐 ভলিবল (Volleyball)</option>
+                                <option value="general">🏆 অন্যান্য ক্রীড়া (General Sports)</option>
+                            </select>
+                        </div>
+
+                        <!-- Tournament Type Selection -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">টুর্নামেন্ট ফরম্যাট</label>
+                            <select id="t-type" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500 transition">
+                                <option value="knockout">নকআউট পর্ব (Direct Knockout)</option>
+                                <option value="league">লিগ পর্ব (Round Robin League)</option>
+                                <option value="group_knockout">গ্রুপ পর্ব + নকআউট (Group Stage)</option>
+                                <option value="custom">কাস্টম পর্ব (Custom Setup)</option>
+                            </select>
+                        </div>
+
+                        <!-- Team Count -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">দল সংখ্যা (কমপক্ষে ২)</label>
+                            <input type="number" id="t-count" min="2" max="32" value="4" onchange="generateTeamInputs()"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Team Inputs -->
+                    <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800/80">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-semibold text-emerald-400 flex items-center gap-2">
+                                👥 দলের নামসমূহ প্রদান করুন
+                            </h3>
+                            <button type="button" onclick="shuffleTeamNames()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-300 transition border border-slate-700">
+                                🔀 র্যান্ডম ড্র / শাফল (Randomize)
+                            </button>
+                        </div>
+                        <div id="teams-input-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                            <!-- JS Inject inputs here -->
+                        </div>
+                    </div>
+
+                    <!-- Action Submit -->
+                    <div class="flex justify-end gap-3">
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-base shadow-lg shadow-emerald-900/30 transition transform hover:-translate-y-0.5">
+                            ⚡ র্যান্ডম ড্র ফেলে টুর্নামেন্ট শুরু করুন
+                        </button>
+                    </div>
+                </form>
             </div>
 
-            <!-- Cattle Summary Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs text-slate-500 font-medium">চলতি মাসে দানাদার খাবারের খরচ (ভুসি/খৈল)</p>
-                    <h3 class="text-xl font-bold text-amber-700 mt-1" id="cattle-grain-total">৳ 0</h3>
+            <!-- Saved Tournaments List Section -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+                            📁 আপনার অনলাইন/সংরক্ষিত সকল টুর্নামেন্ট (<span id="tournament-count-badge" class="text-emerald-400">0</span>)
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">যেকোনো সময় ক্রিকেট বা ফুটবল বা অন্যান্য টুর্নামেন্টে সুইচ করতে পারবেন</p>
+                    </div>
                 </div>
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs text-slate-500 font-medium">চলতি মাসে খড় ও ঘাসের খরচ</p>
-                    <h3 class="text-xl font-bold text-emerald-700 mt-1" id="cattle-grass-total">৳ 0</h3>
-                </div>
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs text-slate-500 font-medium">ডাক্তার, ওষুধ ও ভ্যাকসিন খরচ</p>
-                    <h3 class="text-xl font-bold text-rose-700 mt-1" id="cattle-med-total">৳ 0</h3>
+                <div id="tournaments-list-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Dynamic Tournament Cards -->
                 </div>
             </div>
 
-            <!-- Cattle Expense Log Table -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-                <h3 class="font-bold text-slate-800 text-base mb-4"><i class="fa-solid fa-wheat-awn text-amber-600 mr-2"></i>গবাদিপশুর সাম্প্রতিক খরচ তালিকা</h3>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-600">
-                        <thead class="bg-amber-50 text-amber-900 font-semibold text-xs">
+            <!-- Active Tournament Overview -->
+            <div id="active-tournament-box" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Summary Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="text-sm font-semibold text-slate-400 mb-1">বর্তমান সক্রিয় টুর্নামেন্ট</h3>
+                    <p id="disp-t-name" class="text-2xl font-bold text-emerald-400 mb-3">-</p>
+                    <div class="space-y-2 text-xs text-slate-300">
+                        <div class="flex justify-between border-b border-slate-800 py-1">
+                            <span>খেলার ধরন:</span>
+                            <span id="disp-t-sport" class="font-bold text-emerald-400">-</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 py-1">
+                            <span>ফরম্যাট:</span>
+                            <span id="disp-t-type" class="font-semibold text-slate-100">-</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 py-1">
+                            <span>মোট দল:</span>
+                            <span id="disp-t-teams" class="font-semibold text-slate-100">0</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 py-1">
+                            <span>মোট ম্যাচ:</span>
+                            <span id="disp-t-matches" class="font-semibold text-slate-100">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standings / Leaderboard preview -->
+                <div class="md:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 overflow-x-auto">
+                    <h3 class="text-sm font-semibold text-slate-400 mb-3 flex items-center justify-between">
+                        <span>📊 পয়েন্ট টেবিল / লিগ স্ট্যান্ডিং</span>
+                        <span class="text-xs text-emerald-400">লাইভ আপডেট</span>
+                    </h3>
+                    <table class="w-full text-xs text-left text-slate-300">
+                        <thead class="bg-slate-950 uppercase text-slate-400 font-medium">
                             <tr>
-                                <th class="p-3.5 rounded-l-xl">তারিখ</th>
-                                <th class="p-3.5">খাবারের ধরন/বিবরণ</th>
-                                <th class="p-3.5">পরিমাণ (কেজি/বস্তা)</th>
-                                <th class="p-3.5">মোট খরচ</th>
-                                <th class="p-3.5 text-right rounded-r-xl">অ্যাকশন</th>
+                                <th class="p-2.5 rounded-l-lg">দল</th>
+                                <th class="p-2.5 text-center">ম্যাচ</th>
+                                <th class="p-2.5 text-center">জয়</th>
+                                <th class="p-2.5 text-center">টাই/ড্র</th>
+                                <th class="p-2.5 text-center">হার</th>
+                                <th id="th-score-metric" class="p-2.5 text-center">স্কোর</th>
+                                <th class="p-2.5 text-center font-bold text-emerald-400 rounded-r-lg">পয়েন্ট</th>
                             </tr>
                         </thead>
-                        <tbody id="cattleTableBody" class="divide-y divide-slate-100">
-                            <!-- JS Generated -->
+                        <tbody id="standings-body">
+                            <!-- JS Dynamic content -->
                         </tbody>
                     </table>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ================= ELECTRICITY BILL TAB ================= -->
-        <div id="sec-electricity" class="tab-content hidden space-y-6">
-            <div class="bg-slate-900 rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <!-- TAB 2: FIXTURES & MATCH CONTROL -->
+        <section id="sec-fixtures" class="tab-content hidden space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-900 p-5 rounded-2xl border border-slate-800">
                 <div>
-                    <span class="bg-sky-500/20 text-sky-300 text-xs px-3 py-1 rounded-full border border-sky-400/30">বিদ্যুৎ ব্যবহার ও মিটার রিডিং</span>
-                    <h2 class="text-2xl font-bold mt-1">মাসিক কারেন্ট বিল ও ইউনিট ট্র্যাকার</h2>
-                    <p class="text-xs text-slate-300 mt-1">প্রতি মাসে কত ইউনিট পুড়ল এবং বিলের পরিবর্তন ট্র্যাকিং</p>
+                    <h2 class="text-xl font-bold text-slate-100">📅 ম্যাচ ফিক্সচার ও স্কোর এন্ট্রি</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">ম্যাচের রান/গোল, ম্যান অব দ্য ম্যাচ এবং পারফর্মেন্স যোগ করতে বাটনে ক্লিক করুন</p>
                 </div>
-                <button onclick="openElectricityModal()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm transition shadow">
-                    <i class="fa-solid fa-bolt mr-1"></i> বিল রেজিস্টার করুন
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Electricity History Table -->
-                <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-                    <h3 class="font-bold text-slate-800 text-base mb-4"><i class="fa-solid fa-receipt text-sky-600 mr-2"></i>মাসভিত্তিক বিলের তথ্য</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm text-slate-600">
-                            <thead class="bg-slate-100 text-slate-700 font-semibold text-xs">
-                                <tr>
-                                    <th class="p-3.5 rounded-l-xl">মাস</th>
-                                    <th class="p-3.5">ইউনিট (kWh)</th>
-                                    <th class="p-3.5">মোট বিল</th>
-                                    <th class="p-3.5">অবস্থা</th>
-                                    <th class="p-3.5 text-right rounded-r-xl">অ্যাকশন</th>
-                                </tr>
-                            </thead>
-                            <tbody id="elecTableBody" class="divide-y divide-slate-100">
-                                <!-- JS Generated -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Unit Chart -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-bold text-slate-800 text-base mb-2"><i class="fa-solid fa-chart-simple text-indigo-600 mr-2"></i>ইউনিট খরচের ট্রেন্ড</h3>
-                        <p class="text-xs text-slate-500 mb-4">সর্বশেষ কয়েক মাসের ইউনিট ব্যবহারের গ্রাফ</p>
-                    </div>
-                    <div class="h-56">
-                        <canvas id="electricityChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= DEBTS & GOALS TAB ================= -->
-        <div id="sec-debts-goals" class="tab-content hidden space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                
-                <!-- Debts Tracker Section -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <h3 class="font-bold text-slate-800 text-base"><i class="fa-solid fa-handshake-angle text-rose-600 mr-2"></i>ঋণ / দেনা-পাওনার হিসেব</h3>
-                            <p class="text-xs text-slate-500">কার কাছে কত টাকা পাবেন বা কার দেনা আছে</p>
-                        </div>
-                        <button onclick="openDebtModal()" class="bg-rose-600 text-white font-medium text-xs px-3.5 py-2 rounded-xl hover:bg-rose-700 transition">
-                            <i class="fa-solid fa-plus mr-1"></i> দেনা/পাওনা যোগ
-                        </button>
-                    </div>
-
-                    <div class="space-y-3" id="debtListContainer">
-                        <!-- JS Generated -->
-                    </div>
-                </div>
-
-                <!-- Target Goals Section -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <h3 class="font-bold text-slate-800 text-base"><i class="fa-solid fa-bullseye text-indigo-600 mr-2"></i>ভবিষ্যৎ সঞ্চয় লক্ষ্য ও ডেডলাইন</h3>
-                            <p class="text-xs text-slate-500">কোন তারিখের মধ্যে কত টাকা জমা প্রয়োজন</p>
-                        </div>
-                        <button onclick="openGoalModal()" class="bg-indigo-600 text-white font-medium text-xs px-3.5 py-2 rounded-xl hover:bg-indigo-700 transition">
-                            <i class="fa-solid fa-plus mr-1"></i> লক্ষ্য যোগ করুন
-                        </button>
-                    </div>
-
-                    <div class="space-y-3" id="goalListContainer">
-                        <!-- JS Generated -->
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- ================= SETTINGS & CUSTOMIZATION TAB ================= -->
-        <div id="sec-settings" class="tab-content hidden space-y-6">
-            <div class="bg-gradient-to-r from-slate-800 via-teal-900 to-slate-900 rounded-2xl p-6 text-white shadow-md">
-                <div class="flex items-center space-x-3">
-                    <div class="bg-amber-400 text-slate-900 p-2.5 rounded-xl"><i class="fa-solid fa-sliders text-xl"></i></div>
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-bold">অ্যাপ সেটিংস ও কাস্টমাইজেশন</h2>
-                        <p class="text-xs sm:text-sm text-slate-300">সংসারের নাম, নিজস্ব ক্যাটাগরি খাত, বাজেট সীমা ও AI এপিআই কী সেট করুন</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- App Title & Budget Setting Card -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                    <h3 class="font-bold text-slate-800 text-base border-b border-slate-100 pb-2">
-                        <i class="fa-solid fa-house-user text-emerald-600 mr-2"></i>সংসার ও বাজেট প্রোফাইল
-                    </h3>
-                    <form onsubmit="saveProfileSettings(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">সংসার / খামারের নাম</label>
-                            <input type="text" id="settingAppTitle" required class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">মাসিক খরচের বাজেট সীমা (৳)</label>
-                            <input type="number" id="settingBudgetLimit" placeholder="যেমন: ২৫০০০" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                            <p class="text-[11px] text-slate-400 mt-1">০ বা খালি রাখলে বাজেট সতর্কতা দেখাবে না।</p>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Gemini AI API Key (ঐচ্ছিক)</label>
-                            <input type="password" id="settingApiKey" placeholder="AIzaSy..." class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                            <p class="text-[11px] text-slate-400 mt-1">আপনার নিজস্ব Gemini Key দিলে সরাসরি Gemini AI পরামর্শ দেবে।</p>
-                        </div>
-                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2 rounded-xl text-sm transition">
-                            সেটিংস সেভ করুন
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Custom Categories Manager -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                    <h3 class="font-bold text-slate-800 text-base border-b border-slate-100 pb-2">
-                        <i class="fa-solid fa-tags text-teal-600 mr-2"></i>কাস্টম ক্যাটাগরি (খাত) ব্যবস্থাপনা
-                    </h3>
-                    <form onsubmit="addNewCategory(event)" class="flex gap-2">
-                        <input type="text" id="newCatInput" required placeholder="নতুন খাতের নাম লিখুন..." class="flex-grow border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-medium px-4 py-2 rounded-xl text-sm">যোগ করুন</button>
-                    </form>
-                    
-                    <div>
-                        <p class="text-xs font-medium text-slate-500 mb-2">বর্তমান ক্যাটাগরিসমূহ:</p>
-                        <div id="categoryBadgeList" class="flex flex-wrap gap-2">
-                            <!-- JS inserted badges -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Data Backup & Reset -->
-                <div class="md:col-span-2 bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                    <h3 class="font-bold text-slate-800 text-base border-b border-slate-100 pb-2">
-                        <i class="fa-solid fa-database text-indigo-600 mr-2"></i>ডাটা ব্যাকআপ ও রিসেট অপশন
-                    </h3>
-                    <div class="flex flex-wrap gap-3">
-                        <button onclick="exportDataJSON()" class="bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-medium px-4 py-2.5 rounded-xl text-sm flex items-center">
-                            <i class="fa-solid fa-download mr-2"></i> ডাটা ব্যাকআপ ডাউনলোড (JSON)
-                        </button>
-                        <button onclick="resetAllData()" class="bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-4 py-2.5 rounded-xl text-sm flex items-center">
-                            <i class="fa-solid fa-rotate-left mr-2"></i> রিসেট করুন
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= AI FINANCIAL ADVISOR TAB ================= -->
-        <div id="sec-ai-advisor" class="tab-content hidden space-y-6">
-            <div class="bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 rounded-2xl p-6 text-white shadow-lg">
-                <div class="flex items-center space-x-3 mb-2">
-                    <div class="bg-amber-400 text-slate-900 p-2 rounded-xl"><i class="fa-solid fa-robot text-xl"></i></div>
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-bold">কৃত্রিম বুদ্ধিমত্তা ফিন্যান্সিয়াল ও খামার উপদেষ্টা</h2>
-                        <p class="text-xs sm:text-sm text-emerald-200">Gemini AI চালিত লাইভ পরামর্শক - সংসার খরচ কমানো, আয় বাড়ানো এবং গরুর সঠিক খাদ্য পরামর্শ</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick AI Prompt Pills -->
-            <div class="flex overflow-x-auto space-x-2 py-1 custom-scrollbar text-xs">
-                <button onclick="sendQuickPrompt('সংসার খরচ ১০% কমানোর বাস্তবসম্মত কৌশল কি?')" class="bg-white hover:bg-emerald-50 text-emerald-800 font-medium px-3.5 py-2 rounded-xl border border-emerald-200 shadow-sm whitespace-nowrap">
-                    💡 সংসার খরচ কমানোর উপায়
-                </button>
-                <button onclick="sendQuickPrompt('কম খরচে গরুর পুষ্টিকর ও সুষম খাবারের তালিকা দাও')" class="bg-white hover:bg-amber-50 text-amber-800 font-medium px-3.5 py-2 rounded-xl border border-amber-200 shadow-sm whitespace-nowrap">
-                    🐄 গরুর খাবারের খরচ কমানোর টিপস
-                </button>
-                <button onclick="sendQuickPrompt('গ্রামীণ এলাকায় অথবা ঘরে বসে আয় বাড়ানোর বাস্তব উপায় কী?')" class="bg-white hover:bg-sky-50 text-sky-800 font-medium px-3.5 py-2 rounded-xl border border-sky-200 shadow-sm whitespace-nowrap">
-                    📈 অতিরিক্ত আয় বাড়ানোর আইডিয়া
-                </button>
-                <button onclick="sendQuickPrompt('আমার বর্তমান হিসাব অনুযায়ী বাজেটের ওপর একটি সংক্ষিপ্ত বিশ্লেষণ দাও')" class="bg-white hover:bg-purple-50 text-purple-800 font-medium px-3.5 py-2 rounded-xl border border-purple-200 shadow-sm whitespace-nowrap">
-                    📊 আমার হিসাবের সামগ্রিক AI রিভিউ
-                </button>
-            </div>
-
-            <!-- Chat Window -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col h-[520px]">
-                <div id="aiChatBox" class="flex-grow p-4 overflow-y-auto space-y-4 custom-scrollbar">
-                    <div class="flex items-start space-x-3">
-                        <div class="bg-emerald-600 text-white rounded-xl p-2.5 shadow">
-                            <i class="fa-solid fa-robot"></i>
-                        </div>
-                        <div class="bg-slate-100 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm text-slate-800 shadow-sm">
-                            <p class="font-bold text-emerald-700 mb-1">স্মার্ট বাজেট সহকারী</p>
-                            <p>আসসালামু আলাইকুম! আমি আপনার পারিবারিক ও খামার আর্থিক উপদেষ্টা। আপনার যুক্ত করা তথ্য ও হিসাব বিশ্লেষণ করে সাশ্রয় ও আয় বাড়ানোর পরামর্শ দিতে পারি। প্রশ্ন করুন!</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-3 sm:p-4 bg-slate-50 rounded-b-2xl border-t border-slate-200 flex items-center gap-2">
-                    <input type="text" id="aiInput" placeholder="এখানে আপনার প্রশ্ন বা পরামর্শ লিখুন..." onkeypress="handleAiKeyPress(event)" class="flex-grow bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <button onclick="askAiAdvisor()" id="aiSendBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition flex items-center shadow">
-                        <span>পাঠান</span>
-                        <i class="fa-solid fa-paper-plane ml-2"></i>
+                <div class="flex items-center gap-2">
+                    <button onclick="renderFixtures()" class="text-xs px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
+                        🔄 রিফ্রেশ ফিক্সচার
                     </button>
                 </div>
             </div>
-        </div>
+
+            <!-- Matches Grid -->
+            <div id="fixtures-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Dynamic Match Cards JS -->
+            </div>
+        </section>
+
+        <!-- TAB 3: ALL SPORTS PLAYERS DATABASE -->
+        <section id="sec-players" class="tab-content hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                            ⭐ খেলোয়াড় ও তারকা ডাটাবেস
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-1">ক্রিকেট, ফুটবল ও অন্যান্য জগতের সকল কিংবদন্তি ও সাম্প্রতিক খেলোয়াড়</p>
+                    </div>
+                    
+                    <!-- Search & Filter Controls -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="relative min-w-[200px]">
+                            <input type="text" id="player-search" onkeyup="filterPlayers()" placeholder="প্লেয়ারের নাম বা দেশ..."
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 transition">
+                            <span class="absolute left-3 top-2.5 text-slate-500">🔍</span>
+                        </div>
+                        <select id="player-sport-filter" onchange="filterPlayers()" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-300 focus:outline-none focus:border-emerald-500">
+                            <option value="all">সকল খেলা</option>
+                            <option value="cricket">🏏 ক্রিকেট</option>
+                            <option value="football">⚽ ফুটবল</option>
+                            <option value="other">🏸/🏐 অন্যান্য</option>
+                        </select>
+                        <button onclick="openAddPlayerModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-sm transition">
+                            ➕ নতুন প্লেয়ার যোগ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Player Cards Grid -->
+                <div id="players-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- JS Injected Player Cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: OFFICIAL MATCH SHEET -->
+        <section id="sec-stats" class="tab-content hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+                            📝 অফিশিয়াল টুর্নামেন্ট ম্যাচ শিট (Match Register)
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">সুসংগঠিত ফলাফল ও প্লেয়ার পরিসংখ্যান ప్రింట్ করার উপযুক্ত বিবরণী</p>
+                    </div>
+                    <button onclick="window.print()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-2">
+                        🖨️ ম্যাচ শিট প্রিন্ট / PDF
+                    </button>
+                </div>
+
+                <!-- Formatted Sheet Table -->
+                <div class="overflow-x-auto bg-slate-950 rounded-xl border border-slate-800 p-4">
+                    <h3 id="sheet-title" class="text-center text-lg font-bold text-emerald-400 mb-4 tracking-wide border-b border-slate-800 pb-2">
+                        OFFICIAL TOURNAMENT MATCH REGISTER
+                    </h3>
+                    
+                    <table class="w-full text-xs text-left text-slate-300 border-collapse min-w-[700px]">
+                        <thead>
+                            <tr class="bg-slate-900 text-slate-400 uppercase border-b border-slate-800">
+                                <th class="p-3 border-r border-slate-800">ম্যাচ / সময়</th>
+                                <th class="p-3 border-r border-slate-800">টিম ১ (Team 1)</th>
+                                <th class="p-3 border-r border-slate-800">টিম ২ (Team 2)</th>
+                                <th class="p-3 border-r border-slate-800 text-center">স্কোর</th>
+                                <th class="p-3 border-r border-slate-800" id="th-sheet-top-performers">সেরা পারফর্মেন্স / রান-গোল</th>
+                                <th class="p-3 border-r border-slate-800">অ্যাসিস্ট / উইকেটস / সেভ</th>
+                                <th class="p-3 border-r border-slate-800 text-emerald-400">ম্যান অব দ্য ম্যাচ</th>
+                                <th class="p-3 text-emerald-400">বিজয়ী (Winner)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="match-sheet-tbody">
+                            <!-- Injected JS Match Sheet Data -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
 
     </main>
 
-    <!-- MODAL 1: ADD / EDIT TRANSACTION -->
-    <div id="transactionModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-            <div class="flex justify-between items-center">
-                <h3 class="font-bold text-lg text-slate-800" id="txModalTitle">নতুন আয় / ব্যয় যোগ</h3>
-                <button onclick="closeModal('transactionModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-            </div>
-            <form onsubmit="saveTransaction(event)" id="txForm" class="space-y-3">
-                <input type="hidden" id="txEditId">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">টাইপ নির্বাচন করুন (আয় / খরচ)</label>
-                    <select id="txType" onchange="populateCategorySelect()" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none cursor-pointer">
-                        <option value="expense">📉 খরচ (Expense)</option>
-                        <option value="income">📈 আয় (Income)</option>
-                    </select>
+    <!-- MODAL: Edit Match Results -->
+    <div id="match-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+            <button onclick="closeMatchModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+            
+            <h3 class="text-xl font-bold text-emerald-400 mb-1" id="modal-match-title">ম্যাচ ফলাফল আপডেট</h3>
+            <p class="text-xs text-slate-400 mb-6">ম্যাচের স্কোর ও খেলোয়াড়দের ব্যক্তিগত পারফরম্যান্স লিখুন</p>
+
+            <form id="match-edit-form" onsubmit="saveMatchDetails(event)" class="space-y-4 text-xs">
+                <input type="hidden" id="m-id">
+
+                <!-- Teams Score Grid -->
+                <div class="grid grid-cols-2 gap-4 bg-slate-950 p-4 rounded-xl border border-slate-800">
+                    <div>
+                        <label id="lbl-team1" class="block font-bold text-slate-200 mb-1">টিম ১ স্কোর</label>
+                        <input type="text" id="m-score1" placeholder="যেমন: 185/4 বা 2" required class="w-full bg-slate-900 border border-slate-800 text-emerald-400 text-lg font-bold rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label id="lbl-team2" class="block font-bold text-slate-200 mb-1">টিম ২ স্কোর</label>
+                        <input type="text" id="m-score2" placeholder="যেমন: 180/9 বা 1" required class="w-full bg-slate-900 border border-slate-800 text-emerald-400 text-lg font-bold rounded-lg p-2">
+                    </div>
                 </div>
+
+                <!-- Date & Time -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 mb-1">তারিখ (Date)</label>
+                        <input type="date" id="m-date" class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-lg p-2.5">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1">সময় (Time)</label>
+                        <input type="time" id="m-time" class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-lg p-2.5">
+                    </div>
+                </div>
+
+                <!-- Dynamic Sport Fields -->
+                <div class="space-y-3 bg-slate-950/50 p-4 rounded-xl border border-slate-800/80">
+                    <div>
+                        <label id="lbl-performers" class="block text-slate-300 mb-1">🏏/⚽ টপ পারফর্মার (রান/গোলদাতা)</label>
+                        <input type="text" id="m-scorers" placeholder="যেমন: Shakib (75), Tamim (50) অথবা Messi (2)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label id="lbl-secondary-stats" class="block text-slate-300 mb-1">🎯 বোলিং/অ্যাসিস্ট</label>
+                            <input type="text" id="m-assists" placeholder="যেমন: Mustafizur (3/25) বা De Bruyne (1)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">🌟 ম্যান অব দ্য ম্যাচ (Player of the Match)</label>
+                            <input type="text" id="m-motm" placeholder="সেরা খেলোয়াড়ের নাম" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeMatchModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700">বাতিল</button>
+                    <button type="submit" class="px-6 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-slate-950">সংরক্ষণ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Player -->
+    <div id="add-player-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="closeAddPlayerModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+            <h3 class="text-lg font-bold text-emerald-400 mb-4">নতুন খেলোয়াড় যোগ করুন</h3>
+            <form onsubmit="handleAddNewPlayer(event)" class="space-y-3 text-xs">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">বিবরণ / খাত</label>
-                    <input type="text" id="txTitle" required placeholder="যেমন: বাজার খরচ, দুধ বিক্রি, ইত্যাদি" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
+                    <label class="block text-slate-300 mb-1">খেলোয়াড়ের নাম</label>
+                    <input type="text" id="np-name" required placeholder="যেমন: সাকিব আল হাসান" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-100">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">টাকার পরিমাণ (৳)</label>
-                        <input type="number" id="txAmount" required placeholder="0" min="1" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
+                        <label class="block text-slate-300 mb-1">দেশ / দল</label>
+                        <input type="text" id="np-country" required placeholder="যেমন: Bangladesh 🇧🇩" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-100">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">ক্যাটাগরি</label>
-                        <select id="txCategory" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-sm">
-                            <!-- Populated dynamically -->
+                        <label class="block text-slate-300 mb-1">খেলার ধরন</label>
+                        <select id="np-sport" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-100">
+                            <option value="cricket">🏏 ক্রিকেট</option>
+                            <option value="football">⚽ ফুটবল</option>
+                            <option value="other">অন্যান্য</option>
                         </select>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">তারিখ</label>
-                    <input type="date" id="txDate" required class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('transactionModal')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow">সংরক্ষণ করুন</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL 2: ADD / EDIT CATTLE EXPENSE -->
-    <div id="cattleModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-            <div class="flex justify-between items-center">
-                <h3 class="font-bold text-lg text-amber-900" id="catModalTitle">গবাদিপশুর খরচ যোগ করুন</h3>
-                <button onclick="closeModal('cattleModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-            </div>
-            <form onsubmit="saveCattleExpense(event)" id="catForm" class="space-y-3">
-                <input type="hidden" id="catEditId">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">খাবারের ক্যাটাগরি / টাইপ</label>
-                    <select id="catType" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-sm font-semibold cursor-pointer">
-                        <option value="দানাদার">দানাদার (ভুসি, খৈল, কুড়া)</option>
-                        <option value="ঘাস/খড়">কাঁচা ঘাস / খড় / সাইলেজ</option>
-                        <option value="ওষুধ/ভ্যাকসিন">ডাক্তার / চিকিৎসা / ভিটামিন</option>
-                        <option value="অন্যান্য">অন্যান্য খামার খরচ</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</label>
-                    <input type="text" id="catDesc" required placeholder="যেমন: ১ আঁটি শুকনো খড় / গমের ভুসি" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">পরিমাণ (কেজি/বস্তা/আঁটি)</label>
-                        <input type="text" id="catQty" placeholder="যেমন: ২৫ কেজি / ৫ আঁটি" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
+                        <label class="block text-slate-300 mb-1">পজিশন / রোল</label>
+                        <input type="text" id="np-pos" placeholder="All-Rounder / Forward" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-100">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">মোট টাকা (৳)</label>
-                        <input type="number" id="catAmount" required min="1" placeholder="0" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
+                        <label class="block text-slate-300 mb-1">রেটিং (1-99)</label>
+                        <input type="number" id="np-rating" min="50" max="99" value="88" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-100">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">তারিখ</label>
-                    <input type="date" id="catDate" required class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('cattleModal')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-amber-600 hover:bg-amber-700 shadow">সেভ করুন</button>
+                <div class="pt-3 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddPlayerModal()" class="px-4 py-2 bg-slate-800 rounded-lg text-slate-300">বাতিল</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-600 font-bold text-slate-950 rounded-lg">সেভ করুন</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL 3: ELECTRICITY BILL -->
-    <div id="electricityModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-            <div class="flex justify-between items-center">
-                <h3 class="font-bold text-lg text-sky-900">কারেন্ট বিল ও ইউনিট এন্ট্রি</h3>
-                <button onclick="closeModal('electricityModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-            </div>
-            <form onsubmit="saveElectricityBill(event)" id="elecForm" class="space-y-3">
-                <input type="hidden" id="elecEditId">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">বিলের মাস</label>
-                    <input type="month" id="elecMonth" required class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">ব্যবহৃত ইউনিট (kWh)</label>
-                        <input type="number" id="elecUnits" required min="0" placeholder="0" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">মোট বিল (৳)</label>
-                        <input type="number" id="elecAmount" required min="1" placeholder="0" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">পরিশোধের অবস্থা</label>
-                    <select id="elecStatus" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-sm font-semibold">
-                        <option value="পরিশোধিত">✅ পরিশোধিত</option>
-                        <option value="বকেয়া">⚠️ বকেয়া</option>
-                    </select>
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('electricityModal')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 shadow">সেভ করুন</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL 4: DEBT ENTRY -->
-    <div id="debtModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-            <div class="flex justify-between items-center">
-                <h3 class="font-bold text-lg text-rose-900">ঋণ / দেনা-পাওনার হিসাব যোগ</h3>
-                <button onclick="closeModal('debtModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-            </div>
-            <form onsubmit="saveDebt(event)" id="debtForm" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">ব্যক্তির নাম / বিবরণ</label>
-                    <input type="text" id="debtPerson" required placeholder="যেমন: রহিম চাচা / দোকানের বাকী" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">টাইপ</label>
-                        <select id="debtType" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-sm font-semibold">
-                            <option value="দেবো">আমার দেনা (দেবো)</option>
-                            <option value="পাবো">আমার পাওনা (পাবো)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">টাকার পরিমাণ (৳)</label>
-                        <input type="number" id="debtAmount" required min="1" placeholder="0" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">নোট / বিবরণ</label>
-                    <input type="text" id="debtNote" placeholder="ঐচ্ছিক তথ্য..." class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('debtModal')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow">সেভ করুন</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL 5: GOAL ENTRY -->
-    <div id="goalModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-            <div class="flex justify-between items-center">
-                <h3 class="font-bold text-lg text-indigo-900">নতুন সঞ্চয় লক্ষ্য</h3>
-                <button onclick="closeModal('goalModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-            </div>
-            <form onsubmit="saveGoal(event)" id="goalForm" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">লক্ষ্যের নাম</label>
-                    <input type="text" id="goalTitle" required placeholder="যেমন: নতুন বাছুর কেনা / ঘর মেরামত" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">প্রয়োজনীয় টাকা (৳)</label>
-                        <input type="number" id="goalTarget" required min="1" placeholder="0" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">বর্তমানে জমানো (৳)</label>
-                        <input type="number" id="goalSaved" min="0" placeholder="0" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">টার্গেট তারিখ</label>
-                    <input type="date" id="goalDate" required class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('goalModal')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow">সেভ করুন</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Application Logic & Module Script -->
+    <!-- Firebase JS SDK Imports -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Firebase Configuration setup
-        const firebaseConfig = typeof __firebase_config !== 'undefined' 
-            ? JSON.parse(__firebase_config) 
-            : { apiKey: "demo-key", authDomain: "demo.firebaseapp.com", projectId: "demo-project" };
-
-        let app, auth, db;
-        try {
-            app = initializeApp(firebaseConfig);
-            auth = getAuth(app);
-            db = getFirestore(app);
-        } catch (e) {
-            console.warn("Firebase fallback mode initialized locally.");
-        }
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sansar-khamar-app';
-
-        // Core Application State
-        let currentUser = null;
-        let authMode = 'login';
-        let incomeExpenseChartInstance = null;
-        let electricityChartInstance = null;
-
-        let appData = {
-            transactions: [],
-            cattleExpenses: [],
-            electricityBills: [],
-            debts: [],
-            goals: [],
-            settings: {
-                appTitle: 'আমার সংসার ও খামার',
-                budgetLimit: 0,
-                apiKey: ''
-            },
-            categories: ['খাবার ও বাজার', 'শিক্ষা ও চিকিৎসা', 'গরুর খাদ্য', 'বিদ্যুৎ ও বিল', 'কৃষি ও বীজ', 'অন্যান্য']
+        const firebaseConfig = {
+            apiKey: "AIzaSyDJwBkkuTwCpnEB6-JD4axqms5OniGr9-s",
+            authDomain: "ern-93752.firebaseapp.com",
+            databaseURL: "https://ern-93752-default-rtdb.firebaseio.com",
+            projectId: "ern-93752",
+            storageBucket: "ern-93752.firebasestorage.app",
+            messagingSenderId: "159583001756",
+            appId: "1:159583001756:web:c7c8380f88da94ba97e159",
+            measurementId: "G-S8FXSQMLR3"
         };
 
-        // Initialize App & Attach Event Handlers to Window Object
-        window.addEventListener('DOMContentLoaded', () => {
-            initAuth();
-            setDefaultDates();
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        window.db = db;
+        window.auth = auth;
+
+        signInAnonymously(auth).then(() => {
+            console.log("Firebase Authenticated!");
+            listenToCloudTournaments();
+        }).catch(err => {
+            console.warn("Firebase Auth Warning:", err);
         });
 
-        async function initAuth() {
-            if (!auth) {
-                loadLocalData();
-                renderAll();
-                return;
-            }
-
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                try {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } catch(err) {
-                    await signInAnonymously(auth);
-                }
-            }
-
-            onAuthStateChanged(auth, (user) => {
-                if (user) {
-                    currentUser = user;
-                    document.getElementById('auth-screen').classList.add('hidden');
-                    document.getElementById('user-display-email').textContent = user.email || 'ব্যবহারকারী';
-                    showToast('সফলভাবে কানেক্ট করা হয়েছে!', 'success');
-                    listenToCloudData();
-                } else {
-                    currentUser = null;
-                    document.getElementById('auth-screen').classList.remove('hidden');
-                    document.getElementById('user-display-email').textContent = 'লগআউট';
-                }
-            });
-        }
-
-        function listenToCloudData() {
-            if (!currentUser || !db) {
-                loadLocalData();
-                renderAll();
-                return;
-            }
-
-            const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'userData', 'main');
-            onSnapshot(userDocRef, (docSnap) => {
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    appData = { ...appData, ...data };
-                    saveLocalData();
-                } else {
-                    saveCloudData();
-                }
-                renderAll();
-            }, (error) => {
-                console.error("Cloud sync error:", error);
-                loadLocalData();
-                renderAll();
-            });
-        }
-
-        async function saveCloudData() {
-            saveLocalData();
-            if (currentUser && db) {
-                try {
-                    const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'userData', 'main');
-                    await setDoc(userDocRef, appData, { merge: true });
-                    document.getElementById('sync-status-badge').classList.remove('hidden');
-                } catch (e) {
-                    console.error("Error saving cloud data:", e);
-                }
-            }
-        }
-
-        function loadLocalData() {
-            const saved = localStorage.getItem('sansar_khamar_data');
-            if (saved) {
-                try {
-                    appData = JSON.parse(saved);
-                } catch (e) {
-                    console.error("Failed to parse local storage", e);
-                }
-            }
-        }
-
-        function saveLocalData() {
-            localStorage.setItem('sansar_khamar_data', JSON.stringify(appData));
-        }
-
-        // Export Auth Functions
-        window.switchAuthMode = function(mode) {
-            authMode = mode;
-            const btnLogin = document.getElementById('btn-mode-login');
-            const btnSignup = document.getElementById('btn-mode-signup');
-            const nameField = document.getElementById('name-field');
-            const authTitle = document.getElementById('auth-title');
-            const submitText = document.getElementById('authSubmitText');
-
-            if (mode === 'login') {
-                btnLogin.className = 'flex-1 py-2 text-xs font-bold rounded-lg transition bg-white text-emerald-700 shadow-sm';
-                btnSignup.className = 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition';
-                nameField.classList.add('hidden');
-                authTitle.textContent = 'লগইন করুন';
-                submitText.textContent = 'লগইন করুন';
-            } else {
-                btnSignup.className = 'flex-1 py-2 text-xs font-bold rounded-lg transition bg-white text-emerald-700 shadow-sm';
-                btnLogin.className = 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition';
-                nameField.classList.remove('hidden');
-                authTitle.textContent = 'নতুন অ্যাকাউন্ট তৈরি করুন';
-                submitText.textContent = 'অ্যাাকাউন্ট তৈরি করুন';
-            }
-        };
-
-        window.handleAuthSubmit = async function(e) {
-            e.preventDefault();
-            const email = document.getElementById('authEmail').value;
-            const password = document.getElementById('authPassword').value;
-
-            if (!auth) {
-                showToast('ফায়ারবেস অফলাইন মোডে আছে। স্থানীয়ভাবে সার্ভিস চালু হচ্ছে।', 'info');
-                document.getElementById('auth-screen').classList.add('hidden');
-                document.getElementById('user-display-email').textContent = email;
-                loadLocalData();
-                renderAll();
-                return;
-            }
-
+        window.syncToFirebase = async function(allTournamentsData, activeId) {
             try {
-                if (authMode === 'login') {
-                    await signInWithEmailAndPassword(auth, email, password);
-                } else {
-                    await createUserWithEmailAndPassword(auth, email, password);
+                const docRef = doc(db, "tournaments_store", "master_record");
+                await setDoc(docRef, { 
+                    tournaments: allTournamentsData,
+                    activeId: activeId,
+                    lastUpdated: new Date().toISOString()
+                }, { merge: true });
+                const syncEl = document.getElementById('sync-status');
+                if (syncEl) {
+                    syncEl.innerHTML = `
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-2"></span>
+                        ফায়ারবেসে ক্লাউড সিঙ্কড
+                    `;
                 }
-            } catch (err) {
-                console.error("Auth Exception:", err);
-                showToast(`ত্রুটি: ${err.message || 'লগইন করতে সমস্যা হচ্ছে'}`, 'error');
+            } catch (e) {
+                console.error("Firebase Sync Error", e);
             }
         };
 
-        window.handleLogout = async function() {
-            if (auth) {
-                await signOut(auth);
+        function listenToCloudTournaments() {
+            try {
+                const docRef = doc(db, "tournaments_store", "master_record");
+                onSnapshot(docRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const cloudData = docSnap.data();
+                        if (cloudData && Array.isArray(cloudData.tournaments)) {
+                            window.allTournaments = cloudData.tournaments;
+                            if (cloudData.activeId) {
+                                window.activeTournamentId = cloudData.activeId;
+                            }
+                            localStorage.setItem('ftm_all_tournaments', JSON.stringify(window.allTournaments));
+                            localStorage.setItem('ftm_active_id', window.activeTournamentId);
+                            updateCurrentTournamentPointer();
+                            renderSavedTournamentsList();
+                            renderAllViews();
+                        }
+                    }
+                }, (err) => console.log(err));
+            } catch (e) {
+                console.log(e);
             }
-            document.getElementById('auth-screen').classList.remove('hidden');
-            showToast('লগআউট করা হয়েছে', 'info');
-        };
-
-        window.switchTab = function(tabName) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-emerald-600', 'text-white');
-                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
-            });
-
-            const activeContent = document.getElementById(`sec-${tabName}`);
-            const activeTabBtn = document.getElementById(`tab-${tabName}`);
-            if (activeContent) activeContent.classList.remove('hidden');
-            if (activeTabBtn) {
-                activeTabBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
-                activeTabBtn.classList.add('bg-emerald-600', 'text-white');
-            }
-
-            if (tabName === 'dashboard') renderDashboardCharts();
-            if (tabName === 'electricity') renderElectricityChart();
-        };
-
-        function renderAll() {
-            document.getElementById('header-app-title').textContent = appData.settings.appTitle || 'আমার সংসার ও খামার';
-            document.getElementById('settingAppTitle').value = appData.settings.appTitle || '';
-            document.getElementById('settingBudgetLimit').value = appData.settings.budgetLimit || '';
-            document.getElementById('settingApiKey').value = appData.settings.apiKey || '';
-
-            renderKPIs();
-            renderRecentTransactions();
-            renderTransactions();
-            renderCattleExpenses();
-            renderElectricityBills();
-            renderDebts();
-            renderGoals();
-            renderCategories();
-            populateCategorySelect();
-            renderDashboardCharts();
         }
+    </script>
 
-        function renderKPIs() {
-            const todayStr = new Date().toISOString().split('T')[0];
-            const currentMonthStr = todayStr.substring(0, 7);
+    <script>
+        /* MULTI-SPORT PLAYERS DATABASE */
+        const initialPlayersDatabase = [
+            // Cricket Stars
+            { name: "Shakib Al Hasan (সাকিব আল হাসান)", country: "Bangladesh 🇧🇩", pos: "All-Rounder", rating: 96, sport: "cricket" },
+            { name: "Virat Kohli (বিরাট কোহলি)", country: "India 🇮🇳", pos: "Batsman", rating: 98, sport: "cricket" },
+            { name: "Sachin Tendulkar (শচীন টেন্ডুলকার)", country: "India 🇮🇳", pos: "Batsman", rating: 99, sport: "cricket" },
+            { name: "Tamim Iqbal (তামিম ইকবাল)", country: "Bangladesh 🇧🇩", pos: "Batsman", rating: 88, sport: "cricket" },
+            { name: "Mustafizur Rahman (মুস্তাফিজুর রহমান)", country: "Bangladesh 🇧🇩", pos: "Bowler", rating: 90, sport: "cricket" },
+            { name: "AB de Villiers (এবি ডি ভিলিয়ার্স)", country: "South Africa 🇿🇦", pos: "Batsman", rating: 97, sport: "cricket" },
 
-            let todayIncome = 0;
-            let monthIncome = 0;
-            let todayExpense = 0;
-            let monthExpense = 0;
+            // Football Legends
+            { name: "Lionel Messi (লিওনেল মেসি)", country: "Argentina 🇦🇷", pos: "Forward", rating: 99, sport: "football" },
+            { name: "Cristiano Ronaldo (ক্রিশ্চিয়ানো রোনালদো)", country: "Portugal 🇵🇹", pos: "Forward", rating: 99, sport: "football" },
+            { name: "Pelé (পেলে)", country: "Brazil 🇧🇷", pos: "Forward", rating: 98, sport: "football" },
+            { name: "Diego Maradona (ম্যারাডোনা)", country: "Argentina 🇦🇷", pos: "Midfielder", rating: 97, sport: "football" },
+            { name: "Jamal Bhuyan (জামাল ভূঁইয়া)", country: "Bangladesh 🇧🇩", pos: "Midfielder", rating: 80, sport: "football" }
+        ];
 
-            appData.transactions.forEach(t => {
-                const amt = parseFloat(t.amount) || 0;
-                if (t.type === 'income') {
-                    if (t.date === todayStr) todayIncome += amt;
-                    if (t.date.startsWith(currentMonthStr)) monthIncome += amt;
-                } else if (t.type === 'expense') {
-                    if (t.date === todayStr) todayExpense += amt;
-                    if (t.date.startsWith(currentMonthStr)) monthExpense += amt;
-                }
-            });
+        // Global State
+        window.allPlayers = JSON.parse(localStorage.getItem('ftm_players')) || initialPlayersDatabase;
+        window.allTournaments = JSON.parse(localStorage.getItem('ftm_all_tournaments')) || [];
+        window.activeTournamentId = localStorage.getItem('ftm_active_id') || (window.allTournaments.length > 0 ? window.allTournaments[0].id : null);
+        window.tournamentData = null;
 
-            const totalSavings = appData.transactions.reduce((acc, t) => {
-                const amt = parseFloat(t.amount) || 0;
-                return t.type === 'income' ? acc + amt : acc - amt;
-            }, 0);
+        updateCurrentTournamentPointer();
 
-            let totalDebt = appData.debts
-                .filter(d => !d.paid && d.type === 'দেবো')
-                .reduce((acc, d) => acc + (parseFloat(d.amount) || 0), 0);
+        window.onload = function() {
+            updateSportPreset();
+            renderPlayersGrid(window.allPlayers);
+            renderSavedTournamentsList();
 
-            document.getElementById('kpi-today-income').textContent = `৳ ${todayIncome.toLocaleString()}`;
-            document.getElementById('kpi-month-income-sub').textContent = `চলতি মাসে: ৳ ${monthIncome.toLocaleString()}`;
-            document.getElementById('kpi-today-expense').textContent = `৳ ${todayExpense.toLocaleString()}`;
-            document.getElementById('kpi-month-expense-sub').textContent = `চলতি মাসে: ৳ ${monthExpense.toLocaleString()}`;
-            document.getElementById('kpi-extra-savings').textContent = `৳ ${totalSavings.toLocaleString()}`;
-            document.getElementById('kpi-total-debt').textContent = `৳ ${totalDebt.toLocaleString()}`;
-            document.getElementById('kpi-debt-count').textContent = `${appData.debts.filter(d => !d.paid).length} টি সক্রিয় দেনা/পাওনা`;
+            if (window.tournamentData) {
+                renderAllViews();
+            }
+        };
 
-            // Budget Alert Check
-            const limit = parseFloat(appData.settings.budgetLimit) || 0;
-            const alertBox = document.getElementById('budget-alert-box');
-            if (limit > 0 && monthExpense > limit) {
-                alertBox.classList.remove('hidden');
-                document.getElementById('budget-alert-text').textContent = `চলতি মাসের খরচ (৳${monthExpense.toLocaleString()}) আপনার বাজেট সীমা (৳${limit.toLocaleString()}) অতিক্রম করেছে!`;
+        function updateSportPreset() {
+            const sport = document.getElementById('t-sport') ? document.getElementById('t-sport').value : 'cricket';
+            const countInput = document.getElementById('t-count');
+            
+            let defaultTeams = [];
+            if (sport === 'cricket') {
+                defaultTeams = ["বাংলাদেশ", "ভারত", "পাকিস্তান", "অস্ট্রেলিয়া", "ইংল্যান্ড", "দক্ষিণ আফ্রিকা", "নিউ জিল্যান্ড", "শ্রীলঙ্কা"];
+            } else if (sport === 'football') {
+                defaultTeams = ["আর্জেন্টিনা", "ব্রাজিল", "ফ্রান্স", "জার্মানি", "স্পেন", "ইংল্যান্ড", "পর্তুগাল", "ইতালি"];
+            } else if (sport === 'badminton') {
+                defaultTeams = ["বাংলাদেশ টাইটান্স", "এশিয়ান স্ম্যাশার্স", "ইগল ক্লাব", "রাইজিং স্টারস"];
             } else {
-                alertBox.classList.add('hidden');
+                defaultTeams = ["টিম এ", "টিম বি", "টিম সি", "টিম ডি"];
             }
 
-            // Cattle summary for dashboard
-            let todayCattle = 0;
-            let monthCattle = 0;
-            appData.cattleExpenses.forEach(c => {
-                const amt = parseFloat(c.amount) || 0;
-                if (c.date === todayStr) todayCattle += amt;
-                if (c.date.startsWith(currentMonthStr)) monthCattle += amt;
-            });
-            document.getElementById('dash-cattle-today').textContent = `৳ ${todayCattle.toLocaleString()}`;
-            document.getElementById('dash-cattle-month').textContent = `৳ ${monthCattle.toLocaleString()}`;
+            generateTeamInputs(defaultTeams);
+        }
 
-            // Electricity summary
-            const lastElec = appData.electricityBills[0];
-            if (lastElec) {
-                document.getElementById('dash-elec-last').textContent = `৳ ${parseFloat(lastElec.amount).toLocaleString()}`;
-                document.getElementById('dash-elec-units').textContent = `${lastElec.units} ইউনিট (${lastElec.month})`;
+        function updateCurrentTournamentPointer() {
+            if (!window.allTournaments) window.allTournaments = [];
+            window.tournamentData = window.allTournaments.find(t => t.id === window.activeTournamentId) || (window.allTournaments.length > 0 ? window.allTournaments[0] : null);
+            if (window.tournamentData) {
+                window.activeTournamentId = window.tournamentData.id;
             }
         }
 
-        window.renderTransactions = function() {
-            const tbody = document.getElementById('transactionsTableBody');
-            const search = (document.getElementById('searchTx')?.value || '').toLowerCase();
-            const filterCat = document.getElementById('filterCategory')?.value || 'ALL';
-
-            tbody.innerHTML = '';
-
-            let filtered = appData.transactions.filter(t => {
-                const matchSearch = t.title.toLowerCase().includes(search) || t.category.toLowerCase().includes(search);
-                const matchCat = filterCat === 'ALL' || t.type === filterCat;
-                return matchSearch && matchCat;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400">কোনো হিসেব পাওয়া যায়নি</td></tr>`;
-                return;
+        function saveAllTournamentsState() {
+            localStorage.setItem('ftm_all_tournaments', JSON.stringify(window.allTournaments));
+            localStorage.setItem('ftm_active_id', window.activeTournamentId);
+            if (window.syncToFirebase) {
+                window.syncToFirebase(window.allTournaments, window.activeTournamentId);
             }
+            renderSavedTournamentsList();
+        }
 
-            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-            filtered.forEach(t => {
-                const isInc = t.type === 'income';
-                const row = document.createElement('tr');
-                row.className = "hover:bg-slate-50 transition";
-                row.innerHTML = `
-                    <td class="p-3.5 font-medium text-slate-700">${t.date}</td>
-                    <td class="p-3.5 font-bold text-slate-800">${t.title}</td>
-                    <td class="p-3.5"><span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-semibold">${t.category}</span></td>
-                    <td class="p-3.5">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isInc ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                            ${isInc ? 'আয়' : 'খরচ'}
-                        </span>
-                    </td>
-                    <td class="p-3.5 font-bold ${isInc ? 'text-emerald-600' : 'text-rose-600'}">
-                        ${isInc ? '+' : '-'}৳ ${parseFloat(t.amount).toLocaleString()}
-                    </td>
-                    <td class="p-3.5 text-right">
-                        <button onclick="deleteTransaction('${t.id}')" class="text-rose-500 hover:text-rose-700 p-1.5"><i class="fa-solid fa-trash-can"></i></button>
-                    </td>
-                `;
-                tbody.appendChild(row);
-            });
-        };
-
-        function renderRecentTransactions() {
-            const container = document.getElementById('dashboardRecentList');
+        function renderSavedTournamentsList() {
+            const container = document.getElementById('tournaments-list-container');
+            const countBadge = document.getElementById('tournament-count-badge');
+            const headerSelect = document.getElementById('header-tournament-selector');
+            
+            if (!container) return;
             container.innerHTML = '';
+            
+            if (countBadge) countBadge.innerText = window.allTournaments.length;
 
-            let recent = [...appData.transactions].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
-
-            if (recent.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">সাম্প্রতিক কোনো লেনদেন নেই</p>`;
-                return;
-            }
-
-            recent.forEach(t => {
-                const isInc = t.type === 'income';
-                const item = document.createElement('div');
-                item.className = "flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100";
-                item.innerHTML = `
-                    <div class="flex items-center space-x-3">
-                        <div class="${isInc ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} p-2.5 rounded-xl text-sm font-bold">
-                            <i class="fa-solid ${isInc ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-xs font-bold text-slate-800">${t.title}</h4>
-                            <p class="text-[11px] text-slate-400">${t.date} • ${t.category}</p>
-                        </div>
-                    </div>
-                    <span class="text-xs font-bold ${isInc ? 'text-emerald-600' : 'text-rose-600'}">
-                        ${isInc ? '+' : '-'}৳${parseFloat(t.amount).toLocaleString()}
-                    </span>
-                `;
-                container.appendChild(item);
-            });
-        }
-
-        window.saveTransaction = function(e) {
-            e.preventDefault();
-            const id = document.getElementById('txEditId').value || crypto.randomUUID();
-            const type = document.getElementById('txType').value;
-            const title = document.getElementById('txTitle').value;
-            const amount = parseFloat(document.getElementById('txAmount').value);
-            const category = document.getElementById('txCategory').value;
-            const date = document.getElementById('txDate').value;
-
-            const existingIdx = appData.transactions.findIndex(t => t.id === id);
-            const newTx = { id, type, title, amount, category, date };
-
-            if (existingIdx > -1) {
-                appData.transactions[existingIdx] = newTx;
-            } else {
-                appData.transactions.push(newTx);
-            }
-
-            saveCloudData();
-            closeModal('transactionModal');
-            showToast('লেনদেন সংরক্ষণ করা হয়েছে!', 'success');
-            document.getElementById('txForm').reset();
-            setDefaultDates();
-        };
-
-        window.deleteTransaction = function(id) {
-            appData.transactions = appData.transactions.filter(t => t.id !== id);
-            saveCloudData();
-            showToast('লেনদেন মুছে ফেলা হয়েছে', 'info');
-        };
-
-        function renderCattleExpenses() {
-            const tbody = document.getElementById('cattleTableBody');
-            tbody.innerHTML = '';
-
-            let grain = 0, grass = 0, med = 0;
-            const currentMonthStr = new Date().toISOString().substring(0, 7);
-
-            appData.cattleExpenses.forEach(c => {
-                const amt = parseFloat(c.amount) || 0;
-                if (c.date.startsWith(currentMonthStr)) {
-                    if (c.type === 'দানাদার') grain += amt;
-                    else if (c.type === 'ঘাস/খড়') grass += amt;
-                    else if (c.type === 'ওষুধ/ভ্যাকসিন') med += amt;
-                }
-            });
-
-            document.getElementById('cattle-grain-total').textContent = `৳ ${grain.toLocaleString()}`;
-            document.getElementById('cattle-grass-total').textContent = `৳ ${grass.toLocaleString()}`;
-            document.getElementById('cattle-med-total').textContent = `৳ ${med.toLocaleString()}`;
-
-            let sorted = [...appData.cattleExpenses].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-            if (sorted.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-slate-400">গরুর খরচের কোনো ডাটা নেই</td></tr>`;
-                return;
-            }
-
-            sorted.forEach(c => {
-                const row = document.createElement('tr');
-                row.className = "hover:bg-amber-50/50 transition";
-                row.innerHTML = `
-                    <td class="p-3.5 font-medium text-slate-700">${c.date}</td>
-                    <td class="p-3.5 font-bold text-slate-800">${c.desc} <span class="text-xs font-normal text-amber-700">(${c.type})</span></td>
-                    <td class="p-3.5 text-slate-600">${c.qty || '-'}</td>
-                    <td class="p-3.5 font-bold text-amber-800">৳ ${parseFloat(c.amount).toLocaleString()}</td>
-                    <td class="p-3.5 text-right">
-                        <button onclick="deleteCattle('${c.id}')" class="text-rose-500 hover:text-rose-700 p-1.5"><i class="fa-solid fa-trash-can"></i></button>
-                    </td>
-                `;
-                tbody.appendChild(row);
-            });
-        }
-
-        window.openCattleModal = function() {
-            openModal('cattleModal');
-        };
-
-        window.saveCattleExpense = function(e) {
-            e.preventDefault();
-            const id = document.getElementById('catEditId').value || crypto.randomUUID();
-            const type = document.getElementById('catType').value;
-            const desc = document.getElementById('catDesc').value;
-            const qty = document.getElementById('catQty').value;
-            const amount = parseFloat(document.getElementById('catAmount').value);
-            const date = document.getElementById('catDate').value;
-
-            appData.cattleExpenses.push({ id, type, desc, qty, amount, date });
-            // Sync with main transactions log
-            appData.transactions.push({
-                id: crypto.randomUUID(),
-                type: 'expense',
-                title: `[খামার] ${desc}`,
-                amount: amount,
-                category: 'গরুর খাদ্য',
-                date: date
-            });
-
-            saveCloudData();
-            closeModal('cattleModal');
-            showToast('পশুর খরচ সফলভাবে রেকর্ড হয়েছে!', 'success');
-            document.getElementById('catForm').reset();
-            setDefaultDates();
-        };
-
-        window.deleteCattle = function(id) {
-            appData.cattleExpenses = appData.cattleExpenses.filter(c => c.id !== id);
-            saveCloudData();
-            showToast('খরচের এন্ট্রি মোছা হয়েছে', 'info');
-        };
-
-        function renderElectricityBills() {
-            const tbody = document.getElementById('elecTableBody');
-            tbody.innerHTML = '';
-
-            let sorted = [...appData.electricityBills].sort((a, b) => new Date(b.month) - new Date(a.month));
-
-            if (sorted.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-slate-400">কারেন্ট বিলের ইতিহাস খালি</td></tr>`;
-                return;
-            }
-
-            sorted.forEach(e => {
-                const isPaid = e.status === 'পরিশোধিত';
-                const row = document.createElement('tr');
-                row.className = "hover:bg-slate-50 transition";
-                row.innerHTML = `
-                    <td class="p-3.5 font-bold text-slate-800">${e.month}</td>
-                    <td class="p-3.5 font-semibold text-sky-700">${e.units} kWh</td>
-                    <td class="p-3.5 font-bold text-slate-900">৳ ${parseFloat(e.amount).toLocaleString()}</td>
-                    <td class="p-3.5">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                            ${e.status}
-                        </span>
-                    </td>
-                    <td class="p-3.5 text-right">
-                        <button onclick="deleteElectricity('${e.id}')" class="text-rose-500 hover:text-rose-700 p-1.5"><i class="fa-solid fa-trash-can"></i></button>
-                    </td>
-                `;
-                tbody.appendChild(row);
-            });
-        }
-
-        window.openElectricityModal = function() {
-            openModal('electricityModal');
-        };
-
-        window.saveElectricityBill = function(event) {
-            event.preventDefault();
-            const id = document.getElementById('elecEditId').value || crypto.randomUUID();
-            const month = document.getElementById('elecMonth').value;
-            const units = parseInt(document.getElementById('elecUnits').value);
-            const amount = parseFloat(document.getElementById('elecAmount').value);
-            const status = document.getElementById('elecStatus').value;
-
-            appData.electricityBills.push({ id, month, units, amount, status });
-            if (status === 'পরিশোধিত') {
-                appData.transactions.push({
-                    id: crypto.randomUUID(),
-                    type: 'expense',
-                    title: `বিদ্যুৎ বিল (${month})`,
-                    amount: amount,
-                    category: 'বিদ্যুৎ ও বিল',
-                    date: `${month}-01`
+            if (headerSelect) {
+                headerSelect.innerHTML = '<option value="">-- টুর্নামেন্ট সিলেক্ট করুন --</option>';
+                window.allTournaments.forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t.id;
+                    opt.innerText = `${getSportIcon(t.sport)} ${t.name}${t.id === window.activeTournamentId ? ' (সক্রিয়)' : ''}`;
+                    if (t.id === window.activeTournamentId) opt.selected = true;
+                    headerSelect.appendChild(opt);
                 });
             }
 
-            saveCloudData();
-            closeModal('electricityModal');
-            showToast('বিদ্যুৎ বিল সংরক্ষণ করা হয়েছে!', 'success');
-            document.getElementById('elecForm').reset();
-        };
-
-        window.deleteElectricity = function(id) {
-            appData.electricityBills = appData.electricityBills.filter(e => e.id !== id);
-            saveCloudData();
-            showToast('বিলের ইতিহাস মোছা হয়েছে', 'info');
-        };
-
-        function renderDebts() {
-            const container = document.getElementById('debtListContainer');
-            container.innerHTML = '';
-
-            if (appData.debts.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">কোনো দেনা-পাওনার হিসাব নেই</p>`;
+            if (window.allTournaments.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-6 text-slate-500 text-xs bg-slate-950/40 rounded-xl border border-slate-800 border-dashed">
+                        এখনো কোনো টুর্নামেন্ট তৈরি করা হয়নি। ক্রিকেট বা ফুটবল টুর্নামেন্ট তৈরি করে শুরু করুন।
+                    </div>
+                `;
                 return;
             }
 
-            appData.debts.forEach(d => {
-                const isGive = d.type === 'দেবো';
+            window.allTournaments.forEach(t => {
+                const isActive = t.id === window.activeTournamentId;
                 const card = document.createElement('div');
-                card.className = `p-3.5 rounded-xl border flex justify-between items-center ${d.paid ? 'bg-slate-50 border-slate-200 opacity-60' : (isGive ? 'bg-rose-50 border-rose-200' : 'bg-emerald-50 border-emerald-200')}`;
+                card.className = `p-4 rounded-xl border transition ${isActive ? 'bg-emerald-950/40 border-emerald-500/80 shadow-lg shadow-emerald-950/40' : 'bg-slate-950 border-slate-800 hover:border-slate-700'}`;
+
+                const playedMatches = (t.matches || []).filter(m => m.played).length;
+                const totalMatches = (t.matches || []).length;
+
                 card.innerHTML = `
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h4 class="font-bold text-sm text-slate-800">${d.person}</h4>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${isGive ? 'bg-rose-200 text-rose-800' : 'bg-emerald-200 text-emerald-800'}">${d.type}</span>
-                        </div>
-                        <p class="text-xs text-slate-500 mt-1">${d.note || 'কোনো বিবরণ দেওয়া নেই'}</p>
-                    </div>
-                    <div class="text-right flex items-center gap-3">
+                    <div class="flex items-start justify-between mb-2">
                         <div>
-                            <p class="font-bold text-sm ${isGive ? 'text-rose-700' : 'text-emerald-700'}">৳ ${parseFloat(d.amount).toLocaleString()}</p>
-                            <button onclick="toggleDebtPaid('${d.id}')" class="text-[11px] font-bold hover:underline ${d.paid ? 'text-slate-500' : 'text-emerald-700'}">
-                                ${d.paid ? '✅ পরিশোধিত' : 'পরিশোধ চিহ্নিত করুন'}
-                            </button>
+                            <h4 class="font-bold text-sm text-slate-100 flex items-center gap-1.5">
+                                ${getSportIcon(t.sport)} ${t.name}
+                            </h4>
+                            <span class="text-[10px] text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/20 inline-block mt-1">
+                                ${getSportName(t.sport)} • ${getTypeName(t.type)}
+                            </span>
                         </div>
-                        <button onclick="deleteDebt('${d.id}')" class="text-rose-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
+                        ${isActive ? '<span class="text-[10px] bg-emerald-500 text-slate-950 font-black px-2 py-0.5 rounded-full">সক্রিয়</span>' : ''}
+                    </div>
+
+                    <div class="text-xs text-slate-400 space-y-1 my-3 border-t border-b border-slate-900 py-2">
+                        <div class="flex justify-between">
+                            <span>টিম সংখ্যা:</span>
+                            <strong class="text-slate-200">${(t.teams || []).length} টি</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>ম্যাচ অগ্রগতি:</span>
+                            <strong class="text-emerald-400">${playedMatches} / ${totalMatches}</strong>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <button onclick="switchActiveTournament('${t.id}')" 
+                            class="flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition ${isActive ? 'bg-emerald-600 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}">
+                            ${isActive ? '✓ বর্তমানে খোলা' : '📂 চালু করুন'}
+                        </button>
+                        <button onclick="deleteTournament('${t.id}')" 
+                            class="p-1.5 text-xs text-rose-400 hover:bg-rose-950/50 hover:text-rose-300 border border-rose-900/40 rounded-lg transition" title="মুছে ফেলুন">
+                            🗑️
+                        </button>
                     </div>
                 `;
                 container.appendChild(card);
             });
         }
 
-        window.openDebtModal = function() { openModal('debtModal'); };
+        function switchActiveTournament(id) {
+            if (!id) return;
+            window.activeTournamentId = id;
+            updateCurrentTournamentPointer();
+            saveAllTournamentsState();
+            renderAllViews();
+        }
 
-        window.saveDebt = function(e) {
-            e.preventDefault();
-            const person = document.getElementById('debtPerson').value;
-            const type = document.getElementById('debtType').value;
-            const amount = parseFloat(document.getElementById('debtAmount').value);
-            const note = document.getElementById('debtNote').value;
+        function deleteTournament(id) {
+            if (!confirm('আপনি কি এই টুর্নামেন্টটি মুছে ফেলতে চান?')) return;
 
-            appData.debts.push({ id: crypto.randomUUID(), person, type, amount, note, paid: false });
-            saveCloudData();
-            closeModal('debtModal');
-            showToast('দেনা-পাওনার এন্ট্রি সংরক্ষিত!', 'success');
-            document.getElementById('debtForm').reset();
-        };
-
-        window.toggleDebtPaid = function(id) {
-            const target = appData.debts.find(d => d.id === id);
-            if (target) {
-                target.paid = !target.paid;
-                saveCloudData();
+            window.allTournaments = window.allTournaments.filter(t => t.id !== id);
+            if (window.activeTournamentId === id) {
+                window.activeTournamentId = window.allTournaments.length > 0 ? window.allTournaments[0].id : null;
             }
-        };
+            updateCurrentTournamentPointer();
+            saveAllTournamentsState();
 
-        window.deleteDebt = function(id) {
-            appData.debts = appData.debts.filter(d => d.id !== id);
-            saveCloudData();
-        };
+            if (!window.tournamentData) {
+                document.getElementById('active-tournament-box').classList.add('hidden');
+                document.getElementById('fixtures-container').innerHTML = '';
+                document.getElementById('match-sheet-tbody').innerHTML = '';
+            } else {
+                renderAllViews();
+            }
+        }
 
-        function renderGoals() {
-            const container = document.getElementById('goalListContainer');
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`sec-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if(activeBtn) {
+                activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow');
+                activeBtn.classList.remove('text-slate-400');
+            }
+        }
+
+        function generateTeamInputs(presetNames) {
+            const count = parseInt(document.getElementById('t-count').value) || 4;
+            const container = document.getElementById('teams-input-container');
             container.innerHTML = '';
 
-            if (appData.goals.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">কোনো লক্ষ্য যোগ করা হয়নি</p>`;
-                document.getElementById('dash-goal-title').textContent = 'কোন সঞ্চয় লক্ষ্য নেই';
-                document.getElementById('dash-goal-amount').textContent = '৳ 0';
-                document.getElementById('dash-goal-bar').style.width = '0%';
+            for (let i = 1; i <= count; i++) {
+                const teamName = (presetNames && presetNames[i - 1]) ? presetNames[i - 1] : `দল ${i}`;
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <label class="block text-xs text-slate-400 mb-1">দল ${i}</label>
+                    <input type="text" id="team-input-${i}" value="${teamName}" required 
+                        class="team-name-input w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:border-emerald-500">
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function shuffleTeamNames() {
+            const inputs = document.querySelectorAll('.team-name-input');
+            const values = Array.from(inputs).map(i => i.value);
+            for (let i = values.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [values[i], values[j]] = [values[j], values[i]];
+            }
+            inputs.forEach((input, index) => {
+                input.value = values[index];
+            });
+        }
+
+        function handleCreateTournament(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('t-name').value;
+            const sport = document.getElementById('t-sport').value;
+            const type = document.getElementById('t-type').value;
+            const inputs = document.querySelectorAll('.team-name-input');
+            const teamNames = Array.from(inputs).map(i => i.value.trim()).filter(v => v !== '');
+
+            if (teamNames.length < 2) {
+                alert('অন্তত ২টি দলের নাম আবশ্যক!');
                 return;
             }
 
-            const mainGoal = appData.goals[0];
-            const percentMain = Math.min(100, Math.round(((mainGoal.saved || 0) / mainGoal.target) * 100));
-            document.getElementById('dash-goal-title').textContent = mainGoal.title;
-            document.getElementById('dash-goal-date').textContent = `টার্গেট: ${mainGoal.date}`;
-            document.getElementById('dash-goal-amount').textContent = `৳ ${parseFloat(mainGoal.target).toLocaleString()}`;
-            document.getElementById('dash-goal-saved').textContent = `৳ ${parseFloat(mainGoal.saved || 0).toLocaleString()}`;
-            document.getElementById('dash-goal-percent').textContent = `${percentMain}% সম্পন্ন`;
-            document.getElementById('dash-goal-bar').style.width = `${percentMain}%`;
+            const shuffledTeams = [...teamNames].sort(() => Math.random() - 0.5);
+            let matches = [];
 
-            appData.goals.forEach(g => {
-                const pct = Math.min(100, Math.round(((g.saved || 0) / g.target) * 100));
-                const card = document.createElement('div');
-                card.className = "p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2";
-                card.innerHTML = `
-                    <div class="flex justify-between items-center">
-                        <h4 class="font-bold text-sm text-slate-800">${g.title}</h4>
-                        <span class="text-xs text-indigo-600 font-bold">৳ ${parseFloat(g.target).toLocaleString()}</span>
-                    </div>
-                    <div class="w-full bg-slate-200 rounded-full h-2">
-                        <div class="bg-indigo-600 h-2 rounded-full" style="width: ${pct}%"></div>
-                    </div>
-                    <div class="flex justify-between text-xs text-slate-500">
-                        <span>জমা: ৳${parseFloat(g.saved || 0).toLocaleString()} (${pct}%)</span>
-                        <button onclick="deleteGoal('${g.id}')" class="text-rose-500 font-semibold hover:underline">মুছুন</button>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        window.openGoalModal = function() { openModal('goalModal'); };
-
-        window.saveGoal = function(e) {
-            e.preventDefault();
-            const title = document.getElementById('goalTitle').value;
-            const target = parseFloat(document.getElementById('goalTarget').value);
-            const saved = parseFloat(document.getElementById('goalSaved').value) || 0;
-            const date = document.getElementById('goalDate').value;
-
-            appData.goals.push({ id: crypto.randomUUID(), title, target, saved, date });
-            saveCloudData();
-            closeModal('goalModal');
-            showToast('সঞ্চয় লক্ষ্য সফলভাবে যোগ করা হয়েছে!', 'success');
-            document.getElementById('goalForm').reset();
-        };
-
-        window.deleteGoal = function(id) {
-            appData.goals = appData.goals.filter(g => g.id !== id);
-            saveCloudData();
-        };
-
-        function renderCategories() {
-            const container = document.getElementById('categoryBadgeList');
-            container.innerHTML = '';
-
-            appData.categories.forEach(cat => {
-                const badge = document.createElement('span');
-                badge.className = "bg-teal-50 text-teal-800 border border-teal-200 text-xs px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5";
-                badge.innerHTML = `
-                    ${cat}
-                    <button onclick="deleteCategory('${cat}')" class="hover:text-rose-600 ml-1"><i class="fa-solid fa-xmark"></i></button>
-                `;
-                container.appendChild(badge);
-            });
-        }
-
-        window.addNewCategory = function(e) {
-            e.preventDefault();
-            const val = document.getElementById('newCatInput').value.trim();
-            if (val && !appData.categories.includes(val)) {
-                appData.categories.push(val);
-                saveCloudData();
-                document.getElementById('newCatInput').value = '';
-                showToast('নতুন খাত যুক্ত করা হয়েছে', 'success');
-            }
-        };
-
-        window.deleteCategory = function(catName) {
-            appData.categories = appData.categories.filter(c => c !== catName);
-            saveCloudData();
-        };
-
-        window.saveProfileSettings = function(e) {
-            e.preventDefault();
-            appData.settings.appTitle = document.getElementById('settingAppTitle').value;
-            appData.settings.budgetLimit = parseFloat(document.getElementById('settingBudgetLimit').value) || 0;
-            appData.settings.apiKey = document.getElementById('settingApiKey').value;
-
-            saveCloudData();
-            showToast('সেটিংস সংরক্ষণ করা হলো', 'success');
-        };
-
-        window.exportDataJSON = function() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
-            const dlAnchor = document.createElement('a');
-            dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", `sansar_khamar_backup_${new Date().toISOString().split('T')[0]}.json`);
-            document.body.appendChild(dlAnchor);
-            dlAnchor.click();
-            dlAnchor.remove();
-        };
-
-        window.resetAllData = function() {
-            if (confirm("আপনি কি নিশ্চিত যে সকল হিসাবের ডাটা মুছে ফেলতে চান?")) {
-                appData.transactions = [];
-                appData.cattleExpenses = [];
-                appData.electricityBills = [];
-                appData.debts = [];
-                appData.goals = [];
-                saveCloudData();
-                showToast('সমস্ত ডাটা রিসেট করা হয়েছে', 'info');
-            }
-        };
-
-        function renderDashboardCharts() {
-            const ctx = document.getElementById('incomeExpenseChart')?.getContext('2d');
-            if (!ctx) return;
-
-            // Group transactions by last 6 months
-            const last6Months = [];
-            for (let i = 5; i >= 0; i--) {
-                const d = new Date();
-                d.setMonth(d.getMonth() - i);
-                last6Months.push(d.toISOString().substring(0, 7));
-            }
-
-            const incomeData = last6Months.map(m => {
-                return appData.transactions
-                    .filter(t => t.type === 'income' && t.date.startsWith(m))
-                    .reduce((sum, t) => sum + (parseFloat(t.amount) || 0), 0);
-            });
-
-            const expenseData = last6Months.map(m => {
-                return appData.transactions
-                    .filter(t => t.type === 'expense' && t.date.startsWith(m))
-                    .reduce((sum, t) => sum + (parseFloat(t.amount) || 0), 0);
-            });
-
-            if (incomeExpenseChartInstance) incomeExpenseChartInstance.destroy();
-
-            incomeExpenseChartInstance = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: last6Months,
-                    datasets: [
-                        { label: 'আয় (৳)', data: incomeData, backgroundColor: '#059669', borderRadius: 8 },
-                        { label: 'খরচ (৳)', data: expenseData, backgroundColor: '#e11d48', borderRadius: 8 }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'top' } },
-                    scales: { y: { beginAtZero: true } }
+            if (type === 'knockout' || type === 'custom') {
+                for (let i = 0; i < shuffledTeams.length; i += 2) {
+                    if (i + 1 < shuffledTeams.length) {
+                        matches.push(createMatchObject(matches.length + 1, shuffledTeams[i], shuffledTeams[i+1], "নকআউট - পর্ব ১"));
+                    } else {
+                        matches.push(createMatchObject(matches.length + 1, shuffledTeams[i], "BYE (সরাসরি পরের রাউন্ড)", "নকআউট - পর্ব ১", true));
+                    }
                 }
-            });
-        }
-
-        function renderElectricityChart() {
-            const ctx = document.getElementById('electricityChart')?.getContext('2d');
-            if (!ctx) return;
-
-            const sorted = [...appData.electricityBills].sort((a, b) => new Date(a.month) - new Date(b.month)).slice(-6);
-            const labels = sorted.map(e => e.month);
-            const units = sorted.map(e => e.units);
-
-            if (electricityChartInstance) electricityChartInstance.destroy();
-
-            electricityChartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'ব্যবহৃত ইউনিট',
-                        data: units,
-                        borderColor: '#0284c7',
-                        backgroundColor: 'rgba(2, 132, 199, 0.1)',
-                        fill: true,
-                        tension: 0.3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true } }
+            } else {
+                for (let i = 0; i < shuffledTeams.length; i++) {
+                    for (let j = i + 1; j < shuffledTeams.length; j++) {
+                        matches.push(createMatchObject(matches.length + 1, shuffledTeams[i], shuffledTeams[j], "লিগ পর্ব"));
+                    }
                 }
-            });
-        }
+            }
 
-        window.sendQuickPrompt = function(promptText) {
-            document.getElementById('aiInput').value = promptText;
-            askAiAdvisor();
-        };
-
-        window.handleAiKeyPress = function(e) {
-            if (e.key === 'Enter') askAiAdvisor();
-        };
-
-        window.askAiAdvisor = async function() {
-            const input = document.getElementById('aiInput');
-            const query = input.value.trim();
-            if (!query) return;
-
-            const chatBox = document.getElementById('aiChatBox');
-
-            // User Message Bubble
-            const userBubble = document.createElement('div');
-            userBubble.className = "flex items-start justify-end space-x-3";
-            userBubble.innerHTML = `
-                <div class="bg-emerald-600 text-white rounded-2xl rounded-tr-none p-3.5 max-w-lg text-sm shadow-sm">
-                    <p>${query}</p>
-                </div>
-            `;
-            chatBox.appendChild(userBubble);
-            input.value = '';
-            chatBox.scrollTop = chatBox.scrollHeight;
-
-            // AI Loading Bubble
-            const loadingBubble = document.createElement('div');
-            loadingBubble.className = "flex items-start space-x-3";
-            loadingBubble.innerHTML = `
-                <div class="bg-emerald-600 text-white rounded-xl p-2.5 shadow"><i class="fa-solid fa-robot"></i></div>
-                <div class="bg-slate-100 rounded-2xl rounded-tl-none p-3.5 max-w-lg text-sm text-slate-500 shadow-sm animate-pulse">
-                    বিশ্লেষণ করছি... অনুগ্রহ করে অপেক্ষা করুন...
-                </div>
-            `;
-            chatBox.appendChild(loadingBubble);
-            chatBox.scrollTop = chatBox.scrollHeight;
-
-            // Build Context for Gemini AI
-            const contextData = {
-                totalIncome: appData.transactions.filter(t => t.type === 'income').reduce((a, b) => a + parseFloat(b.amount || 0), 0),
-                totalExpense: appData.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + parseFloat(b.amount || 0), 0),
-                cattleExpense: appData.cattleExpenses.reduce((a, b) => a + parseFloat(b.amount || 0), 0),
-                budgetLimit: appData.settings.budgetLimit
+            const newTournament = {
+                id: 't_' + Date.now(),
+                name: name,
+                sport: sport,
+                type: type,
+                teams: shuffledTeams,
+                matches: matches,
+                createdAt: new Date().toISOString()
             };
 
-            const systemInstruction = `আপনি 'আমার সংসার ও খামার' অ্যাপের একজন অভিজ্ঞ গ্রামীণ ফিন্যান্সিয়াল ও গবাদিপশু পালন বিশেষজ্ঞ। ব্যবহারকারীর আর্থিক তথ্য: মোট আয় ৳${contextData.totalIncome}, মোট ব্যয় ৳${contextData.totalExpense}, খামার ব্যয় ৳${contextData.cattleExpense}। বাংলা ভাষায় সংক্ষিপ্ত, ব্যবহারিক ও সাশ্রয়ী পরামর্শ দিন।`;
+            window.allTournaments.unshift(newTournament);
+            window.activeTournamentId = newTournament.id;
+            updateCurrentTournamentPointer();
 
-            const apiKey = appData.settings.apiKey || "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            try {
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: `${systemInstruction}\n\nপ্রশ্ন: ${query}` }] }]
-                    })
-                });
-
-                const result = await response.json();
-                chatBox.removeChild(loadingBubble);
-
-                let replyText = "দুঃখিত, এই মুহূর্তে AI সংযোগে সমস্যা হচ্ছে। আপনার সেটিংসে এপিআই কী পরীক্ষা করে নিন।";
-                if (result.candidates && result.candidates[0]?.content?.parts[0]?.text) {
-                    replyText = result.candidates[0].content.parts[0].text;
-                }
-
-                const aiReplyBubble = document.createElement('div');
-                aiReplyBubble.className = "flex items-start space-x-3";
-                aiReplyBubble.innerHTML = `
-                    <div class="bg-emerald-600 text-white rounded-xl p-2.5 shadow"><i class="fa-solid fa-robot"></i></div>
-                    <div class="bg-slate-100 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm text-slate-800 shadow-sm leading-relaxed">
-                        <p class="font-bold text-emerald-700 mb-1">স্মার্ট বাজেট সহকারী</p>
-                        <p>${replyText.replace(/\n/g, '<br>')}</p>
-                    </div>
-                `;
-                chatBox.appendChild(aiReplyBubble);
-                chatBox.scrollTop = chatBox.scrollHeight;
-
-            } catch (err) {
-                console.error("AI Error:", err);
-                chatBox.removeChild(loadingBubble);
-            }
-        };
-
-        window.openModal = function(id) {
-            document.getElementById(id)?.classList.remove('hidden');
-            document.getElementById(id)?.classList.add('flex');
-        };
-
-        window.closeModal = function(id) {
-            document.getElementById(id)?.classList.add('hidden');
-            document.getElementById(id)?.classList.remove('flex');
-        };
-
-        window.populateCategorySelect = function() {
-            const select = document.getElementById('txCategory');
-            if (!select) return;
-            select.innerHTML = '';
-            appData.categories.forEach(c => {
-                const opt = document.createElement('option');
-                opt.value = c;
-                opt.textContent = c;
-                select.appendChild(opt);
-            });
-        };
-
-        function setDefaultDates() {
-            const today = new Date().toISOString().split('T')[0];
-            const currentMonth = today.substring(0, 7);
-
-            if (document.getElementById('txDate')) document.getElementById('txDate').value = today;
-            if (document.getElementById('catDate')) document.getElementById('catDate').value = today;
-            if (document.getElementById('elecMonth')) document.getElementById('elecMonth').value = currentMonth;
-            if (document.getElementById('goalDate')) document.getElementById('goalDate').value = today;
+            saveAllTournamentsState();
+            renderAllViews();
+            switchTab('fixtures');
         }
 
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
+        function createMatchObject(id, team1, team2, roundName, isBye = false) {
+            const today = new Date().toISOString().split('T')[0];
+            return {
+                id: id,
+                round: roundName,
+                team1: team1,
+                team2: team2,
+                score1: isBye ? "1" : "0",
+                score2: "0",
+                played: isBye,
+                date: today,
+                time: "15:30",
+                scorers: isBye ? "সরাসরি কোয়ালিফাইড" : "",
+                assists: "",
+                motm: "",
+                winner: isBye ? team1 : ""
+            };
+        }
 
-            const bgClass = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-slate-800';
-            toast.className = `${bgClass} text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center justify-between pointer-events-auto transition-all duration-300 transform translate-y-2`;
-            toast.innerHTML = `
-                <span>${message}</span>
-                <button onclick="this.parentElement.remove()" class="ml-3 text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-            `;
+        function resetTournament() {
+            if (confirm('আপনি কি বর্তমানে সিলেক্ট করা টুর্নামেন্টটি মুছে ফেলতে চান?')) {
+                if (window.activeTournamentId) {
+                    deleteTournament(window.activeTournamentId);
+                }
+            }
+        }
 
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.classList.add('opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
+        function renderAllViews() {
+            if (!window.tournamentData) {
+                document.getElementById('active-tournament-box').classList.add('hidden');
+                return;
+            }
+
+            const t = window.tournamentData;
+            document.getElementById('active-tournament-box').classList.remove('hidden');
+            document.getElementById('disp-t-name').innerText = t.name;
+            document.getElementById('disp-t-sport').innerText = `${getSportIcon(t.sport)} ${getSportName(t.sport)}`;
+            document.getElementById('disp-t-type').innerText = getTypeName(t.type);
+            document.getElementById('disp-t-teams').innerText = t.teams.length;
+            document.getElementById('disp-t-matches').innerText = t.matches.length;
+            
+            document.getElementById('header-sport-icon').innerText = getSportIcon(t.sport);
+
+            renderStandings();
+            renderFixtures();
+            renderMatchSheet();
+        }
+
+        function getSportIcon(sport) {
+            switch(sport) {
+                case 'cricket': return '🏏';
+                case 'football': return '⚽';
+                case 'badminton': return '🏸';
+                case 'volleyball': return '🏐';
+                default: return '🏆';
+            }
+        }
+
+        function getSportName(sport) {
+            switch(sport) {
+                case 'cricket': return 'ক্রিকেট';
+                case 'football': return 'ফুটবল';
+                case 'badminton': return 'ব্যাডমিন্টন';
+                case 'volleyball': return 'ভলিবল';
+                default: return 'সাধারণ খেলা';
+            }
+        }
+
+        function getTypeName(type) {
+            switch(type) {
+                case 'knockout': return 'নকআউট পর্ব';
+                case 'league': return 'লিগ পর্ব';
+                case 'group_knockout': return 'গ্রুপ + নকআউট';
+                case 'custom': return 'কাস্টম নকআউট';
+                default: return type;
+            }
+        }
+
+        function renderStandings() {
+            const tbody = document.getElementById('standings-body');
+            const metricHeader = document.getElementById('th-score-metric');
+            tbody.innerHTML = '';
+
+            if (!window.tournamentData) return;
+
+            const isCricket = window.tournamentData.sport === 'cricket';
+            if (metricHeader) metricHeader.innerText = isCricket ? "মোট রান/পারফর্মেন্স" : "গোল পার্থক্য";
+
+            const standings = {};
+            window.tournamentData.teams.forEach(t => {
+                standings[t] = { played: 0, won: 0, drawn: 0, lost: 0, pts: 0 };
+            });
+
+            window.tournamentData.matches.forEach(m => {
+                if (m.played && m.team2 !== "BYE (সরাসরি পরের রাউন্ড)") {
+                    const t1 = m.team1;
+                    const t2 = m.team2;
+
+                    if (standings[t1] && standings[t2]) {
+                        standings[t1].played++;
+                        standings[t2].played++;
+
+                        if (m.winner === t1) {
+                            standings[t1].won++;
+                            standings[t1].pts += 2;
+                            standings[t2].lost++;
+                        } else if (m.winner === t2) {
+                            standings[t2].won++;
+                            standings[t2].pts += 2;
+                            standings[t1].lost++;
+                        } else if (m.winner === "ড্র" || m.winner === "টাই") {
+                            standings[t1].drawn++;
+                            standings[t2].drawn++;
+                            standings[t1].pts += 1;
+                            standings[t2].pts += 1;
+                        }
+                    }
+                }
+            });
+
+            const sortedTeams = Object.keys(standings).sort((a, b) => standings[b].pts - standings[a].pts);
+
+            sortedTeams.forEach((team, index) => {
+                const st = standings[team];
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-slate-800/60 hover:bg-slate-800/30 transition";
+                tr.innerHTML = `
+                    <td class="p-2.5 font-bold text-slate-200 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-slate-800 text-xs flex items-center justify-center text-slate-400">${index + 1}</span>
+                        ${team}
+                    </td>
+                    <td class="p-2.5 text-center">${st.played}</td>
+                    <td class="p-2.5 text-center text-emerald-400 font-semibold">${st.won}</td>
+                    <td class="p-2.5 text-center text-amber-400">${st.drawn}</td>
+                    <td class="p-2.5 text-center text-rose-400">${st.lost}</td>
+                    <td class="p-2.5 text-center text-slate-400">-</td>
+                    <td class="p-2.5 text-center font-bold text-emerald-400">${st.pts}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderFixtures() {
+            const container = document.getElementById('fixtures-container');
+            container.innerHTML = '';
+
+            if (!window.tournamentData || !window.tournamentData.matches) return;
+
+            window.tournamentData.matches.forEach(m => {
+                const card = document.createElement('div');
+                card.className = `bg-slate-900 border ${m.played ? 'border-emerald-500/40 bg-slate-900/90' : 'border-slate-800'} p-5 rounded-2xl shadow-lg relative`;
+                
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3 border-b border-slate-800 pb-2">
+                        <span class="font-semibold text-emerald-400">${getSportIcon(window.tournamentData.sport)} ম্যাচ #${m.id} • ${m.round}</span>
+                        <span>📅 ${m.date || 'তারিখ নির্ধারিত নয়'} | ⏰ ${m.time || ''}</span>
+                    </div>
+
+                    <div class="flex items-center justify-between my-4">
+                        <div class="w-2/5 text-center">
+                            <p class="font-bold text-base text-slate-100">${m.team1}</p>
+                        </div>
+                        
+                        <div class="w-1/5 text-center bg-slate-950 py-2 px-1 rounded-xl border border-slate-800 min-w-[90px]">
+                            <span class="text-base font-extrabold ${m.played ? 'text-emerald-400' : 'text-slate-500'} block">
+                                ${m.score1} - ${m.score2}
+                            </span>
+                            <p class="text-[10px] text-slate-500 uppercase mt-0.5">${m.played ? 'সম্পন্ন' : 'বাকি'}</p>
+                        </div>
+
+                        <div class="w-2/5 text-center">
+                            <p class="font-bold text-base text-slate-100">${m.team2}</p>
+                        </div>
+                    </div>
+
+                    ${m.motm ? `
+                        <div class="text-xs bg-emerald-950/40 border border-emerald-500/20 p-2 rounded-xl mb-3 text-emerald-300 flex items-center justify-between">
+                            <span>🌟 ম্যান অব দ্য ম্যাচ: <strong>${m.motm}</strong></span>
+                            <span>🏆 বিজয়ী: ${m.winner}</span>
+                        </div>
+                    ` : ''}
+
+                    <div class="flex justify-end pt-2 border-t border-slate-800/80">
+                        <button onclick="openMatchModal(${m.id})" class="px-4 py-2 bg-slate-800 hover:bg-emerald-600 hover:text-slate-950 text-slate-200 text-xs font-bold rounded-xl transition border border-slate-700">
+                            📝 ফলাফল ও তথ্য আপডেট করুন
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderMatchSheet() {
+            const tbody = document.getElementById('match-sheet-tbody');
+            tbody.innerHTML = '';
+
+            if (!window.tournamentData || !window.tournamentData.matches) return;
+
+            window.tournamentData.matches.forEach((m, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-slate-800/80 hover:bg-slate-900/50 text-xs";
+                
+                const numOrdinal = `${idx+1}`;
+
+                tr.innerHTML = `
+                    <td class="p-3 border-r border-slate-800 font-semibold text-slate-400">
+                        ম্যাচ #${numOrdinal}<br>
+                        <span class="text-[10px] text-slate-500">${m.date || ''} ${m.time || ''}</span>
+                    </td>
+                    <td class="p-3 border-r border-slate-800 font-bold text-slate-200">${m.team1}</td>
+                    <td class="p-3 border-r border-slate-800 font-bold text-slate-200">${m.team2}</td>
+                    <td class="p-3 border-r border-slate-800 text-center font-extrabold text-emerald-400 text-sm">
+                        ${m.score1} - ${m.score2}
+                    </td>
+                    <td class="p-3 border-r border-slate-800 text-slate-300">${m.scorers || '-'}</td>
+                    <td class="p-3 border-r border-slate-800 text-slate-300">${m.assists || '-'}</td>
+                    <td class="p-3 border-r border-slate-800 font-bold text-amber-300">${m.motm || '-'}</td>
+                    <td class="p-3 font-bold text-emerald-400">${m.winner || (m.played ? 'ড্র' : 'অপেক্ষমাণ')}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openMatchModal(matchId) {
+            const match = window.tournamentData.matches.find(m => m.id === matchId);
+            if (!match) return;
+
+            const isCricket = window.tournamentData.sport === 'cricket';
+
+            document.getElementById('m-id').value = match.id;
+            document.getElementById('lbl-team1').innerText = `${match.team1} (${isCricket ? 'রান/উইকেট' : 'গোল/পয়েন্ট'})`;
+            document.getElementById('lbl-team2').innerText = `${match.team2} (${isCricket ? 'রান/উইকেট' : 'গোল/পয়েন্ট'})`;
+            
+            document.getElementById('lbl-performers').innerText = isCricket ? "🏏 টপ রান স্কোরার (Top Batsmen)" : "⚽ গোলদাতা (Scorers)";
+            document.getElementById('lbl-secondary-stats').innerText = isCricket ? "🎯 সেরা বোলিং পরিসংখ্যান" : "🎯 অ্যাসিস্ট / সেভস";
+
+            document.getElementById('m-score1').value = match.score1 || '0';
+            document.getElementById('m-score2').value = match.score2 || '0';
+            document.getElementById('m-date').value = match.date || '';
+            document.getElementById('m-time').value = match.time || '15:30';
+            document.getElementById('m-scorers').value = match.scorers || '';
+            document.getElementById('m-assists').value = match.assists || '';
+            document.getElementById('m-motm').value = match.motm || '';
+
+            document.getElementById('match-modal').classList.remove('hidden');
+        }
+
+        function closeMatchModal() {
+            document.getElementById('match-modal').classList.add('hidden');
+        }
+
+        function saveMatchDetails(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('m-id').value);
+            const match = window.tournamentData.matches.find(m => m.id === id);
+
+            if (match) {
+                const s1 = document.getElementById('m-score1').value;
+                const s2 = document.getElementById('m-score2').value;
+
+                match.score1 = s1;
+                match.score2 = s2;
+                match.date = document.getElementById('m-date').value;
+                match.time = document.getElementById('m-time').value;
+                match.scorers = document.getElementById('m-scorers').value;
+                match.assists = document.getElementById('m-assists').value;
+                match.motm = document.getElementById('m-motm').value;
+                match.played = true;
+
+                // Determine Winner
+                const val1 = parseInt(s1) || 0;
+                const val2 = parseInt(s2) || 0;
+                if (val1 > val2) match.winner = match.team1;
+                else if (val2 > val1) match.winner = match.team2;
+                else match.winner = "ড্র/টাই";
+
+                saveAllTournamentsState();
+                renderAllViews();
+                closeMatchModal();
+            }
+        }
+
+        function renderPlayersGrid(playersList) {
+            const grid = document.getElementById('players-grid');
+            grid.innerHTML = '';
+
+            playersList.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-950 border border-slate-800/80 p-4 rounded-xl hover:border-emerald-500/50 transition relative group";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-100 group-hover:text-emerald-400 transition">${p.name}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">${p.country}</p>
+                        </div>
+                        <span class="text-xs font-black bg-emerald-950 text-emerald-400 border border-emerald-500/30 px-2 py-1 rounded-lg">
+                            ${p.rating}
+                        </span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-900 flex justify-between text-[11px] text-slate-400">
+                        <span>খেলা: <strong class="text-emerald-400 uppercase">${getSportIcon(p.sport)} ${p.sport || 'Sports'}</strong></span>
+                        <span>রোল: <strong class="text-slate-200">${p.pos}</strong></span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterPlayers() {
+            const query = document.getElementById('player-search').value.toLowerCase();
+            const sport = document.getElementById('player-sport-filter').value;
+
+            const filtered = window.allPlayers.filter(p => {
+                const matchesQuery = p.name.toLowerCase().includes(query) || p.country.toLowerCase().includes(query);
+                const matchesSport = sport === 'all' || p.sport === sport;
+                return matchesQuery && matchesSport;
+            });
+
+            renderPlayersGrid(filtered);
+        }
+
+        function openAddPlayerModal() {
+            document.getElementById('add-player-modal').classList.remove('hidden');
+        }
+
+        function closeAddPlayerModal() {
+            document.getElementById('add-player-modal').classList.add('hidden');
+        }
+
+        function handleAddNewPlayer(e) {
+            e.preventDefault();
+            const newPlayer = {
+                name: document.getElementById('np-name').value,
+                country: document.getElementById('np-country').value,
+                sport: document.getElementById('np-sport').value,
+                pos: document.getElementById('np-pos').value || 'Player',
+                rating: parseInt(document.getElementById('np-rating').value) || 85
+            };
+
+            window.allPlayers.unshift(newPlayer);
+            localStorage.setItem('ftm_players', JSON.stringify(window.allPlayers));
+            filterPlayers();
+            closeAddPlayerModal();
+            alert('নতুন খেলোয়াড় ডাটাবেসে সফলভাবে যুক্ত হয়েছে!');
         }
     </script>
 </body>
