@@ -322,31 +322,86 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
                     <div>
                         <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
-                            📝 অফিশিয়াল টুর্নামেন্ট ম্যাচ শিট (Match Register)
+                            📝 অফিশিয়াল টুর্নামেন্ট ম্যাচ শিট ও ফাইনাল অ্যাওয়ার্ডস
                         </h2>
-                        <p class="text-xs text-slate-400 mt-1">সুসংগঠিত ফলাফল ও প্লেয়ার পরিসংখ্যান ప్రింట్ করার উপযুক্ত বিবরণী</p>
+                        <p class="text-xs text-slate-400 mt-1">হাতে লেখা ফরম্যাটের হুবহু ফলাফল, প্রাইজমানি, বিজয়ী ও প্লেয়ার অ্যাওয়ার্ডস</p>
                     </div>
                     <button onclick="window.print()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-2">
                         🖨️ ম্যাচ শিট প্রিন্ট / PDF
                     </button>
                 </div>
 
-                <!-- Formatted Sheet Table -->
+                <!-- Hand-written Image Inspired Tournament Final Summary Card -->
+                <div class="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-950 border border-emerald-500/40 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+                    <div class="flex items-center justify-between border-b border-emerald-500/30 pb-3 mb-4">
+                        <h3 class="text-lg font-black text-emerald-400 flex items-center gap-2">
+                            🏆 টুর্নামেন্ট সমাপনী পুরষ্কার ও ফাইনাল অ্যাওয়ার্ডস
+                        </h3>
+                        <span class="text-xs bg-emerald-500/20 text-emerald-300 font-semibold px-3 py-1 rounded-full border border-emerald-500/30">
+                            ফাইনাল সামারি
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-xs">
+                        <!-- Champion -->
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-amber-500/40 text-center">
+                            <span class="text-2xl mb-1 block">🏆</span>
+                            <p class="text-slate-400 font-medium">বিজয়ী দল (Winner)</p>
+                            <p id="award-winner" class="text-base font-bold text-amber-400 mt-1">অপেক্ষমাণ</p>
+                        </div>
+
+                        <!-- Runner Up -->
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-700 text-center">
+                            <span class="text-2xl mb-1 block">🥈</span>
+                            <p class="text-slate-400 font-medium">রানার্স-আপ (Runner-up)</p>
+                            <p id="award-runnerup" class="text-base font-bold text-slate-300 mt-1">অপেক্ষমাণ</p>
+                        </div>
+
+                        <!-- Top Scorer / Golden Boot -->
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-emerald-500/30 text-center">
+                            <span class="text-2xl mb-1 block">👟</span>
+                            <p class="text-slate-400 font-medium">গোল্ডেন বুট (Top Scorer)</p>
+                            <p id="award-top-scorer" class="text-sm font-bold text-emerald-400 mt-1">-</p>
+                        </div>
+
+                        <!-- Top Assists -->
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-emerald-500/30 text-center">
+                            <span class="text-2xl mb-1 block">🎯</span>
+                            <p class="text-slate-400 font-medium">সর্বোচ্চ অ্যাসিস্ট (Assist)</p>
+                            <p id="award-top-assist" class="text-sm font-bold text-emerald-300 mt-1">-</p>
+                        </div>
+
+                        <!-- Best Keeper / Saves -->
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-emerald-500/30 text-center">
+                            <span class="text-2xl mb-1 block">🧤</span>
+                            <p class="text-slate-400 font-medium">সেরা সেভস (Golden Glove)</p>
+                            <p id="award-top-saves" class="text-sm font-bold text-sky-400 mt-1">-</p>
+                        </div>
+
+                        <!-- Player of tournament -->
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-amber-500/30 text-center">
+                            <span class="text-2xl mb-1 block">🌟</span>
+                            <p class="text-slate-400 font-medium">ম্যান অব দ্য টুর্নামেন্ট</p>
+                            <p id="award-motm-top" class="text-sm font-bold text-amber-300 mt-1">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formatted Sheet Table Matching Paper Design -->
                 <div class="overflow-x-auto bg-slate-950 rounded-xl border border-slate-800 p-4">
                     <h3 id="sheet-title" class="text-center text-lg font-bold text-emerald-400 mb-4 tracking-wide border-b border-slate-800 pb-2">
                         OFFICIAL TOURNAMENT MATCH REGISTER
                     </h3>
                     
-                    <table class="w-full text-xs text-left text-slate-300 border-collapse min-w-[700px]">
+                    <table class="w-full text-xs text-left text-slate-300 border-collapse min-w-[850px]">
                         <thead>
                             <tr class="bg-slate-900 text-slate-400 uppercase border-b border-slate-800">
-                                <th class="p-3 border-r border-slate-800">ম্যাচ / সময়</th>
-                                <th class="p-3 border-r border-slate-800">টিম ১ (Team 1)</th>
-                                <th class="p-3 border-r border-slate-800">টিম ২ (Team 2)</th>
-                                <th class="p-3 border-r border-slate-800 text-center">স্কোর</th>
-                                <th class="p-3 border-r border-slate-800" id="th-sheet-top-performers">সেরা পারফর্মেন্স / রান-গোল</th>
-                                <th class="p-3 border-r border-slate-800">অ্যাসিস্ট / উইকেটস / সেভ</th>
-                                <th class="p-3 border-r border-slate-800 text-emerald-400">ম্যান অব দ্য ম্যাচ</th>
+                                <th class="p-3 border-r border-slate-800">ম্যাচ নং</th>
+                                <th class="p-3 border-r border-slate-800">টিম ১ পারফর্মেন্স (গোল/অ্যাসিস্ট/সেভ)</th>
+                                <th class="p-3 border-r border-slate-800">টিম ২ পারফর্মেন্স (গোল/অ্যাসিস্ট/সেভ)</th>
+                                <th class="p-3 border-r border-slate-800 text-center">তারিখ ও সময়</th>
+                                <th class="p-3 border-r border-slate-800 text-center">স্কোর (গোল)</th>
+                                <th class="p-3 border-r border-slate-800 text-amber-300">ম্যান অব দ্য ম্যাচ</th>
                                 <th class="p-3 text-emerald-400">বিজয়ী (Winner)</th>
                             </tr>
                         </thead>
@@ -365,8 +420,8 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
             <button onclick="closeMatchModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
             
-            <h3 class="text-xl font-bold text-emerald-400 mb-1" id="modal-match-title">ম্যাচ ফলাফল আপডেট</h3>
-            <p class="text-xs text-slate-400 mb-6">ম্যাচের স্কোর ও খেলোয়াড়দের ব্যক্তিগত পারফরম্যান্স লিখুন</p>
+            <h3 class="text-xl font-bold text-emerald-400 mb-1" id="modal-match-title">ম্যাচ ফলাফল ও প্লেয়ার পারফর্মেন্স আপডেট</h3>
+            <p class="text-xs text-slate-400 mb-6">দুই দলের জন্য আলাদাভাবে গোলদাতা, অ্যাসিস্ট ও গোলকিপার সেভস যুক্ত করুন</p>
 
             <form id="match-edit-form" onsubmit="saveMatchDetails(event)" class="space-y-4 text-xs">
                 <input type="hidden" id="m-id">
@@ -375,11 +430,11 @@
                 <div class="grid grid-cols-2 gap-4 bg-slate-950 p-4 rounded-xl border border-slate-800">
                     <div>
                         <label id="lbl-team1" class="block font-bold text-slate-200 mb-1">টিম ১ স্কোর</label>
-                        <input type="text" id="m-score1" placeholder="যেমন: 185/4 বা 2" required class="w-full bg-slate-900 border border-slate-800 text-emerald-400 text-lg font-bold rounded-lg p-2">
+                        <input type="text" id="m-score1" placeholder="যেমন: 2" required class="w-full bg-slate-900 border border-slate-800 text-emerald-400 text-lg font-bold rounded-lg p-2">
                     </div>
                     <div>
                         <label id="lbl-team2" class="block font-bold text-slate-200 mb-1">টিম ২ স্কোর</label>
-                        <input type="text" id="m-score2" placeholder="যেমন: 180/9 বা 1" required class="w-full bg-slate-900 border border-slate-800 text-emerald-400 text-lg font-bold rounded-lg p-2">
+                        <input type="text" id="m-score2" placeholder="যেমন: 1" required class="w-full bg-slate-900 border border-slate-800 text-emerald-400 text-lg font-bold rounded-lg p-2">
                     </div>
                 </div>
 
@@ -395,23 +450,49 @@
                     </div>
                 </div>
 
-                <!-- Dynamic Sport Fields -->
-                <div class="space-y-3 bg-slate-950/50 p-4 rounded-xl border border-slate-800/80">
-                    <div>
-                        <label id="lbl-performers" class="block text-slate-300 mb-1">🏏/⚽ টপ পারফর্মার (রান/গোলদাতা)</label>
-                        <input type="text" id="m-scorers" placeholder="যেমন: Shakib (75), Tamim (50) অথবা Messi (2)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                <!-- Team 1 & Team 2 Separated Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- TEAM 1 STATS BOX -->
+                    <div class="bg-slate-950/80 p-4 rounded-xl border border-emerald-500/30 space-y-3">
+                        <h4 id="box-title-team1" class="font-bold text-emerald-400 border-b border-slate-800 pb-1 text-sm">টিম ১ প্লেয়ার স্ট্যাটস</h4>
+                        
+                        <div>
+                            <label id="lbl-scorers1" class="block text-slate-300 mb-1">⚽ গোলদাতা (Scorers)</label>
+                            <input type="text" id="m-scorers1" placeholder="যেমন: Messi (2), Di Maria (1)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                        </div>
+                        <div>
+                            <label id="lbl-assists1" class="block text-slate-300 mb-1">🎯 অ্যাসিস্ট (Assists)</label>
+                            <input type="text" id="m-assists1" placeholder="যেমন: De Paul (1), Alvarez (1)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                        </div>
+                        <div>
+                            <label id="lbl-saves1" class="block text-slate-300 mb-1">🧤 গোলকিপার সেভস (Keeper Saves)</label>
+                            <input type="text" id="m-saves1" placeholder="যেমন: Martinez (4 saves)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                        </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <!-- TEAM 2 STATS BOX -->
+                    <div class="bg-slate-950/80 p-4 rounded-xl border border-sky-500/30 space-y-3">
+                        <h4 id="box-title-team2" class="font-bold text-sky-400 border-b border-slate-800 pb-1 text-sm">টিম ২ প্লেয়ার স্ট্যাটস</h4>
+                        
                         <div>
-                            <label id="lbl-secondary-stats" class="block text-slate-300 mb-1">🎯 বোলিং/অ্যাসিস্ট</label>
-                            <input type="text" id="m-assists" placeholder="যেমন: Mustafizur (3/25) বা De Bruyne (1)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                            <label id="lbl-scorers2" class="block text-slate-300 mb-1">⚽ গোলদাতা (Scorers)</label>
+                            <input type="text" id="m-scorers2" placeholder="যেমন: Neymar (1)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
                         </div>
                         <div>
-                            <label class="block text-slate-300 mb-1">🌟 ম্যান অব দ্য ম্যাচ (Player of the Match)</label>
-                            <input type="text" id="m-motm" placeholder="সেরা খেলোয়াড়ের নাম" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                            <label id="lbl-assists2" class="block text-slate-300 mb-1">🎯 অ্যাসিস্ট (Assists)</label>
+                            <input type="text" id="m-assists2" placeholder="যেমন: Vinicius (1)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
+                        </div>
+                        <div>
+                            <label id="lbl-saves2" class="block text-slate-300 mb-1">🧤 গোলকিপার সেভস (Keeper Saves)</label>
+                            <input type="text" id="m-saves2" placeholder="যেমন: Alisson (6 saves)" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
                         </div>
                     </div>
+                </div>
+
+                <!-- Man of the match -->
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-amber-500/30">
+                    <label class="block text-amber-300 font-bold mb-1">🌟 ম্যান অব দ্য ম্যাচ (Man of the Match)</label>
+                    <input type="text" id="m-motm" placeholder="যেমন: Lionel Messi" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2">
                 </div>
 
                 <div class="flex justify-end gap-3 pt-4">
@@ -824,215 +905,303 @@
                 played: isBye,
                 date: today,
                 time: "15:30",
+                scorers1: isBye ? "সরাসরি কোয়ালিফাইড" : "",
+                scorers2: "",
+                assists1: "",
+                assists2: "",
+                saves1: "",
+                saves2: "",
                 scorers: isBye ? "সরাসরি কোয়ালিফাইড" : "",
                 assists: "",
+                saves: "",
                 motm: "",
                 winner: isBye ? team1 : ""
             };
         }
 
-        function resetTournament() {
-            if (confirm('আপনি কি বর্তমানে সিলেক্ট করা টুর্নামেন্টটি মুছে ফেলতে চান?')) {
-                if (window.activeTournamentId) {
-                    deleteTournament(window.activeTournamentId);
-                }
-            }
-        }
-
-        function renderAllViews() {
-            if (!window.tournamentData) {
-                document.getElementById('active-tournament-box').classList.add('hidden');
-                return;
-            }
-
-            const t = window.tournamentData;
-            document.getElementById('active-tournament-box').classList.remove('hidden');
-            document.getElementById('disp-t-name').innerText = t.name;
-            document.getElementById('disp-t-sport').innerText = `${getSportIcon(t.sport)} ${getSportName(t.sport)}`;
-            document.getElementById('disp-t-type').innerText = getTypeName(t.type);
-            document.getElementById('disp-t-teams').innerText = t.teams.length;
-            document.getElementById('disp-t-matches').innerText = t.matches.length;
-            
-            document.getElementById('header-sport-icon').innerText = getSportIcon(t.sport);
-
-            renderStandings();
-            renderFixtures();
-            renderMatchSheet();
-        }
-
         function getSportIcon(sport) {
-            switch(sport) {
-                case 'cricket': return '🏏';
-                case 'football': return '⚽';
-                case 'badminton': return '🏸';
-                case 'volleyball': return '🏐';
-                default: return '🏆';
-            }
+            if (sport === 'cricket') return '🏏';
+            if (sport === 'football') return '⚽';
+            if (sport === 'badminton') return '🏸';
+            if (sport === 'volleyball') return '🏐';
+            return '🏆';
         }
 
         function getSportName(sport) {
-            switch(sport) {
-                case 'cricket': return 'ক্রিকেট';
-                case 'football': return 'ফুটবল';
-                case 'badminton': return 'ব্যাডমিন্টন';
-                case 'volleyball': return 'ভলিবল';
-                default: return 'সাধারণ খেলা';
-            }
+            if (sport === 'cricket') return 'ক্রিকেট';
+            if (sport === 'football') return 'ফুটবল';
+            if (sport === 'badminton') return 'ব্যাডমিন্টন';
+            if (sport === 'volleyball') return 'ভলিবল';
+            return 'অন্যান্য';
         }
 
         function getTypeName(type) {
-            switch(type) {
-                case 'knockout': return 'নকআউট পর্ব';
-                case 'league': return 'লিগ পর্ব';
-                case 'group_knockout': return 'গ্রুপ + নকআউট';
-                case 'custom': return 'কাস্টম নকআউট';
-                default: return type;
-            }
+            if (type === 'knockout') return 'নকআউট';
+            if (type === 'league') return 'লিগ পর্ব';
+            if (type === 'group_knockout') return 'গ্রুপ + নকআউট';
+            return 'কাস্টম';
         }
 
-        function renderStandings() {
-            const tbody = document.getElementById('standings-body');
-            const metricHeader = document.getElementById('th-score-metric');
-            tbody.innerHTML = '';
-
+        function renderAllViews() {
             if (!window.tournamentData) return;
 
-            const isCricket = window.tournamentData.sport === 'cricket';
-            if (metricHeader) metricHeader.innerText = isCricket ? "মোট রান/পারফর্মেন্স" : "গোল পার্থক্য";
+            document.getElementById('active-tournament-box').classList.remove('hidden');
+            document.getElementById('disp-t-name').innerText = window.tournamentData.name;
+            document.getElementById('disp-t-sport').innerText = `${getSportIcon(window.tournamentData.sport)} ${getSportName(window.tournamentData.sport)}`;
+            document.getElementById('disp-t-type').innerText = getTypeName(window.tournamentData.type);
+            document.getElementById('disp-t-teams').innerText = (window.tournamentData.teams || []).length;
+            document.getElementById('disp-t-matches').innerText = (window.tournamentData.matches || []).length;
 
-            const standings = {};
-            window.tournamentData.teams.forEach(t => {
-                standings[t] = { played: 0, won: 0, drawn: 0, lost: 0, pts: 0 };
-            });
-
-            window.tournamentData.matches.forEach(m => {
-                if (m.played && m.team2 !== "BYE (সরাসরি পরের রাউন্ড)") {
-                    const t1 = m.team1;
-                    const t2 = m.team2;
-
-                    if (standings[t1] && standings[t2]) {
-                        standings[t1].played++;
-                        standings[t2].played++;
-
-                        if (m.winner === t1) {
-                            standings[t1].won++;
-                            standings[t1].pts += 2;
-                            standings[t2].lost++;
-                        } else if (m.winner === t2) {
-                            standings[t2].won++;
-                            standings[t2].pts += 2;
-                            standings[t1].lost++;
-                        } else if (m.winner === "ড্র" || m.winner === "টাই") {
-                            standings[t1].drawn++;
-                            standings[t2].drawn++;
-                            standings[t1].pts += 1;
-                            standings[t2].pts += 1;
-                        }
-                    }
-                }
-            });
-
-            const sortedTeams = Object.keys(standings).sort((a, b) => standings[b].pts - standings[a].pts);
-
-            sortedTeams.forEach((team, index) => {
-                const st = standings[team];
-                const tr = document.createElement('tr');
-                tr.className = "border-b border-slate-800/60 hover:bg-slate-800/30 transition";
-                tr.innerHTML = `
-                    <td class="p-2.5 font-bold text-slate-200 flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-slate-800 text-xs flex items-center justify-center text-slate-400">${index + 1}</span>
-                        ${team}
-                    </td>
-                    <td class="p-2.5 text-center">${st.played}</td>
-                    <td class="p-2.5 text-center text-emerald-400 font-semibold">${st.won}</td>
-                    <td class="p-2.5 text-center text-amber-400">${st.drawn}</td>
-                    <td class="p-2.5 text-center text-rose-400">${st.lost}</td>
-                    <td class="p-2.5 text-center text-slate-400">-</td>
-                    <td class="p-2.5 text-center font-bold text-emerald-400">${st.pts}</td>
-                `;
-                tbody.appendChild(tr);
-            });
+            renderFixtures();
+            renderStandings();
+            renderMatchSheet();
         }
 
         function renderFixtures() {
             const container = document.getElementById('fixtures-container');
+            if (!container) return;
             container.innerHTML = '';
 
-            if (!window.tournamentData || !window.tournamentData.matches) return;
+            if (!window.tournamentData || !window.tournamentData.matches || window.tournamentData.matches.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-8 text-slate-500 text-sm bg-slate-900 rounded-2xl border border-slate-800">
+                        কোনো ম্যাচ ফিক্সচার পাওয়া যায়নি।
+                    </div>
+                `;
+                return;
+            }
+
+            const isCricket = window.tournamentData.sport === 'cricket';
 
             window.tournamentData.matches.forEach(m => {
                 const card = document.createElement('div');
-                card.className = `bg-slate-900 border ${m.played ? 'border-emerald-500/40 bg-slate-900/90' : 'border-slate-800'} p-5 rounded-2xl shadow-lg relative`;
-                
+                card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg relative flex flex-col justify-between";
+
                 card.innerHTML = `
-                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3 border-b border-slate-800 pb-2">
-                        <span class="font-semibold text-emerald-400">${getSportIcon(window.tournamentData.sport)} ম্যাচ #${m.id} • ${m.round}</span>
-                        <span>📅 ${m.date || 'তারিখ নির্ধারিত নয়'} | ⏰ ${m.time || ''}</span>
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-3 pb-2 border-b border-slate-800">
+                            <span class="font-bold text-emerald-400">ম্যাচ #${m.id} • ${m.round}</span>
+                            <span>📅 ${m.date || ''} • 🕒 ${m.time || ''}</span>
+                        </div>
+
+                        <!-- Teams & Scores -->
+                        <div class="grid grid-cols-3 items-center gap-2 mb-4 text-center">
+                            <!-- Team 1 -->
+                            <div class="text-left">
+                                <h4 class="font-bold text-slate-100 text-sm truncate">${m.team1}</h4>
+                                <span class="text-xs text-slate-400">${m.winner === m.team1 ? '🏆 বিজয়ী' : ''}</span>
+                            </div>
+
+                            <!-- Score -->
+                            <div class="bg-slate-950 px-3 py-2 rounded-xl border border-slate-800">
+                                <span class="text-lg font-black text-emerald-400">${m.score1 || '0'} - ${m.score2 || '0'}</span>
+                                <p class="text-[10px] text-slate-500">${m.played ? 'সম্পন্ন' : 'অপেক্ষমাণ'}</p>
+                            </div>
+
+                            <!-- Team 2 -->
+                            <div class="text-right">
+                                <h4 class="font-bold text-slate-100 text-sm truncate">${m.team2}</h4>
+                                <span class="text-xs text-slate-400">${m.winner === m.team2 ? '🏆 বিজয়ী' : ''}</span>
+                            </div>
+                        </div>
+
+                        <!-- Separated Team Wise Player Stats Preview -->
+                        ${m.played ? `
+                            <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80 mb-3">
+                                <!-- Team 1 Stats -->
+                                <div class="border-r border-slate-800/80 pr-2 space-y-1">
+                                    <p class="font-bold text-emerald-400 border-b border-slate-900 pb-0.5 truncate">${m.team1}</p>
+                                    <p class="text-slate-300">⚽ ${m.scorers1 || m.scorers || '-'}</p>
+                                    <p class="text-slate-400">🎯 ${m.assists1 || m.assists || '-'}</p>
+                                    <p class="text-sky-400">🧤 ${m.saves1 || m.saves || '-'}</p>
+                                </div>
+                                <!-- Team 2 Stats -->
+                                <div class="pl-2 space-y-1">
+                                    <p class="font-bold text-sky-400 border-b border-slate-900 pb-0.5 truncate">${m.team2}</p>
+                                    <p class="text-slate-300">⚽ ${m.scorers2 || '-'}</p>
+                                    <p class="text-slate-400">🎯 ${m.assists2 || '-'}</p>
+                                    <p class="text-sky-400">🧤 ${m.saves2 || '-'}</p>
+                                </div>
+                            </div>
+                            ${m.motm ? `<p class="text-xs text-amber-300 font-medium mb-3">🌟 MOTM: <strong>${m.motm}</strong></p>` : ''}
+                        ` : ''}
                     </div>
 
-                    <div class="flex items-center justify-between my-4">
-                        <div class="w-2/5 text-center">
-                            <p class="font-bold text-base text-slate-100">${m.team1}</p>
-                        </div>
-                        
-                        <div class="w-1/5 text-center bg-slate-950 py-2 px-1 rounded-xl border border-slate-800 min-w-[90px]">
-                            <span class="text-base font-extrabold ${m.played ? 'text-emerald-400' : 'text-slate-500'} block">
-                                ${m.score1} - ${m.score2}
-                            </span>
-                            <p class="text-[10px] text-slate-500 uppercase mt-0.5">${m.played ? 'সম্পন্ন' : 'বাকি'}</p>
-                        </div>
-
-                        <div class="w-2/5 text-center">
-                            <p class="font-bold text-base text-slate-100">${m.team2}</p>
-                        </div>
-                    </div>
-
-                    ${m.motm ? `
-                        <div class="text-xs bg-emerald-950/40 border border-emerald-500/20 p-2 rounded-xl mb-3 text-emerald-300 flex items-center justify-between">
-                            <span>🌟 ম্যান অব দ্য ম্যাচ: <strong>${m.motm}</strong></span>
-                            <span>🏆 বিজয়ী: ${m.winner}</span>
-                        </div>
-                    ` : ''}
-
-                    <div class="flex justify-end pt-2 border-t border-slate-800/80">
-                        <button onclick="openMatchModal(${m.id})" class="px-4 py-2 bg-slate-800 hover:bg-emerald-600 hover:text-slate-950 text-slate-200 text-xs font-bold rounded-xl transition border border-slate-700">
-                            📝 ফলাফল ও তথ্য আপডেট করুন
-                        </button>
-                    </div>
+                    <button onclick="openMatchModal(${m.id})" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center justify-center gap-1.5">
+                        ✏️ ফলাফল ও প্লেয়ার স্ট্যাটস এডিট করুন
+                    </button>
                 `;
                 container.appendChild(card);
             });
         }
 
+        function renderStandings() {
+            const tbody = document.getElementById('standings-body');
+            if (!tbody || !window.tournamentData) return;
+            tbody.innerHTML = '';
+
+            const teams = window.tournamentData.teams || [];
+            const matches = window.tournamentData.matches || [];
+
+            const stats = {};
+            teams.forEach(t => {
+                stats[t] = { played: 0, won: 0, drawn: 0, lost: 0, scoreFor: 0, scoreAgainst: 0, points: 0 };
+            });
+
+            matches.forEach(m => {
+                if (m.played && stats[m.team1] && stats[m.team2]) {
+                    const s1 = parseInt(m.score1) || 0;
+                    const s2 = parseInt(m.score2) || 0;
+
+                    stats[m.team1].played += 1;
+                    stats[m.team2].played += 1;
+
+                    stats[m.team1].scoreFor += s1;
+                    stats[m.team1].scoreAgainst += s2;
+                    stats[m.team2].scoreFor += s2;
+                    stats[m.team2].scoreAgainst += s1;
+
+                    if (s1 > s2) {
+                        stats[m.team1].won += 1;
+                        stats[m.team1].points += 3;
+                        stats[m.team2].lost += 1;
+                    } else if (s2 > s1) {
+                        stats[m.team2].won += 1;
+                        stats[m.team2].points += 3;
+                        stats[m.team1].lost += 1;
+                    } else {
+                        stats[m.team1].drawn += 1;
+                        stats[m.team2].drawn += 1;
+                        stats[m.team1].points += 1;
+                        stats[m.team2].points += 1;
+                    }
+                }
+            });
+
+            const sortedTeams = [...teams].sort((a, b) => {
+                if (stats[b].points !== stats[a].points) return stats[b].points - stats[a].points;
+                const diffA = stats[a].scoreFor - stats[a].scoreAgainst;
+                const diffB = stats[b].scoreFor - stats[b].scoreAgainst;
+                return diffB - diffA;
+            });
+
+            sortedTeams.forEach((t, idx) => {
+                const s = stats[t];
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-slate-800 hover:bg-slate-900/50";
+                tr.innerHTML = `
+                    <td class="p-2.5 font-bold text-slate-100 flex items-center gap-2">
+                        <span class="w-5 text-slate-500 font-normal">${idx + 1}.</span> ${t}
+                    </td>
+                    <td class="p-2.5 text-center text-slate-300">${s.played}</td>
+                    <td class="p-2.5 text-center text-emerald-400 font-semibold">${s.won}</td>
+                    <td class="p-2.5 text-center text-slate-400">${s.drawn}</td>
+                    <td class="p-2.5 text-center text-rose-400">${s.lost}</td>
+                    <td class="p-2.5 text-center text-slate-300 font-medium">${s.scoreFor}-${s.scoreAgainst}</td>
+                    <td class="p-2.5 text-center font-extrabold text-emerald-400 text-sm">${s.points}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
         function renderMatchSheet() {
             const tbody = document.getElementById('match-sheet-tbody');
+            if (!tbody) return;
             tbody.innerHTML = '';
 
             if (!window.tournamentData || !window.tournamentData.matches) return;
+
+            let winnerTeam = "-";
+            let runnerUpTeam = "-";
+            const motmCounts = {};
+            let allScorersText = [];
+            let allAssistsText = [];
+            let allSavesText = [];
 
             window.tournamentData.matches.forEach((m, idx) => {
                 const tr = document.createElement('tr');
                 tr.className = "border-b border-slate-800/80 hover:bg-slate-900/50 text-xs";
                 
-                const numOrdinal = `${idx+1}`;
+                const numOrdinals = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th"];
+                const numOrdinal = numOrdinals[idx] || `${idx+1}th`;
+
+                // Team 1 formatted stats string
+                const t1StatsStr = `
+                    <div class="space-y-0.5">
+                        <p class="font-bold text-emerald-400">${m.team1}</p>
+                        <p class="text-slate-200">⚽ গোল: ${m.scorers1 || m.scorers || '-'}</p>
+                        <p class="text-slate-400">🎯 অ্যাসিস্ট: ${m.assists1 || m.assists || '-'}</p>
+                        <p class="text-sky-400">🧤 সেভস: ${m.saves1 || m.saves || '-'}</p>
+                    </div>
+                `;
+
+                // Team 2 formatted stats string
+                const t2StatsStr = `
+                    <div class="space-y-0.5">
+                        <p class="font-bold text-sky-400">${m.team2}</p>
+                        <p class="text-slate-200">⚽ গোল: ${m.scorers2 || '-'}</p>
+                        <p class="text-slate-400">🎯 অ্যাসিস্ট: ${m.assists2 || '-'}</p>
+                        <p class="text-sky-400">🧤 সেভস: ${m.saves2 || '-'}</p>
+                    </div>
+                `;
 
                 tr.innerHTML = `
-                    <td class="p-3 border-r border-slate-800 font-semibold text-slate-400">
-                        ম্যাচ #${numOrdinal}<br>
-                        <span class="text-[10px] text-slate-500">${m.date || ''} ${m.time || ''}</span>
+                    <td class="p-3 border-r border-slate-800 font-semibold text-emerald-400">
+                        ${numOrdinal} Match<br>
+                        <span class="text-[10px] text-slate-500">ম্যাচ #${m.id}</span>
                     </td>
-                    <td class="p-3 border-r border-slate-800 font-bold text-slate-200">${m.team1}</td>
-                    <td class="p-3 border-r border-slate-800 font-bold text-slate-200">${m.team2}</td>
+                    <td class="p-3 border-r border-slate-800">${t1StatsStr}</td>
+                    <td class="p-3 border-r border-slate-800">${t2StatsStr}</td>
+                    <td class="p-3 border-r border-slate-800 text-center text-slate-400">
+                        ${m.date || ''}<br><span class="text-[10px] text-slate-500">${m.time || ''}</span>
+                    </td>
                     <td class="p-3 border-r border-slate-800 text-center font-extrabold text-emerald-400 text-sm">
                         ${m.score1} - ${m.score2}
                     </td>
-                    <td class="p-3 border-r border-slate-800 text-slate-300">${m.scorers || '-'}</td>
-                    <td class="p-3 border-r border-slate-800 text-slate-300">${m.assists || '-'}</td>
                     <td class="p-3 border-r border-slate-800 font-bold text-amber-300">${m.motm || '-'}</td>
                     <td class="p-3 font-bold text-emerald-400">${m.winner || (m.played ? 'ড্র' : 'অপেক্ষমাণ')}</td>
                 `;
                 tbody.appendChild(tr);
+
+                if (m.played) {
+                    if (m.motm) {
+                        motmCounts[m.motm] = (motmCounts[m.motm] || 0) + 1;
+                    }
+                    if (m.scorers1) allScorersText.push(`${m.team1}: ${m.scorers1}`);
+                    if (m.scorers2) allScorersText.push(`${m.team2}: ${m.scorers2}`);
+                    if (m.assists1) allAssistsText.push(`${m.team1}: ${m.assists1}`);
+                    if (m.assists2) allAssistsText.push(`${m.team2}: ${m.assists2}`);
+                    if (m.saves1) allSavesText.push(`${m.team1}: ${m.saves1}`);
+                    if (m.saves2) allSavesText.push(`${m.team2}: ${m.saves2}`);
+                }
             });
+
+            // Calculate Champion & Runner up from last played match or standings
+            const matches = window.tournamentData.matches;
+            const playedMatches = matches.filter(m => m.played && m.winner && m.winner !== "ড্র/টাই");
+            if (playedMatches.length > 0) {
+                const lastMatch = playedMatches[playedMatches.length - 1];
+                winnerTeam = lastMatch.winner;
+                runnerUpTeam = lastMatch.winner === lastMatch.team1 ? lastMatch.team2 : lastMatch.team1;
+            }
+
+            // Populate Awards Summary Cards
+            document.getElementById('award-winner').innerText = winnerTeam;
+            document.getElementById('award-runnerup').innerText = runnerUpTeam;
+            document.getElementById('award-top-scorer').innerText = allScorersText.length > 0 ? allScorersText[allScorersText.length - 1] : '-';
+            document.getElementById('award-top-assist').innerText = allAssistsText.length > 0 ? allAssistsText[allAssistsText.length - 1] : '-';
+            document.getElementById('award-top-saves').innerText = allSavesText.length > 0 ? allSavesText[allSavesText.length - 1] : '-';
+
+            // Calculate Most MOTM player
+            let bestPlayer = "-";
+            let maxMotm = 0;
+            for (let player in motmCounts) {
+                if (motmCounts[player] > maxMotm) {
+                    maxMotm = motmCounts[player];
+                    bestPlayer = `${player} (${maxMotm}x MOTM)`;
+                }
+            }
+            document.getElementById('award-motm-top').innerText = bestPlayer;
         }
 
         function openMatchModal(matchId) {
@@ -1044,16 +1213,32 @@
             document.getElementById('m-id').value = match.id;
             document.getElementById('lbl-team1').innerText = `${match.team1} (${isCricket ? 'রান/উইকেট' : 'গোল/পয়েন্ট'})`;
             document.getElementById('lbl-team2').innerText = `${match.team2} (${isCricket ? 'রান/উইকেট' : 'গোল/পয়েন্ট'})`;
+
+            // Set dynamic titles for Team 1 and Team 2 boxes
+            document.getElementById('box-title-team1').innerText = `🛡️ ${match.team1} প্লেয়ার স্ট্যাটস`;
+            document.getElementById('box-title-team2').innerText = `🛡️ ${match.team2} প্লেয়ার স্ট্যাটস`;
             
-            document.getElementById('lbl-performers').innerText = isCricket ? "🏏 টপ রান স্কোরার (Top Batsmen)" : "⚽ গোলদাতা (Scorers)";
-            document.getElementById('lbl-secondary-stats').innerText = isCricket ? "🎯 সেরা বোলিং পরিসংখ্যান" : "🎯 অ্যাসিস্ট / সেভস";
+            document.getElementById('lbl-scorers1').innerText = isCricket ? `🏏 ${match.team1} টপ ব্যাটসম্যান` : `⚽ ${match.team1} গোলদাতা`;
+            document.getElementById('lbl-scorers2').innerText = isCricket ? `🏏 ${match.team2} টপ ব্যাটসম্যান` : `⚽ ${match.team2} গোলদাতা`;
+
+            document.getElementById('lbl-assists1').innerText = isCricket ? `🎯 ${match.team1} সেরা বোলিং` : `🎯 ${match.team1} অ্যাসিস্ট`;
+            document.getElementById('lbl-assists2').innerText = isCricket ? `🎯 ${match.team2} সেরা বোলিং` : `🎯 ${match.team2} অ্যাসিস্ট`;
+
+            document.getElementById('lbl-saves1').innerText = isCricket ? `🧤 ${match.team1} ক্যাচ/স্ট্যাম্পিং` : `🧤 ${match.team1} গোলকিপার সেভস`;
+            document.getElementById('lbl-saves2').innerText = isCricket ? `🧤 ${match.team2} ক্যাচ/স্ট্যাম্পিং` : `🧤 ${match.team2} গোলকিপার সেভস`;
 
             document.getElementById('m-score1').value = match.score1 || '0';
             document.getElementById('m-score2').value = match.score2 || '0';
             document.getElementById('m-date').value = match.date || '';
             document.getElementById('m-time').value = match.time || '15:30';
-            document.getElementById('m-scorers').value = match.scorers || '';
-            document.getElementById('m-assists').value = match.assists || '';
+            
+            document.getElementById('m-scorers1').value = match.scorers1 || match.scorers || '';
+            document.getElementById('m-scorers2').value = match.scorers2 || '';
+            document.getElementById('m-assists1').value = match.assists1 || match.assists || '';
+            document.getElementById('m-assists2').value = match.assists2 || '';
+            document.getElementById('m-saves1').value = match.saves1 || match.saves || '';
+            document.getElementById('m-saves2').value = match.saves2 || '';
+            
             document.getElementById('m-motm').value = match.motm || '';
 
             document.getElementById('match-modal').classList.remove('hidden');
@@ -1076,8 +1261,19 @@
                 match.score2 = s2;
                 match.date = document.getElementById('m-date').value;
                 match.time = document.getElementById('m-time').value;
-                match.scorers = document.getElementById('m-scorers').value;
-                match.assists = document.getElementById('m-assists').value;
+
+                match.scorers1 = document.getElementById('m-scorers1').value;
+                match.scorers2 = document.getElementById('m-scorers2').value;
+                match.assists1 = document.getElementById('m-assists1').value;
+                match.assists2 = document.getElementById('m-assists2').value;
+                match.saves1 = document.getElementById('m-saves1').value;
+                match.saves2 = document.getElementById('m-saves2').value;
+
+                // Combined backwards compatibility
+                match.scorers = [match.scorers1, match.scorers2].filter(Boolean).join(' | ');
+                match.assists = [match.assists1, match.assists2].filter(Boolean).join(' | ');
+                match.saves = [match.saves1, match.saves2].filter(Boolean).join(' | ');
+
                 match.motm = document.getElementById('m-motm').value;
                 match.played = true;
 
@@ -1158,5 +1354,3 @@
             alert('নতুন খেলোয়াড় ডাটাবেসে সফলভাবে যুক্ত হয়েছে!');
         }
     </script>
-</body>
-</html>
