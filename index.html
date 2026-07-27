@@ -1179,8 +1179,8 @@
                         window.allTournaments.unshift(window.tournamentData);
                     }
                 }
-                sessionStorage.setItem('sp_tournaments', JSON.stringify(window.allTournaments));
-                sessionStorage.setItem('sp_active_id', window.activeTournamentId);
+                localStorage.setItem('sp_tournaments', JSON.stringify(window.allTournaments));
+                localStorage.setItem('sp_active_id', window.activeTournamentId);
             } catch (err) {
                 console.warn('Storage save failed:', err);
             }
@@ -1188,8 +1188,8 @@
 
         function loadSavedTournaments() {
             try {
-                const saved = sessionStorage.getItem('sp_tournaments');
-                const activeId = sessionStorage.getItem('sp_active_id');
+                let saved = localStorage.getItem('sp_tournaments');
+                let activeId = localStorage.getItem('sp_active_id');
 
                 if (saved) {
                     window.allTournaments = JSON.parse(saved);
@@ -1206,7 +1206,7 @@
                 window.tournamentData = null;
                 window.activeTournamentId = null;
                 window.allTournaments = [];
-                sessionStorage.clear();
+                localStorage.clear();
                 updateSportPreset();
                 switchTab('setup');
             }
