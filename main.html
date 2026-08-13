@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament App Privacy Policy Generator & Document</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Hind Siliguri for Bangla & Inter for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        tournament: {
+                            gold: '#fbbf24',
+                            emerald: '#10b981',
+                            dark: '#0f172a',
+                            card: '#1e293b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                        en: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .print-only { display: none; }
+        @media print {
+            body { background: white !important; color: black !important; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-area {
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+    <header class="no-print sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid me-0 fa-trophy text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        টুর্নামেন্ট অ্যাপ প্রাইভেসি পলিসি 
+                        <span class="text-xs font-normal px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">Play Store Ready</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Tournament App Privacy Policy Generator & Hosting Document</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <!-- Language Selector -->
+                <div class="bg-slate-800 p-1 rounded-lg border border-slate-700 flex text-xs">
+                    <button id="btnLangBn" onclick="setLanguage('bn')" class="px-3 py-1.5 rounded-md font-medium transition-all bg-brand-600 text-white shadow">
+                        বাংলা
+                    </button>
+                    <button id="btnLangEn" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-md font-medium transition-all text-slate-400 hover:text-white">
+                        English
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <button onclick="toggleConfigModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-sliders text-brand-400"></i>
+                    <span>কাস্টমাইজ তথ্য</span>
+                </button>
+                
+                <button onclick="copyFormattedText()" class="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-medium rounded-lg shadow-md transition flex items-center gap-2">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>কপি টেক্সট</span>
+                </button>
+
+                <button onclick="window.print()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium rounded-lg shadow-md transition flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i>
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Sidebar: Controls & Quick Details (Hidden on print) -->
+        <aside class="no-print lg:col-span-4 space-y-6">
+            
+            <!-- App Quick Overview Card -->
+            <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5 shadow-xl backdrop-blur">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-700 pb-3">
+                    <h2 class="font-bold text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-brand-400"></i>
+                        অ্যাপ কনফিগারেশন
+                    </h2>
+                    <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full">লাইভ আপডেট</span>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">অ্যাপের নাম (App Name)</label>
+                        <input type="text" id="inputAppName" value="CricTournament & eSports Creator" oninput="updateConfig()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-brand-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">ডেভেলপার/কোম্পানি নাম (Developer Name)</label>
+                        <input type="text" id="inputCompanyName" value="CricTech Innovations" oninput="updateConfig()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-brand-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">সাপোর্ট ইমেইল (Support Email)</label>
+                        <input type="email" id="inputEmail" value="mdsafinahmed826@gmail.com" oninput="updateConfig()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-brand-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">কার্যকরের তারিখ (Effective Date)</label>
+                        <input type="date" id="inputEffectiveDate" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-brand-500 text-sm">
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-slate-700/60">
+                    <h3 class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">সংগৃহীত ফিচার ও সার্ভিসসমূহ:</h3>
+                    
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="chkAccount" checked onchange="updateConfig()" class="rounded bg-slate-900 border-slate-700 text-brand-600 focus:ring-brand-500">
+                            <span>ইউজার একাউন্ট ও প্রোফাইল (Login/Sign Up)</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="chkPayments" checked onchange="updateConfig()" class="rounded bg-slate-900 border-slate-700 text-brand-600 focus:ring-brand-500">
+                            <span>পেমেন্ট ও এন্ট্রি ফি (bKash/Nagad/Cards)</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="chkFirebase" checked onchange="updateConfig()" class="rounded bg-slate-900 border-slate-700 text-brand-600 focus:ring-brand-500">
+                            <span>Firebase Analytics / Auth</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="chkAdMob" checked onchange="updateConfig()" class="rounded bg-slate-900 border-slate-700 text-brand-600 focus:ring-brand-500">
+                            <span>গুগল এডমব অ্যাডস (Google AdMob)</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="chkNotifications" checked onchange="updateConfig()" class="rounded bg-slate-900 border-slate-700 text-brand-600 focus:ring-brand-500">
+                            <span>পুশ নোটিফিকেশন (Tournament Updates)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Table of Contents -->
+            <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-5 backdrop-blur">
+                <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-list-ul text-brand-400"></i>
+                    কন্টেন্ট সেকশন সূচী
+                </h3>
+                <nav class="space-y-1.5 text-xs text-slate-400" id="tocList">
+                    <!-- Dynamic TOC generated via JS -->
+                </nav>
+            </div>
+
+            <!-- Play Store Compliance Note Box -->
+            <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 text-xs text-amber-200/90 leading-relaxed">
+                <p class="font-bold mb-1 flex items-center gap-1.5 text-amber-400">
+                    <i class="fa-solid fa-shield-halved"></i> গুগল প্লে স্টোর নির্দেশিকা:
+                </p>
+                গুগল প্লে কনসোলে অ্যাপ সাবমিট করার সময় এই প্রাইভেসি পলিসির লিঙ্কটি **Privacy Policy URL** ফিল্ডে ব্যবহার করতে হবে। এতে **Account Deletion (অ্যাকাউন্ট মুছে ফেলা)** এর স্পষ্ট নিয়মাবলী যুক্ত রয়েছে যা বর্তমানে প্লে স্টোরের জন্য বাধ্যতামূলক।
+            </div>
+
+        </aside>
+
+        <!-- Right Content: Generated Document View -->
+        <section class="lg:col-span-8">
+            <div id="policyDocument" class="print-area bg-slate-800/90 border border-slate-700 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8 text-slate-200">
+                
+                <!-- Document Header -->
+                <div class="border-b border-slate-700/80 pb-6">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30 tracking-wide uppercase">
+                            Privacy Policy / গোপনীয়তা নীতি
+                        </span>
+                        <span class="text-xs text-slate-400 font-mono">
+                            সর্বশেষ আপডেট: <span id="docDateDisplay">১৩ আগস্ট, ২০২৬</span>
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-3" id="docMainTitle">
+                        <span id="docAppName">CricTournament</span> অ্যাপের প্রাইভেসি পলিসি
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-2" id="docSubTitle">
+                        আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার এবং সুরক্ষিত রাখি সে সম্পর্কিত নির্দেশিকা।
+                    </p>
+                </div>
+
+                <!-- Notice Banner -->
+                <div class="bg-indigo-950/50 border-l-4 border-brand-500 p-4 rounded-r-xl text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <p id="docIntroNotice">
+                        আপনার গোপনীয়তা আমাদের কাছে অত্যন্ত গুরুত্বপূর্ণ। <strong><span class="docAppName">CricTournament</span></strong> (যা পরিচালনা করে <strong><span class="docCompanyName">CricTech Innovations</span></strong>) ব্যবহার করার মাধ্যমে আপনি আমাদের এই গোপনীয়তা নীতিতে বর্ণিত শর্তাবলীতে সম্মত হচ্ছেন।
+                    </p>
+                </div>
+
+                <!-- Content Sections Container -->
+                <div id="docSections" class="space-y-8 text-sm sm:text-base leading-relaxed text-slate-300">
+                    <!-- Dynamic Sections Inserted Here -->
+                </div>
+
+                <!-- Footer Signoff -->
+                <div class="border-t border-slate-700/80 pt-6 mt-12 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <p class="font-semibold text-slate-300" id="docFooterCompany">CricTech Innovations</p>
+                        <p>All rights reserved &copy; <span id="currentYear">2026</span></p>
+                    </div>
+                    <div class="text-right">
+                        <p>সাপোর্ট কন্টাক্ট: <a id="docFooterEmail" href="mailto:support@crictournament.com" class="text-brand-400 underline">support@crictournament.com</a></p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for Customization on Mobile/Detailed Edit -->
+    <div id="configModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-bold text-white">পলিসি কাস্টমাইজ করুন</h3>
+                <button onclick="toggleConfigModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">এখানে দেওয়া তথ্য স্বয়ংক্রিয়ভাবে আপনার প্রাইভেসি পলিসিতে যুক্ত হবে।</p>
+            
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="text-xs text-slate-300 block mb-1">অ্যাপের সম্পূর্ণ নাম:</label>
+                    <input type="text" id="modalAppName" value="CricTournament & eSports Creator" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300 block mb-1">কোম্পানি / ডেভেলপার নাম:</label>
+                    <input type="text" id="modalCompanyName" value="CricTech Innovations" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300 block mb-1">অফিশিয়াল ইমেইল:</label>
+                    <input type="email" id="modalEmail" value="mdsafinahmed826@gmail.com" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300 block mb-1">ডাটা ডিলিট করার লিঙ্ক/ইউআরএল (Account Deletion Link):</label>
+                    <input type="text" id="inputDeleteUrl" value="https://crictournament.com/delete-account" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-xs">
+                </div>
+            </div>
+
+            <div class="pt-3 flex justify-end gap-2">
+                <button onclick="saveModalConfig()" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-xs font-semibold">সংরক্ষণ ও আপডেট</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-10 pointer-events-none z-50">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span id="toastMsg" class="text-sm font-medium">কপি সম্পন্ন হয়েছে!</span>
+    </div>
+
+    <script>
+        // State variables
+        let currentLang = 'bn';
+        
+        let config = {
+            appName: 'CricTournament & eSports Creator',
+            companyName: 'CricTech Innovations',
+            email: 'mdsafinahmed826@gmail.com',
+            deleteUrl: 'https://crictournament.com/delete-account',
+            effectiveDate: new Date().toISOString().split('T')[0],
+            hasAccount: true,
+            hasPayments: true,
+            hasFirebase: true,
+            hasAdMob: true,
+            hasNotifications: true
+        };
+
+        // Date initialization
+        document.getElementById('inputEffectiveDate').value = config.effectiveDate;
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Language data content
+        const contentBn = {
+            mainTitle: "অ্যাপের প্রাইভেসি পলিসি",
+            subTitle: "টুর্নামেন্ট তৈরি, ম্যাচ ম্যানেজমেন্ট ও ইউজার তথ্যের সুরক্ষার জন্য নীতিমালার নির্দেশিকা।",
+            introNotice: "আপনার গোপনীয়তা আমাদের কাছে অত্যন্ত গুরুত্বপূর্ণ। {appName} (যা পরিচালনা করে {companyName}) ব্যবহার করার মাধ্যমে আপনি আমাদের এই গোপনীয়তা নীতিতে বর্ণিত শর্তাবলীতে সম্মত হচ্ছেন।",
+            sections: [
+                {
+                    id: "sec-intro",
+                    title: "১. সূচনা ও মূলনীতি",
+                    content: `আমরা <strong>{appName}</strong> অ্যাপ ব্যবহারকারীদের ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা করতে প্রতিশ্রুতিবদ্ধ। এই পলিসিতে উল্লেখ করা হয়েছে আমরা কী ধরনের তথ্য সংগ্রহ করি, তা কীভাবে ব্যবহার করা হয় এবং তথ্য সুরক্ষায় আমাদের ভূমিকা কী।`
+                },
+                {
+                    id: "sec-data-collect",
+                    title: "২. সংগৃহীত তথ্যের ধরণ",
+                    content: `টুর্নামেন্ট পরিচালনা ও সুন্দর অভিজ্ঞতার জন্য আমরা নিম্নলিখিত তথ্যসমূহ সংগ্রহ করতে পারি:
+                    <ul class="list-disc list-inside mt-2 space-y-1.5 text-slate-300">
+                        <li><strong>ব্যক্তিগত সনাক্তকরণ তথ্য:</strong> নাম, ইমেইল এড্রেস, ফোন নম্বর, এবং প্রোফাইল ছবি (ইউজার রেজিস্ট্রেশন করার সময়)।</li>
+                        <li><strong>টুর্নামেন্ট ডাটা:</strong> আপনার তৈরি করা টুর্নামেন্ট, টিম মেম্বারদের নাম, স্কোরবোর্ড, পয়েন্ট টেবিল এবং ম্যাচের ফলাফল।</li>
+                        <li><strong>ডিভাইস তথ্য:</strong> ডিভাইসের মডেল, অপারেটিং সিস্টেম ভার্সন, আইপি এড্রেস (IP Address) এবং ইউনিক ডিভাইস আইডেন্টিফায়ার।</li>
+                        ${config.hasPayments ? `<li><strong>লেনদেনের তথ্য:</strong> আপনি যদি টুর্নামেন্টের এন্ট্রি ফি বা প্রিমিয়াম সাবস্ক্রিপশন গ্রহণ করেন, তবে পেমেন্ট ট্রানজেকশন আইডি (আমরা কখনো আপনার পিন বা পাসওয়ার্ড সংরক্ষণ করি না)।</li>` : ''}
+                    </ul>`
+                },
+                {
+                    id: "sec-data-use",
+                    title: "৩. সংগৃহীত তথ্য কীভাবে ব্যবহার করা হয়",
+                    content: `সংগৃহীত তথ্য প্রধানত নিচের কাজগুলোতে ব্যবহৃত হয়:
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-slate-300">
+                        <li>টুর্নামেন্ট ফিক্সচার, স্কোরকার্ড এবং লিডারবোর্ড সচল রাখা।</li>
+                        <li>অ্যাকাউন্ট যাচাইকরণ ও নিরাপত্তা নিশ্চিত করা।</li>
+                        ${config.hasNotifications ? `<li>ম্যাচের সময়সূচী, স্কোর আপডেট এবং টুর্নামেন্টের পুশ নোটিফিকেশন পাঠানো।</li>` : ''}
+                        <li>অ্যাপের পারফরম্যান্স বৃদ্ধি ও বাগ (Bug) ফিক্স করা।</li>
+                        <li>গ্রাহক সেবা ও টেকনিক্যাল সাপোর্ট প্রদান।</li>
+                    </ul>`
+                },
+                {
+                    id: "sec-third-party",
+                    title: "৪. তৃতীয় পক্ষের সার্ভিস ও SDKসমূহ",
+                    content: `আমাদের অ্যাপের কার্যকারিতা বৃদ্ধির জন্য কিছু বিশ্বস্ত থার্ড-পার্টি সার্ভিস ব্যবহার করা হয়, যাদের নিজস্ব প্রাইভেসি পলিসি রয়েছে:
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-slate-300">
+                        <li><strong>Google Play Services:</strong> মূল অ্যাপ ফ্রেমওয়ার্ক ও পারফরম্যান্সের জন্য।</li>
+                        ${config.hasFirebase ? `<li><strong>Google Firebase:</strong> অথেন্টিকেশন, রিয়েলটাইম ডাটাবেস ও এনালিটিক্স ব্যবহারের জন্য।</li>` : ''}
+                        ${config.hasAdMob ? `<li><strong>Google AdMob:</strong> অ্যাপে প্রাসঙ্গিক বিজ্ঞাপন প্রদর্শনের জন্য।</li>` : ''}
+                    </ul>`
+                },
+                {
+                    id: "sec-security",
+                    title: "৫. তথ্যের নিরাপত্তা",
+                    content: `আমরা আপনার তথ্যের সুরক্ষায় ইন্ডাস্ট্রি স্ট্যান্ডার্ড এনক্রিপশন (SSL/TLS) এবং সুরক্ষিত ক্লাউড সার্ভার ব্যবহার করি। তবে ইন্টারনেটের মাধ্যমে ডাটা আদান-প্রদান ১০০% ঝুঁকিমুক্ত নয়, তাই আমরা সর্বোচ্চ নিরাপত্তার চেষ্টা করলেও পূর্ণাঙ্গ গ্যারান্টি দেয়া সম্ভব নয়।`
+                },
+                {
+                    id: "sec-deletion",
+                    title: "৬. অ্যাকাউন্ট ও তথ্য মুছে ফেলার অধিকার (Data Retention & Deletion)",
+                    content: `গুগল প্লে স্টোর নীতি অনুসরণ করে, ব্যবহারকারীদের যেকোনো সময় তাদের অ্যাকাউন্ট এবং ব্যক্তিগত তথ্য মুছে ফেলার পূর্ণ অধিকার রয়েছে।
+                    <br><br>
+                    আপনি যদি আপনার অ্যাকাউন্ট অথবা সংশ্লিষ্ট তথ্য স্থায়ীভাবে মুছে ফেলতে চান:
+                    <div class="mt-3 p-3 bg-slate-900 border border-slate-700 rounded-lg">
+                        <p class="font-semibold text-brand-400">পদ্ধতি ১: অ্যাপের ভেতর থেকে</p>
+                        <p class="text-xs text-slate-400">Settings > Profile > Delete Account এ ক্লিক করুন।</p>
+                        <p class="font-semibold text-brand-400 mt-2">পদ্ধতি ২: অনলাইন রিকোয়েস্ট ფორম</p>
+                        <p class="text-xs text-slate-400">সরাসরি এই লিঙ্কে যান: <a href="${config.deleteUrl}" target="_blank" class="text-brand-400 underline">${config.deleteUrl}</a> অথবা আমাদের ইমেইল করুন: <a href="mailto:${config.email}" class="text-brand-400 underline">${config.email}</a></p>
+                    </div>`
+                },
+                {
+                    id: "sec-children",
+                    title: "৭. শিশুদের গোপনীয়তা (Children's Privacy)",
+                    content: `আমাদের অ্যাপটি ১৩ বছরের কম বয়সী শিশুদের থেকে জেনেশুনে কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না। কোনো অভিভাবক যদি জানতে পারেন যে তার শিশু আমাদের তথ্য প্রদান করেছে, তবে অবিলম্বে আমাদের সাথে যোগাযোগ করুন; আমরা তা মুছে ফেলার ব্যবস্থা নেব।`
+                },
+                {
+                    id: "sec-changes",
+                    title: "৮. প্রাইভেসি পলিসির পরিবর্তন",
+                    content: `আমরা সময়ে সময়ে এই প্রাইভেসি পলিসি পরিবর্তন বা আপডেট করতে পারি। যেকোনো পরিবর্তনের পর নতুন পলিসি এই পেজে কার্যকর হবে এবং রিভিশন তারিখ আপডেট করা হবে।`
+                },
+                {
+                    id: "sec-contact",
+                    title: "৯. যোগাযোগ",
+                    content: `এই প্রাইভেসি পলিসি সম্পর্কিত যেকোনো প্রশ্ন, অভিযোগ বা মন্তব্যের জন্য আমাদের সাথে যোগাযোগ করুন:
+                    <div class="mt-2 text-xs sm:text-sm bg-slate-900/60 p-3 rounded-lg border border-slate-700/60">
+                        <p><strong>কোম্পানি:</strong> {companyName}</p>
+                        <p><strong>অ্যাপ:</strong> {appName}</p>
+                        <p><strong>ইমেইল:</strong> <a href="mailto:{email}" class="text-brand-400 underline">{email}</a></p>
+                    </div>`
+                }
+            ]
+        };
+
+        const contentEn = {
+            mainTitle: "Privacy Policy",
+            subTitle: "Guidelines regarding data protection, tournament management, and user privacy.",
+            introNotice: "Your privacy is paramount to us. By using <strong>{appName}</strong> (operated by <strong>{companyName}</strong>), you agree to the terms outlined in this Privacy Policy.",
+            sections: [
+                {
+                    id: "sec-intro",
+                    title: "1. Introduction & Overview",
+                    content: `We at <strong>{appName}</strong> are committed to protecting the privacy and personal data of our users. This policy outlines what data we collect, how it is processed, and your rights regarding your information.`
+                },
+                {
+                    id: "sec-data-collect",
+                    title: "2. Information We Collect",
+                    content: `To facilitate seamless tournament creation, leaderboards, and scoring, we may collect the following information:
+                    <ul class="list-disc list-inside mt-2 space-y-1.5 text-slate-300">
+                        <li><strong>Personal Identification:</strong> Name, Email Address, Phone Number, and Profile Picture during account registration.</li>
+                        <li><strong>Tournament Data:</strong> Tournament titles, team lists, player names, match fixtures, scores, and standings.</li>
+                        <li><strong>Device & Usage Data:</strong> Device model, OS version, IP address, and unique device identifiers.</li>
+                        ${config.hasPayments ? `<li><strong>Payment Data:</strong> Transaction IDs for entry fees or subscriptions (We DO NOT store financial PINs or passwords).</li>` : ''}
+                    </ul>`
+                },
+                {
+                    id: "sec-data-use",
+                    title: "3. How We Use Your Information",
+                    content: `The collected information is used for:
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-slate-300">
+                        <li>Managing tournament fixtures, live scoring, and leaderboards.</li>
+                        <li>Authenticating users and securing account access.</li>
+                        ${config.hasNotifications ? `<li>Sending push notifications for match schedules and tournament updates.</li>` : ''}
+                        <li>Improving app performance, stability, and bug fixes.</li>
+                        <li>Providing user support and responding to inquiries.</li>
+                    </ul>`
+                },
+                {
+                    id: "sec-third-party",
+                    title: "4. Third-Party Services & SDKs",
+                    content: `We utilize trusted third-party services to enhance app functionality. These services have independent privacy policies:
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-slate-300">
+                        <li><strong>Google Play Services:</strong> Core platform functionality.</li>
+                        ${config.hasFirebase ? `<li><strong>Google Firebase:</strong> For user authentication, cloud database, and crash analytics.</li>` : ''}
+                        ${config.hasAdMob ? `<li><strong>Google AdMob:</strong> Serving contextual advertisements.</li>` : ''}
+                    </ul>`
+                },
+                {
+                    id: "sec-security",
+                    title: "5. Data Security",
+                    content: `We implement industry-standard encryption (SSL/TLS) and secure database management practices. While we strive to protect your data, no internet transmission is 100% secure.`
+                },
+                {
+                    id: "sec-deletion",
+                    title: "6. Account & Data Deletion Rights",
+                    content: `In compliance with Google Play Developer Policies, users have the full right to request deletion of their account and associated personal data.
+                    <br><br>
+                    To delete your account:
+                    <div class="mt-3 p-3 bg-slate-900 border border-slate-700 rounded-lg">
+                        <p class="font-semibold text-brand-400">Method 1: In-App</p>
+                        <p class="text-xs text-slate-400">Navigate to Settings > Account Profile > Delete Account.</p>
+                        <p class="font-semibold text-brand-400 mt-2">Method 2: Web / Direct Request</p>
+                        <p class="text-xs text-slate-400">Submit request at: <a href="${config.deleteUrl}" target="_blank" class="text-brand-400 underline">${config.deleteUrl}</a> or email us at <a href="mailto:${config.email}" class="text-brand-400 underline">${config.email}</a></p>
+                    </div>`
+                },
+                {
+                    id: "sec-children",
+                    title: "7. Children's Privacy",
+                    content: `Our app does not knowingly collect personal information from children under 13. If you believe a child has submitted data, contact us immediately for prompt deletion.`
+                },
+                {
+                    id: "sec-changes",
+                    title: "8. Changes to Privacy Policy",
+                    content: `We may update our Privacy Policy periodically. Any changes will be posted here with an updated revision date.`
+                },
+                {
+                    id: "sec-contact",
+                    title: "9. Contact Us",
+                    content: `If you have questions regarding this Privacy Policy, please contact us at:
+                    <div class="mt-2 text-xs sm:text-sm bg-slate-900/60 p-3 rounded-lg border border-slate-700/60">
+                        <p><strong>Company:</strong> {companyName}</p>
+                        <p><strong>App:</strong> {appName}</p>
+                        <p><strong>Email:</strong> <a href="mailto:{email}" class="text-brand-400 underline">{email}</a></p>
+                    </div>`
+                }
+            ]
+        };
+
+        function updateConfig() {
+            config.appName = document.getElementById('inputAppName').value || 'CricTournament';
+            config.companyName = document.getElementById('inputCompanyName').value || 'CricTech Innovations';
+            config.email = document.getElementById('inputEmail').value || 'mdsafinahmed826@gmail.com';
+            config.effectiveDate = document.getElementById('inputEffectiveDate').value;
+            config.deleteUrl = document.getElementById('inputDeleteUrl')?.value || 'https://crictournament.com/delete-account';
+
+            config.hasAccount = document.getElementById('chkAccount').checked;
+            config.hasPayments = document.getElementById('chkPayments').checked;
+            config.hasFirebase = document.getElementById('chkFirebase').checked;
+            config.hasAdMob = document.getElementById('chkAdMob').checked;
+            config.hasNotifications = document.getElementById('chkNotifications').checked;
+
+            renderDocument();
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            const btnBn = document.getElementById('btnLangBn');
+            const btnEn = document.getElementById('btnLangEn');
+
+            if (lang === 'bn') {
+                btnBn.className = "px-3 py-1.5 rounded-md font-medium transition-all bg-brand-600 text-white shadow";
+                btnEn.className = "px-3 py-1.5 rounded-md font-medium transition-all text-slate-400 hover:text-white";
+            } else {
+                btnEn.className = "px-3 py-1.5 rounded-md font-medium transition-all bg-brand-600 text-white shadow";
+                btnBn.className = "px-3 py-1.5 rounded-md font-medium transition-all text-slate-400 hover:text-white";
+            }
+
+            renderDocument();
+        }
+
+        function renderDocument() {
+            const data = currentLang === 'bn' ? contentBn : contentEn;
+
+            // Header info
+            document.getElementById('docMainTitle').innerHTML = `${config.appName} ${data.mainTitle}`;
+            document.getElementById('docSubTitle').textContent = data.subTitle;
+            document.getElementById('docAppName').textContent = config.appName;
+
+            // Date format
+            let formattedDate = config.effectiveDate;
+            if(currentLang === 'bn') {
+                formattedDate = new Date(config.effectiveDate).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+            } else {
+                formattedDate = new Date(config.effectiveDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            }
+            document.getElementById('docDateDisplay').textContent = formattedDate;
+
+            // Replace tags in notice
+            let noticeText = data.introNotice
+                .replace(/{appName}/g, config.appName)
+                .replace(/{companyName}/g, config.companyName);
+            document.getElementById('docIntroNotice').innerHTML = noticeText;
+
+            // Render Sections & TOC
+            const sectionsContainer = document.getElementById('docSections');
+            const tocList = document.getElementById('tocList');
+            sectionsContainer.innerHTML = '';
+            tocList.innerHTML = '';
+
+            data.sections.forEach(sec => {
+                // Section Box
+                const secDiv = document.createElement('div');
+                secDiv.id = sec.id;
+                secDiv.className = "bg-slate-900/40 p-5 sm:p-6 rounded-xl border border-slate-700/50 hover:border-slate-600 transition";
+
+                let secContent = sec.content
+                    .replace(/{appName}/g, config.appName)
+                    .replace(/{companyName}/g, config.companyName)
+                    .replace(/{email}/g, config.email);
+
+                secDiv.innerHTML = `
+                    <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 inline-block"></span>
+                        ${sec.title}
+                    </h3>
+                    <div class="text-sm sm:text-base leading-relaxed text-slate-300">
+                        ${secContent}
+                    </div>
+                `;
+                sectionsContainer.appendChild(secDiv);
+
+                // TOC Link
+                const tocLink = document.createElement('a');
+                tocLink.href = `#${sec.id}`;
+                tocLink.className = "block px-2 py-1.5 rounded hover:bg-slate-700/50 hover:text-brand-300 transition truncate";
+                tocLink.textContent = sec.title;
+                tocList.appendChild(tocLink);
+            });
+
+            // Footer info
+            document.getElementById('docFooterCompany').textContent = config.companyName;
+            const emailElem = document.getElementById('docFooterEmail');
+            emailElem.textContent = config.email;
+            emailElem.href = `mailto:${config.email}`;
+        }
+
+        function toggleConfigModal() {
+            const modal = document.getElementById('configModal');
+            modal.classList.toggle('hidden');
+        }
+
+        function saveModalConfig() {
+            document.getElementById('inputAppName').value = document.getElementById('modalAppName').value;
+            document.getElementById('inputCompanyName').value = document.getElementById('modalCompanyName').value;
+            document.getElementById('inputEmail').value = document.getElementById('modalEmail').value;
+            updateConfig();
+            toggleConfigModal();
+            showToast('তথ্য সফলভাবে আপডেট করা হয়েছে!');
+        }
+
+        function copyFormattedText() {
+            const docElement = document.getElementById('policyDocument');
+            const textToCopy = docElement.innerText;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(currentLang === 'bn' ? 'প্রাইভেসি পলিসি টেক্সট কপি করা হয়েছে!' : 'Privacy Policy copied to clipboard!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = msg;
+
+            toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Initial Load
+        window.onload = function() {
+            renderDocument();
+        };
+    </script>
+</body>
+</html>
